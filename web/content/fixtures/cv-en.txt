@@ -1,0 +1,55 @@
+ALEJO DE LA ARENA
+Full-Stack Developer · React · TypeScript · Next.js · Supabase
+Buenos Aires, Argentina (UTC−3) · alejodelaarenaa@gmail.com
+adla-portfolio.vercel.app · linkedin.com/in/alejo-de-la-arena · github.com/Alejo-de-la-Arena
+
+Summary
+Full-stack developer building production web apps since April 2024. I've shipped an e-commerce platform that processed 1,000+ orders, admin panels clients run on their own without a developer in the loop, and integrations with payment gateways, shipping carriers and CRMs. I focus on the parts that break in production: payment confirmation, retries, permissions and data rules enforced in the database. Currently going deeper into Go and AI systems.
+
+Experience: Freelance (since Apr 2024)
+
+Solution Perfumes: Full-Stack Developer | Feb–Sep 2026
+Custom e-commerce platform that replaced Tienda Nube, for both retail and wholesale. In production from April to October 2026: the brand went from ~80 to ~300 monthly orders, and by mid-September the platform had processed 1,086 orders from 1,006 unique buyers. The client later moved to Shopify to make carrier changes easier.
+
+Mercado Pago checkout where payments are confirmed server-side with Mercado Pago, never by the redirect; HMAC-verified webhooks.
+Correo Argentino integration (quotes, branch pickup, dispatch, tracking): retries only on network errors, never on 5xx, to reduce duplicate shipments.
+Server-side Meta Conversions API with event deduplication, and server-side stock checks before creating orders.
+Stack: React, Vite, Node.js/Express, Supabase (Postgres), Mercado Pago, Cloudflare R2.
+
+FORMAT: Designer & Full-Stack Developer | Aug 2026 – present
+Website for a Buenos Aires electronic music series where each monthly Season brings its own visual identity, derived from data.
+
+Admin panel the organizers run on their own (seasons, dates, lineups, media), using Server Actions and route revalidation, with no redeploys.
+Admin-only writes enforced by Postgres RLS and re-checked in every server action; Playwright suite against a local Supabase stack.
+Custom GLSL halftone shader (Three.js) driven by the active Season.
+Stack: Next.js 15, React 19, TypeScript, Supabase, Three.js, Playwright.
+
+Don Teófilo Amoblamientos: Designer & Full-Stack Developer | Jul–Oct 2026
+Brand identity, website and admin panel for a custom carpentry shop, scoped by me from an open brief.
+
+SVG elevation drawings generated from millimeter data; visibility rules enforced in the database with RLS.
+Stack: React, Vite, Supabase.
+
+Other clients: Renová Tu Cocina, Espacio BOA, MDVproyectos, Fefe Bakes, Laura Kyriazis Law Group (San Francisco).
+
+Experience: Employment
+
+Zetenta: Web Developer | Apr–Oct 2025
+Web agency; 10+ concurrent projects with designers and PMs.
+
+Manantial: 45+ page site built from Figma with Gutenberg and ACF, fully editable by the client's team.
+Go Building: lead forms integrated with Kommo CRM pipelines.
+Stack: WordPress, PHP, JavaScript, Sass, ACF.
+
+Skills
+
+Languages: TypeScript, JavaScript, PHP, SQL; Go (learning)
+Frontend: React, Next.js (App Router), Tailwind CSS, Framer Motion, Three.js/GLSL
+Backend & data: Node.js, Express, Supabase/PostgreSQL (RLS), REST APIs, webhooks
+Integrations: Mercado Pago, Correo Argentino, Meta Conversions API, Kommo CRM, Resend
+Testing & tooling: Vitest, Playwright, Git/GitHub, Vercel, Cloudflare
+
+Education
+Associate Degree in Systems Programming, UCES, Buenos Aires | 2024–2027 (expected)
+
+Languages: Spanish (native), English (B2)

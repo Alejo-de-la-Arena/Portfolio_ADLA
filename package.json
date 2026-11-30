@@ -12,6 +12,7 @@
     "lint": "pnpm --filter @portfolio/web lint",
     "typecheck": "pnpm --filter @portfolio/web typecheck",
     "test": "pnpm --filter @portfolio/web test",
-    "verify:build": "pnpm --filter @portfolio/web verify:build"
+    "verify:build": "pnpm --filter @portfolio/web verify:build",
+    "cv:pdf": "pnpm --filter @portfolio/web cv:pdf"
   }
 }

@@ -1,0 +1,55 @@
+ALEJO DE LA ARENA
+Desarrollador full-stack · React · TypeScript · Next.js · Supabase
+Buenos Aires, Argentina (UTC−3) · alejodelaarenaa@gmail.com
+adla-portfolio.vercel.app · linkedin.com/in/alejo-de-la-arena · github.com/Alejo-de-la-Arena
+
+Perfil
+Desarrollador full-stack que construye aplicaciones web en producción desde abril de 2024. Hice una plataforma de e-commerce que procesó más de 1.000 pedidos, paneles que los clientes operan sin depender de un desarrollador e integraciones con pasarelas de pago, operadores logísticos y CRMs. Me enfoco en lo que se rompe en producción: confirmación de pagos, reintentos, permisos y reglas de datos aplicadas en la base. Hoy profundizando en Go y sistemas con IA.
+
+Experiencia: freelance (desde abr. 2024)
+
+Solution Perfumes: Desarrollador full-stack | feb.–sep. 2026
+E-commerce a medida que reemplazó a Tienda Nube, para los canales minorista y mayorista. En producción de abril a octubre de 2026: la marca pasó de ~80 a ~300 pedidos mensuales, y a mediados de septiembre la plataforma había procesado 1.086 pedidos de 1.006 compradores únicos. Después, el cliente migró a Shopify por sus cambios de logística.
+
+Checkout con Mercado Pago donde el pago se confirma desde el servidor con Mercado Pago, nunca por la redirección; webhooks verificados con HMAC.
+Integración con Correo Argentino (cotización, retiro en sucursal, despacho y tracking): reintentos solo ante errores de red, nunca ante 5xx, para reducir envíos duplicados.
+Meta Conversions API desde el servidor con deduplicación de eventos, y validación de stock en el servidor antes de crear pedidos.
+Stack: React, Vite, Node.js/Express, Supabase (Postgres), Mercado Pago, Cloudflare R2.
+
+FORMAT: Diseñador y desarrollador full-stack | ago. 2026 – actualidad
+Sitio para un ciclo de música electrónica de Buenos Aires donde cada Season mensual trae su propia identidad visual, derivada de los datos.
+
+Panel que los organizadores operan por su cuenta (Seasons, fechas, lineups, contenido), con Server Actions y revalidación de rutas, sin redeploys.
+Escritura restringida a administradores con RLS en Postgres y verificada otra vez en cada Server Action; suite de Playwright contra un Supabase local.
+Shader GLSL propio (Three.js) que dibuja una trama halftone según la Season activa.
+Stack: Next.js 15, React 19, TypeScript, Supabase, Three.js, Playwright.
+
+Don Teófilo Amoblamientos: Diseñador y desarrollador full-stack | jul.–oct. 2026
+Marca, sitio y panel para una carpintería a medida; definí el alcance a partir de un pedido abierto.
+
+Planos SVG generados desde datos en milímetros; reglas de visibilidad aplicadas en la base de datos con RLS.
+Stack: React, Vite, Supabase.
+
+Otros clientes: Renová Tu Cocina, Espacio BOA, MDVproyectos, Fefe Bakes, Laura Kyriazis Law Group (San Francisco).
+
+Experiencia: relación de dependencia
+
+Zetenta: Web Developer | abr.–oct. 2025
+Agencia de servicios web; más de 10 proyectos en simultáneo junto a diseñadores y PMs.
+
+Manantial: sitio de más de 45 páginas desde Figma con Gutenberg y ACF, editable por completo por el equipo del cliente.
+Go Building: formularios integrados con los pipelines de Kommo CRM.
+Stack: WordPress, PHP, JavaScript, Sass, ACF.
+
+Habilidades
+
+Lenguajes: TypeScript, JavaScript, PHP, SQL; Go (aprendiendo)
+Frontend: React, Next.js (App Router), Tailwind CSS, Framer Motion, Three.js/GLSL
+Backend y datos: Node.js, Express, Supabase/PostgreSQL (RLS), APIs REST, webhooks
+Integraciones: Mercado Pago, Correo Argentino, Meta Conversions API, Kommo CRM, Resend
+Testing y herramientas: Vitest, Playwright, Git/GitHub, Vercel, Cloudflare
+
+Educación
+Tecnicatura Universitaria en Programación de Sistemas, UCES, Buenos Aires | 2024–2027 (prevista)
+
+Idiomas: español (nativo), inglés (B2)

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { contentSuffixes, contentPaths, workImagePaths, ogImagePath } from "../lib/routes.ts";
+import { contentSuffixes, contentPaths, workImagePaths, ogImagePath, cvPaths, cvPdfPath } from "../lib/routes.ts";
 import { caseStudies } from "../content/case-studies.ts";
 import { projectEntries } from "../content/projects.ts";
 import { locales } from "../content/types.ts";
@@ -42,6 +42,9 @@ for (const locale of locales) {
     assert.deepEqual(og("og:site_name"), ["Alejo de la Arena"], "og:site_name: " + path);
     assert.ok(meta.some((tag) => tag.name === "twitter:card" && tag.content === "summary_large_image"), "twitter:card: " + path);
     assert.ok(tags(html, "a").some((a) => a["aria-current"] === "page" && a.hreflang === locale));
+    if (suffix === "") {
+      assert.ok(tags(html, "a").some((a) => a.href === cvPdfPath(locale) && "download" in a && a.type === "application/pdf"), "CV download link: " + path);
+    }
     if (suffix.startsWith("/work/")) {
       assert.match(html, /<h2[ >]/); assert.match(html, /<ul[ >]/);
       assert.match(html, /<strong[ >]/); assert.match(html, /<time /);
@@ -107,6 +110,23 @@ for (const locale of locales) {
   assert.deepEqual([...png.slice(1, 4)], [80, 78, 71], "PNG signature: " + path);
   assert.deepEqual([view.getUint32(16), view.getUint32(20)], [1200, 630], "PNG size: " + path);
   console.log("200 + png + 1200x630: " + path);
+}
+for (const [index, locale] of locales.entries()) {
+  // CV page: static, noindex, only reachable to print the PDF (never in the sitemap, checked above).
+  const path = cvPaths[index];
+  assert.equal(manifest.routes[path]?.compute, "static", "Dynamic compute: " + path); assert.equal(manifest.routes[path].response, "complete", "Incomplete prerender: " + path);
+  const response = await get(path);
+  assert.equal(response.status, 200, path);
+  const html = await response.text();
+  assert.equal(tags(html, "html")[0]?.lang, locale, path);
+  assert.ok(tags(html, "meta").some((tag) => tag.name === "robots" && tag.content.includes("noindex") && tag.content.includes("nofollow")), "noindex: " + path);
+  console.log("STATIC + 200 + lang + noindex: " + path);
+  const pdfPath = cvPdfPath(locale);
+  const pdf = await get(pdfPath);
+  assert.equal(pdf.status, 200, pdfPath);
+  assert.equal(pdf.headers.get("content-type"), "application/pdf", pdfPath);
+  assert.equal(new TextDecoder().decode((await pdf.arrayBuffer()).slice(0, 5)), "%PDF-", "PDF signature: " + pdfPath);
+  console.log("200 + application/pdf: " + pdfPath);
 }
 for (const [path, type] of [["/favicon.ico", "image/"], ["/icon.svg", "image/svg+xml"]]) {
   const response = await get(path);
