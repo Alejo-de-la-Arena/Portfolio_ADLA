@@ -181,3 +181,12 @@ Dos detalles que salieron del chequeo del PDF, porque cambian lo que extrae un A
 
 **Publicación.** Cada PDF tiene su excepción exacta en el matcher (`cv/alejo-de-la-arena-cv-(?:es|en)\.pdf$`). El bloque de contacto de la home enlaza al del idioma de la página con `download`. `verify:build` exige 200 y `application/pdf` en los dos, `/es/cv` y `/en/cv` estáticas con `noindex, nofollow`, y el enlace de descarga en cada home.
 Fuente local: 01-app/03-api-reference/04-functions/generate-metadata.md (`robots`).
+
+## Etapa 9.0: revisión de Codex (2026-11-30)
+
+**Analytics solo en producción de Vercel.** `inject()` corría también en `next dev`, en un `next start` local y en los previews. Ahora `components/analytics.tsx` lo llama solo si `process.env.NEXT_PUBLIC_VERCEL_ENV === "production"`. Es una variable de entorno de framework que Vercel expone a Next.js en cada build (`production`, `preview` o `development`), siempre que la opción «Automatically expose System Environment Variables» del proyecto siga activa, que es el valor por defecto. Next la reemplaza por su valor en el bundle durante el build, siempre que se lea de forma literal; un test lo exige. `NODE_ENV` no sirve: vale `production` también en los previews. Comprobado en esta versión con Turbopack: con la variable definida, el chunk queda con `("production")`; sin definir, queda la lectura de `process.env`, que en el navegador da `undefined`, así que no se inyecta nada.
+Fuentes: 01-app/02-guides/environment-variables.md («Bundling Environment Variables for the Browser») y vercel.com/docs/environment-variables/framework-environment-variables.
+
+**`SITE_URL` obligatoria en Vercel.** `resolveSiteUrl()` en `lib/metadata.ts` hace fallar el build si corre en Vercel (`VERCEL=1`, presente en todos los builds de la plataforma, incluidos los previews) y `SITE_URL` falta, es local (`localhost`, `127.0.0.1`, `[::1]`) o es el portfolio anterior (`portfolio-adla.vercel.app`). Fuera de Vercel sigue el fallback a `http://localhost:3000` para desarrollo. Como también aplica a los previews, `SITE_URL` tiene que estar definida en Preview, no solo en Production. En un preview, el canonical apunta igual a producción, y eso está bien porque los previews llevan `noindex`.
+
+**CI con verificación HTTP.** `.github/workflows/web.yml` compila con `SITE_URL=https://adla-portfolio.vercel.app`, levanta `next start`, espera a que `/es` responda y corre `verify:build` contra él. Así, en cada PR se comprueban canonical, hreflang, sitemap, Open Graph, 404, CV y PDF con el origen de producción.

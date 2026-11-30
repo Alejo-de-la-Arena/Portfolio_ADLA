@@ -25,4 +25,20 @@ jobs:
       # Includes content/cv-pdf.test.ts: fails if content/cv.ts changed and public/cv/*.pdf were not regenerated.
       - name: Tests (including the CV PDF check)
         run: pnpm test
-      - run: pnpm build
+      # Same origin as production, so canonical, hreflang, sitemap and og:image are checked as published.
+      - name: Build
+        run: pnpm build
+        env:
+          SITE_URL: https://adla-portfolio.vercel.app
+      - name: Verify the build over HTTP (next start)
+        env:
+          SITE_URL: https://adla-portfolio.vercel.app
+          TEST_BASE_URL: http://localhost:3000
+        run: |
+          pnpm start > next-start.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf -o /dev/null "$TEST_BASE_URL/es" && break
+            sleep 1
+          done
+          curl -sf -o /dev/null "$TEST_BASE_URL/es" || { cat next-start.log; exit 1; }
+          pnpm verify:build
