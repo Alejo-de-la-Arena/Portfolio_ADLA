@@ -78,6 +78,7 @@ export const caseStudies: readonly CaseStudy[] = [
     ],
     "stack": [
       "React",
+      "Vite",
       "Node.js",
       "Mercado Pago",
       "REST API",
