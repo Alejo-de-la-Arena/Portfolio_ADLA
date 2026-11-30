@@ -114,6 +114,10 @@ Total tuyo: etapa 9 ~16–22 h + 7.0 12–16 h ≈ **28–38 h, entre tres y cua
 
 Si una semana se corta, se mueve 7.0 y no el lanzamiento: el lanzamiento tiene una fecha que importa (antes de que los procesos de selección se frenen en la segunda mitad de diciembre) y 7.0 no. La publicación en LinkedIn puede esperar a la primera semana de enero si el sitio sale cerca de las fiestas: el sitio y el CV sirven para postularte desde el día en que salen.
 
+## Pendientes para después del lanzamiento
+
+- CV: estilo más trabajado manteniendo una columna y legibilidad ATS.
+
 ## Más adelante: dominio propio
 
 No entra en esta etapa. Cuando se compre, cambia esto y nada más:
