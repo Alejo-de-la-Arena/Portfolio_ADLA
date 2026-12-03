@@ -25,6 +25,7 @@
   font: 600 0.9375rem/1 var(--font-jetbrains); cursor: pointer;
 }
 .copy:hover { background: var(--ink); color: var(--bg); }
+.copy:active { translate: 0 1px; }
 .emailItem [data-copy-failed] { flex-basis: 100%; }
 .email, .profileLink { display: inline-flex; align-items: center; min-height: 2.75rem; }
 /* Phones: the copy button and the profile links stack, so give the rows real air (all targets stay 44px). */
@@ -42,7 +43,7 @@
 .featured { margin-top: clamp(3.5rem, 7vw, 6rem); }
 
 /* Other work: the names as a typographic wall, grouped by who it was for. */
-.other { margin-top: clamp(5rem, 10vw, 9rem); }
+.other { margin-top: var(--section-gap); }
 .other .sectionTitle { padding-bottom: 1rem; margin-inline: var(--gutter); padding-inline: 0; border-bottom: 2px solid var(--ink); }
 .group { padding: 1rem var(--gutter) 0; display: grid; gap: 0.5rem; }
 .groupLabel { margin: 0; font: 600 0.9375rem/1.5 var(--font-jetbrains); }

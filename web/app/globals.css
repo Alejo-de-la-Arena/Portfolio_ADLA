@@ -16,6 +16,10 @@
   --field: #35D3EA;
   --gutter: 1rem; --max: 90rem;
   --body-size: 1.0625rem; --body-leading: 1.6;
+  /* Rhythm: one gap between major blocks of a page, one between a page's last block and the footer. */
+  --section-gap: clamp(4.5rem, 9vw, 8rem); --footer-gap: clamp(3.5rem, 7vw, 6rem);
+  /* Motion: everything answers an action or a scroll, settles fast and never overshoots. */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1); --quick: 160ms; --settle: 280ms;
   color-scheme: light dark;
   scroll-padding-top: 1rem;
 }
@@ -29,7 +33,12 @@ body {
   font-family: var(--font-hanken); font-size: var(--body-size); line-height: var(--body-leading);
 }
 code, pre, kbd, samp, time, .data { font-family: var(--font-jetbrains); }
-a { color: inherit; text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+a {
+  color: inherit; text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 0.2em;
+  transition: text-decoration-thickness var(--quick) var(--ease-out), text-underline-offset var(--quick) var(--ease-out);
+}
+/* Hover thickens the signal line and tucks it closer: the link answers without moving the text. */
+a:hover { text-decoration-thickness: 4px; text-underline-offset: 0.14em; }
 a:focus-visible, button:focus-visible, [tabindex="-1"]:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -37,12 +46,47 @@ a:focus-visible, button:focus-visible, [tabindex="-1"]:focus-visible { outline: 
 .site-header { padding: 1rem var(--gutter); border-bottom: 2px solid var(--ink); }
 .site-header nav, .site-footer nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-weight: 600; font-size: 1.0625rem; }
 .site-header a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+/* Current section: the thick signal bar the design reserves for "you are here" (3:1 is enough for it). */
+.site-header a[aria-current], .site-footer a[aria-current="page"] { text-decoration-thickness: 5px; text-underline-offset: 0.3em; }
+.site-header a:not([aria-current]):hover { text-decoration-thickness: 4px; }
 /* Navigation is not part of a printed page (the CV PDF is printed from /[locale]/cv). */
 @media print { .site-header { display: none; } }
-.site-footer { padding: 2rem var(--gutter) 3rem; margin-top: 3rem; border-top: 2px solid var(--ink); }
+.site-footer { padding: 2rem var(--gutter) 3rem; margin-top: var(--footer-gap); border-top: 2px solid var(--ink); }
 .site-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
-/* Fallback page bodies (not-found inside the layout) */
-.plain-page { padding: 3rem var(--gutter); max-width: 44rem; }
-.plain-page h1 { margin: 0 0 1rem; font-family: var(--font-bricolage); font-weight: 800; font-stretch: 80%; font-size: clamp(2.5rem, 8vw, 5rem); line-height: 0.95; }
-.plain-page p { margin: 0 0 1rem; }
+/* Not-found inside the layout: a poster of its own. The 404 is the headline; the page title and the way
+   back sit under a 2px rule, like every other block on the site. */
+.plain-page { padding: clamp(2rem, 5vw, 4rem) var(--gutter) 0; }
+.plain-page::before {
+  content: "404" / ""; display: block; font-family: var(--font-bricolage); font-weight: 800; font-stretch: 75%;
+  font-variation-settings: "opsz" 96; font-size: clamp(8rem, 38vw, 30rem); line-height: 0.78; letter-spacing: -0.03em;
+}
+.plain-page h1 {
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 1rem; padding-top: 1.5rem; border-top: 2px solid var(--ink);
+  font-family: var(--font-bricolage); font-weight: 800; font-stretch: 80%; font-variation-settings: "opsz" 72;
+  font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1;
+}
+.plain-page p { margin: 0 0 1rem; max-width: 44ch; font-size: 1.1875rem; }
+.plain-page a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; font-size: 1.1875rem; }
+
+/* Page transitions (React <ViewTransition>, docs/decisiones-next.md). The old page leaves fast, the new one
+   settles in from a short rise; the header has its own name, so it never blinks. */
+.site-header { view-transition-name: site-header; }
+::view-transition-old(.page) { animation: page-out 140ms ease-in both; }
+::view-transition-new(.page) { animation: page-in var(--settle) var(--ease-out) 60ms both; }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; translate: 0 0.75rem; } }
+/* Home poster -> case study: the project's field grows into the case header. Both snapshots are pinned to the
+   top-left and cropped, not stretched, so the title never distorts while the block changes size. */
+::view-transition-group(.field-morph) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }
+::view-transition-old(.field-morph), ::view-transition-new(.field-morph) {
+  height: 100%; width: 100%; object-fit: cover; object-position: left top;
+}
+::view-transition-old(.field-morph) { animation: page-out 180ms ease-in both; }
+::view-transition-new(.field-morph) { animation: field-in 300ms var(--ease-out) 80ms both; }
+@keyframes field-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  a { transition: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

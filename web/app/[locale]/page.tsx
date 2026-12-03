@@ -9,6 +9,7 @@ import { cvPdfPath } from "@/lib/routes";
 import { LanguageSelector } from "@/components/language-selector";
 import { CasePoster } from "@/components/case-poster";
 import { CopyButton } from "@/components/copy-button";
+import { DownloadLink } from "@/components/download-link";
 import s from "./home.module.css";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">) {
@@ -44,7 +45,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               </li>
               {profile.contact.links.map((link) => <li key={link.href}><a href={link.href} className={s.profileLink}>{link.label}</a></li>)}
               {/* The CV in the page's language; the file name already says which. */}
-              <li><a href={cvPdfPath(locale)} download type="application/pdf" className={s.profileLink}>{d.downloadCv[locale]}</a></li>
+              <li><DownloadLink href={cvPdfPath(locale)} className={s.profileLink}>{d.downloadCv[locale]}</DownloadLink></li>
             </ul>
           </section>
         </div>

@@ -1,0 +1,30 @@
+/* Contact micro-interactions: copy the email, download the CV. Both answer the click and settle. */
+.copy { display: inline-grid; align-items: center; transition: background-color var(--quick) var(--ease-out), color var(--quick) var(--ease-out), border-color var(--quick) var(--ease-out); }
+.label { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.4em; visibility: hidden; }
+.label[data-active] { visibility: visible; }
+/* Copied: signal orange with black text (5:1 in light, 7:1 in dark), whatever the hover state. */
+.copy[data-state="copied"], .copy[data-state="copied"]:hover { background: var(--signal); border-color: var(--signal); color: #000000; }
+.check { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: square; }
+.check path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.label[data-active] .check path { animation: draw 260ms var(--ease-out) 60ms forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.download { gap: 0.45em; }
+.arrow { width: 0.62em; height: 0.85em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: square; overflow: visible; }
+.arrow path:first-child { transition: translate var(--quick) var(--ease-out); }
+.download:hover .arrow path:first-child { translate: 0 1.5px; }
+/* Clicked: the arrow drops through the baseline and comes back from above. */
+.download[data-dropped] .arrow path:first-child { animation: drop 620ms var(--ease-out); }
+@keyframes drop {
+  0% { translate: 0 0; opacity: 1; }
+  40% { translate: 0 7px; opacity: 0; }
+  41% { translate: 0 -8px; opacity: 0; }
+  100% { translate: 0 0; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy, .arrow path:first-child { transition: none; }
+  .label[data-active] .check path { animation: none; stroke-dashoffset: 0; }
+  .download:hover .arrow path:first-child { translate: none; }
+  .download[data-dropped] .arrow path:first-child { animation: none; }
+}
