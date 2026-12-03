@@ -9,9 +9,11 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "verify:build": "node --experimental-strip-types scripts/verify-build.mjs"
+    "verify:build": "node --experimental-strip-types scripts/verify-build.mjs",
+    "cv:pdf": "node --experimental-strip-types scripts/generate-cv.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "2.0.1",
     "next": "16.4.5",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -23,6 +25,8 @@
     "@types/react-dom": "19.3.0",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.5",
+    "pdfjs-dist": "6.5.438",
+    "playwright-core": "1.65.1",
     "tailwindcss": "4.3.4",
     "typescript": "6.0.3",
     "vitest": "5.1.0"

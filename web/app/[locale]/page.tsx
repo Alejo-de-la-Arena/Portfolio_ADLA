@@ -5,6 +5,7 @@ import { employments, projectEntries } from "@/content/projects";
 import { profile } from "@/content/profile";
 import { requireLocale } from "@/lib/routing";
 import { pageMetadata } from "@/lib/metadata";
+import { cvPdfPath } from "@/lib/routes";
 import { LanguageSelector } from "@/components/language-selector";
 import { CasePoster } from "@/components/case-poster";
 import { CopyButton } from "@/components/copy-button";
@@ -42,6 +43,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
                 <CopyButton value={profile.contact.email} locale={locale} className={s.copy} />
               </li>
               {profile.contact.links.map((link) => <li key={link.href}><a href={link.href} className={s.profileLink}>{link.label}</a></li>)}
+              {/* The CV in the page's language; the file name already says which. */}
+              <li><a href={cvPdfPath(locale)} download type="application/pdf" className={s.profileLink}>{d.downloadCv[locale]}</a></li>
             </ul>
           </section>
         </div>

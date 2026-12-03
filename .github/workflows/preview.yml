@@ -1,0 +1,45 @@
+name: preview
+
+# Runs verify:build against the real Vercel preview, where the soft 404 appeared (next start did not show it).
+# Vercel for GitHub creates a GitHub deployment per push; this runs when the preview deployment succeeds.
+# Deployment Protection is bypassed with the "Protection Bypass for Automation" secret (repository secret
+# VERCEL_AUTOMATION_BYPASS_SECRET); scripts/verify-build.mjs sends it as x-vercel-protection-bypass.
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-preview:
+    if: github.event.deployment_status.state == 'success' && startsWith(github.event.deployment.environment, 'Preview')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.deployment.sha }}
+      # Version from packageManager in the root package.json.
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # verify:build reads the static-route checks from the local .next/prerender-manifest.json, so the same
+      # commit is built here with the same SITE_URL the preview was built with.
+      - name: Build the deployed commit
+        run: pnpm build
+        env:
+          SITE_URL: https://adla-portfolio.vercel.app
+      - name: Verify the Vercel preview over HTTP
+        env:
+          SITE_URL: https://adla-portfolio.vercel.app
+          PREVIEW_URL: ${{ github.event.deployment_status.environment_url }}
+          TARGET_URL: ${{ github.event.deployment_status.target_url }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: |
+          if [ -z "$VERCEL_AUTOMATION_BYPASS_SECRET" ]; then echo "Missing secret VERCEL_AUTOMATION_BYPASS_SECRET"; exit 1; fi
+          base="${PREVIEW_URL:-$TARGET_URL}"
+          base="${base%/}"
+          echo "Preview: $base"
+          TEST_BASE_URL="$base" pnpm verify:build

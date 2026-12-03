@@ -37,6 +37,8 @@ a:focus-visible, button:focus-visible, [tabindex="-1"]:focus-visible { outline: 
 .site-header { padding: 1rem var(--gutter); border-bottom: 2px solid var(--ink); }
 .site-header nav, .site-footer nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-weight: 600; font-size: 1.0625rem; }
 .site-header a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+/* Navigation is not part of a printed page (the CV PDF is printed from /[locale]/cv). */
+@media print { .site-header { display: none; } }
 .site-footer { padding: 2rem var(--gutter) 3rem; margin-top: 3rem; border-top: 2px solid var(--ink); }
 .site-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 

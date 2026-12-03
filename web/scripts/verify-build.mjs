@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { contentSuffixes, contentPaths, workImagePaths } from "../lib/routes.ts";
+import { contentSuffixes, contentPaths, workImagePaths, ogImagePath, cvPaths, cvPdfPath } from "../lib/routes.ts";
 import { caseStudies } from "../content/case-studies.ts";
 import { projectEntries } from "../content/projects.ts";
 import { locales } from "../content/types.ts";
@@ -9,6 +9,9 @@ import { dictionary as d } from "../content/dictionary.ts";
 const manifest = JSON.parse(await readFile(new URL("../.next/prerender-manifest.json", import.meta.url), "utf8"));
 const base = process.env.TEST_BASE_URL ?? "http://localhost:3000";
 const site = process.env.SITE_URL ?? "http://localhost:3000";
+// Previews de Vercel con Deployment Protection: el secreto de "Protection Bypass for Automation" va por entorno, nunca en el repo.
+const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
+const get = (path, init = {}) => fetch(base + path, { ...init, headers: { ...(bypass ? { "x-vercel-protection-bypass": bypass } : {}), ...init.headers } });
 assert.equal(contentPaths.length, locales.length * contentSuffixes.length);
 const tags = (html, name) => [...html.matchAll(new RegExp("<" + name + "\\b[^>]*>", "g"))].map(([tag]) =>
   Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, key, value]) => [key.toLowerCase(), value])));
@@ -19,7 +22,7 @@ for (const locale of locales) {
     assert.ok(contentPaths.includes(path));
     assert.ok(manifest.routes[path], "Missing static route: " + path);
     assert.equal(manifest.routes[path].compute, "static", "Dynamic compute: " + path); assert.equal(manifest.routes[path].response, "complete", "Incomplete prerender: " + path);
-    const response = await fetch(base + path);
+    const response = await get(path);
     assert.equal(response.status, 200, path);
     const html = await response.text();
     assert.equal(tags(html, "html")[0]?.lang, locale);
@@ -33,7 +36,15 @@ for (const locale of locales) {
     for (const property of ["og:title", "og:description", "og:type", "og:url", "og:locale"]) {
       assert.ok(meta.some((tag) => tag.property === property && tag.content), "Missing " + property);
     }
+    const og = (property) => meta.filter((tag) => tag.property === property).map((tag) => tag.content);
+    assert.deepEqual(og("og:image"), [new URL(ogImagePath(locale), site).href], "og:image: " + path);
+    assert.deepEqual(og("og:image:alt"), [d.ogImageAlt[locale]], "og:image:alt: " + path);
+    assert.deepEqual(og("og:site_name"), ["Alejo de la Arena"], "og:site_name: " + path);
+    assert.ok(meta.some((tag) => tag.name === "twitter:card" && tag.content === "summary_large_image"), "twitter:card: " + path);
     assert.ok(tags(html, "a").some((a) => a["aria-current"] === "page" && a.hreflang === locale));
+    if (suffix === "") {
+      assert.ok(tags(html, "a").some((a) => a.href === cvPdfPath(locale) && "download" in a && a.type === "application/pdf"), "CV download link: " + path);
+    }
     if (suffix.startsWith("/work/")) {
       assert.match(html, /<h2[ >]/); assert.match(html, /<ul[ >]/);
       assert.match(html, /<strong[ >]/); assert.match(html, /<time /);
@@ -46,7 +57,7 @@ for (const locale of locales) {
   }
 }
 for (const [language, target] of [["en-US", "/en"], ["es-AR", "/es"], ["es;q=0.2,en;q=0.9", "/en"], ["fr", "/es"]]) {
-  const response = await fetch(base + "/?source=check", { headers: { "Accept-Language": language }, redirect: "manual" });
+  const response = await get("/?source=check", { headers: { "Accept-Language": language }, redirect: "manual" });
   assert.equal(response.status, 307);
   assert.equal(new URL(response.headers.get("location"), base).pathname, target);
   assert.equal(new URL(response.headers.get("location"), base).search, "?source=check");
@@ -57,7 +68,7 @@ for (const [path, locale] of [
   ["/work/format/missing.png", "es"],
   ["/fr", "es"], ["/missing/deep", "es"], ["/fonts/no-existe.woff2", "es"], ["/es/no-existe", "es"], ["/es/preview/b", "es"], ["/en/preview/a", "en"],
 ]) {
-  const response = await fetch(base + path);
+  const response = await get(path);
   assert.equal(response.status, 404, path);
   const html = await response.text();
   assert.equal(tags(html, "html")[0]?.lang, locale, path);
@@ -65,8 +76,60 @@ for (const [path, locale] of [
   assert.ok(tags(html, "meta").some((tag) => tag.name === "robots" && tag.content.includes("noindex")), path);
   console.log("404 + lang + translation + noindex: " + path);
 }
+{
+  const response = await get("/robots.txt");
+  assert.equal(response.status, 200, "/robots.txt");
+  assert.ok(response.headers.get("content-type")?.startsWith("text/plain"), "/robots.txt type");
+  const robots = await response.text();
+  assert.match(robots, /^User-Agent: \*$/m); assert.match(robots, /^Allow: \/$/m);
+  assert.ok(robots.includes("Sitemap: " + new URL("/sitemap.xml", site).href), "robots sitemap");
+  console.log("200 + text/plain + sitemap: /robots.txt");
+}
+{
+  const response = await get("/sitemap.xml");
+  assert.equal(response.status, 200, "/sitemap.xml");
+  assert.ok(response.headers.get("content-type")?.startsWith("application/xml"), "/sitemap.xml type");
+  const xml = await response.text();
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => loc);
+  assert.deepEqual([...urls].sort(), contentPaths.map((path) => new URL(path, site).href).sort(), "sitemap locs");
+  for (const suffix of contentSuffixes) {
+    for (const language of [...locales, "x-default"]) {
+      const href = new URL("/" + (language === "x-default" ? "es" : language) + suffix, site).href;
+      assert.ok(xml.includes('hreflang="' + language + '" href="' + href + '"'), "sitemap hreflang " + language + ": " + suffix);
+    }
+  }
+  console.log("200 + xml + " + urls.length + " URLs + hreflang: /sitemap.xml");
+}
+for (const locale of locales) {
+  const path = ogImagePath(locale);
+  const response = await get(path);
+  assert.equal(response.status, 200, path);
+  assert.equal(response.headers.get("content-type"), "image/png", path);
+  const png = new Uint8Array(await response.arrayBuffer());
+  const view = new DataView(png.buffer);
+  assert.deepEqual([...png.slice(1, 4)], [80, 78, 71], "PNG signature: " + path);
+  assert.deepEqual([view.getUint32(16), view.getUint32(20)], [1200, 630], "PNG size: " + path);
+  console.log("200 + png + 1200x630: " + path);
+}
+for (const [index, locale] of locales.entries()) {
+  // CV page: static, noindex, only reachable to print the PDF (never in the sitemap, checked above).
+  const path = cvPaths[index];
+  assert.equal(manifest.routes[path]?.compute, "static", "Dynamic compute: " + path); assert.equal(manifest.routes[path].response, "complete", "Incomplete prerender: " + path);
+  const response = await get(path);
+  assert.equal(response.status, 200, path);
+  const html = await response.text();
+  assert.equal(tags(html, "html")[0]?.lang, locale, path);
+  assert.ok(tags(html, "meta").some((tag) => tag.name === "robots" && tag.content.includes("noindex") && tag.content.includes("nofollow")), "noindex: " + path);
+  console.log("STATIC + 200 + lang + noindex: " + path);
+  const pdfPath = cvPdfPath(locale);
+  const pdf = await get(pdfPath);
+  assert.equal(pdf.status, 200, pdfPath);
+  assert.equal(pdf.headers.get("content-type"), "application/pdf", pdfPath);
+  assert.equal(new TextDecoder().decode((await pdf.arrayBuffer()).slice(0, 5)), "%PDF-", "PDF signature: " + pdfPath);
+  console.log("200 + application/pdf: " + pdfPath);
+}
 for (const [path, type] of [["/favicon.ico", "image/"], ["/icon.svg", "image/svg+xml"]]) {
-  const response = await fetch(base + path);
+  const response = await get(path);
   assert.equal(response.status, 200, path);
   assert.ok(response.headers.get("content-type")?.startsWith(type), path);
   assert.ok((await response.arrayBuffer()).byteLength > 0, path);
@@ -74,7 +137,7 @@ for (const [path, type] of [["/favicon.ico", "image/"], ["/icon.svg", "image/svg
 }
 for (const path of workImagePaths) {
   for (const imagePath of [path, "/_next/image?url=" + encodeURIComponent(path) + "&w=640&q=75"]) {
-    const response = await fetch(base + imagePath);
+    const response = await get(imagePath);
     assert.equal(response.status, 200, imagePath);
     assert.ok(response.headers.get("content-type")?.startsWith("image/"), imagePath);
     assert.ok((await response.arrayBuffer()).byteLength > 0, imagePath);

@@ -1,0 +1,45 @@
+/* One A4 page, one column. Body text is 10pt Hanken; JetBrains Mono at 9pt only for contact, dates and
+   stack lines. Always light: it is a document to print, whatever the viewer's color scheme. */
+@page { size: A4; margin: 12mm 14mm; }
+
+.sheet {
+  --ink: #000000; --bg: #FFFFFF; --signal: #D9480F;
+  color: var(--ink); background: var(--bg);
+  font-family: var(--font-hanken); font-size: 10pt; line-height: 1.28;
+  box-sizing: border-box; width: 210mm; max-width: 100%; margin: 2rem auto; padding: 12mm 14mm;
+  border: 2px solid var(--ink);
+}
+.sheet p, .sheet ul, .sheet h1, .sheet h2, .sheet h3 { margin: 0; }
+.sheet ul { list-style: none; padding: 0; }
+.sheet a { text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.sheet strong { font-weight: 700; }
+
+.header { margin-bottom: 1pt; }
+.name {
+  font-family: var(--font-bricolage); font-weight: 800; font-stretch: 75%; font-variation-settings: "opsz" 96;
+  font-size: 26pt; line-height: 1; text-transform: uppercase; margin-bottom: 3pt;
+}
+.title { font-weight: 600; font-size: 10.5pt; margin-bottom: 1pt; }
+.meta, .stack, .dates { font-family: var(--font-jetbrains); font-size: 9pt; }
+
+.heading {
+  /* No text-transform here: it would change the text a parser extracts. */
+  font-size: 10.5pt; font-weight: 700;
+  border-top: 1.5px solid var(--ink); padding-top: 2.5pt; margin: 7pt 0 2pt;
+}
+.entry { margin-top: 4pt; }
+.entryHeading { font-size: 10pt; font-weight: 700; margin-bottom: 1pt; }
+.entryHeading .dates { font-weight: 400; }
+/* Marker drawn as a background, not a character or a positioned box: the extracted text stays exactly the
+   CV's text, and in flow order (Chromium paints positioned boxes later, after the rest of the page). */
+.bullets li {
+  padding-left: 9pt;
+  background: linear-gradient(var(--signal), var(--signal)) no-repeat 1pt 0.45em / 3.5pt 3.5pt;
+}
+.stack { color: #333333; margin-top: 1pt; }
+.others { margin-top: 4pt; }
+.languages { margin-top: 2pt; }
+
+@media print {
+  .sheet { width: auto; margin: 0; padding: 0; border: 0; }
+}
