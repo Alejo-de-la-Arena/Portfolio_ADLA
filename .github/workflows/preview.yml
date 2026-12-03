@@ -1,23 +1,35 @@
 name: preview
 
 # Runs verify:build against the real Vercel preview, where the soft 404 appeared (next start did not show it).
-# Vercel for GitHub creates a GitHub deployment per push; this runs when the preview deployment succeeds.
+# Vercel for GitHub sends a repository_dispatch event (type vercel.deployment.success) when a deployment is ready;
+# it never fired deployment_status here. The payload carries the deployment URL (client_payload.url) and the
+# commit (client_payload.git.sha). GitHub only runs repository_dispatch workflows from the default branch.
+# Docs: https://vercel.com/docs/git/vercel-for-github (repository_dispatch events).
 # Deployment Protection is bypassed with the "Protection Bypass for Automation" secret (repository secret
 # VERCEL_AUTOMATION_BYPASS_SECRET); scripts/verify-build.mjs sends it as x-vercel-protection-bypass.
 on:
-  deployment_status:
+  repository_dispatch:
+    types:
+      - 'vercel.deployment.success'
 
 permissions:
   contents: read
 
 jobs:
   verify-preview:
-    if: github.event.deployment_status.state == 'success' && startsWith(github.event.deployment.environment, 'Preview')
+    # Production is checked by the web workflow on main; this one is for previews.
+    if: github.event.client_payload.environment != 'production'
     runs-on: ubuntu-latest
     steps:
+      - name: Dispatch payload
+        env:
+          ENVIRONMENT: ${{ github.event.client_payload.environment }}
+          URL: ${{ github.event.client_payload.url }}
+          SHA: ${{ github.event.client_payload.git.sha }}
+        run: echo "environment=$ENVIRONMENT url=$URL sha=$SHA"
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.deployment.sha }}
+          ref: ${{ github.event.client_payload.git.sha }}
       # Version from packageManager in the root package.json.
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v5
@@ -34,12 +46,12 @@ jobs:
       - name: Verify the Vercel preview over HTTP
         env:
           SITE_URL: https://adla-portfolio.vercel.app
-          PREVIEW_URL: ${{ github.event.deployment_status.environment_url }}
-          TARGET_URL: ${{ github.event.deployment_status.target_url }}
+          PREVIEW_URL: ${{ github.event.client_payload.url }}
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: |
           if [ -z "$VERCEL_AUTOMATION_BYPASS_SECRET" ]; then echo "Missing secret VERCEL_AUTOMATION_BYPASS_SECRET"; exit 1; fi
-          base="${PREVIEW_URL:-$TARGET_URL}"
+          if [ -z "$PREVIEW_URL" ]; then echo "The dispatch payload has no url"; exit 1; fi
+          case "$PREVIEW_URL" in http*) base="$PREVIEW_URL" ;; *) base="https://$PREVIEW_URL" ;; esac
           base="${base%/}"
           echo "Preview: $base"
           TEST_BASE_URL="$base" pnpm verify:build
