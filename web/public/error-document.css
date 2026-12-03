@@ -1,6 +1,8 @@
 /* Static 404 documents served by Proxy (lib/not-found-document.ts). Same language as the site's direction B:
    pure black and white, 2px rules, the number as the headline, signal orange only on the link. Only the two
-   fonts in public/fonts are served here, so the display figure is Hanken at its heaviest. */
+   fonts in public/fonts are served here, so the display figure is Hanken at its heaviest. Its "4" has almost no
+   side bearing, so the figure sits on the column edge with no pull to the left (a negative margin made it
+   overhang the rule by ~18px). */
 @font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 :root { color-scheme: light dark; --bg: #FFFFFF; --ink: #000000; --signal: #D9480F; }
 @media (prefers-color-scheme: dark) { :root { --bg: #000000; --ink: #FFFFFF; --signal: #FF6A2B; } }
@@ -8,7 +10,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Hanken
 main { padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem) 4rem; }
 main::before {
   content: "404" / ""; display: block; font-weight: 900; font-size: clamp(8rem, 36vw, 28rem);
-  line-height: 0.8; letter-spacing: -0.06em; margin-left: -0.04em;
+  line-height: 0.8; letter-spacing: -0.06em;
 }
 h1 { margin: 0 0 0.75rem; font-size: clamp(1.75rem, 4.5vw, 3rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.01em; }
 p { margin: 0 0 0.5rem; max-width: 44ch; font-size: 1.1875rem; }
