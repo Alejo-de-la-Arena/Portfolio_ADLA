@@ -56,7 +56,7 @@ Otros clientes: Renová Tu Cocina, Espacio BOA, MDVproyectos, Fefe Bakes, Laura 
 Aptitudes: React · Next.js · TypeScript · Node.js · Supabase · PostgreSQL · Mercado Pago
 
 **Web Developer · Zetenta**
-abr. 2025 – oct. 2025 · Relación de dependencia (elegí en LinkedIn si fue jornada completa o parcial: el CV no lo dice)
+abr. 2025 – oct. 2025 · Jornada completa, relación de dependencia
 
 Agencia de servicios web. Trabajé en más de 10 proyectos en simultáneo junto a diseñadores y PMs.
 - Manantial: sitio de más de 45 páginas desde Figma con Gutenberg y ACF, que el equipo del cliente edita por completo.
@@ -114,7 +114,7 @@ Other clients: Renová Tu Cocina, Espacio BOA, MDVproyectos, Fefe Bakes, Laura K
 Skills: React · Next.js · TypeScript · Node.js · Supabase · PostgreSQL · Mercado Pago
 
 **Web Developer · Zetenta**
-Apr 2025 – Oct 2025 · Employee (pick the type in LinkedIn: the CV only says employment)
+Apr 2025 – Oct 2025 · Full-time
 
 Web agency. I worked on 10+ projects at a time alongside designers and PMs.
 - Manantial: a 45+ page site built from Figma with Gutenberg and ACF, fully editable by the client's team.
