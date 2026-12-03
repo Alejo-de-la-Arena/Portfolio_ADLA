@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { ViewTransition, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { dictionary as d } from "@/content/dictionary";
@@ -29,6 +29,8 @@ export function CasePoster({ study, locale, preload = false }: { study: CaseStud
 
   return <article className={s.poster} aria-labelledby={titleId}
     style={visuals ? { "--field": visuals.accent } as CSSProperties : undefined}>
+    {/* Same name as the case study header: on navigation the field grows into it (globals.css, .field-morph). */}
+    <ViewTransition name={`field-${study.slug}`} share="field-morph" default="none">
     <div className={s.field}>
       <span className={s.order} aria-hidden="true">{study.order}</span>
       <h3 id={titleId} className={s.title}><Link href={href}>{study.title[locale]}</Link></h3>
@@ -38,6 +40,7 @@ export function CasePoster({ study, locale, preload = false }: { study: CaseStud
         <span>{d[study.status][locale]}</span>
       </p>
     </div>
+    </ViewTransition>
     <div className={s.body} data-mobile={mobile ? "" : undefined}>
       {/* A larger pointer target for the same page. The title is the accessible link, so this one is hidden
           from assistive technology and skipped by the keyboard; the full alt texts live in the case study. */}

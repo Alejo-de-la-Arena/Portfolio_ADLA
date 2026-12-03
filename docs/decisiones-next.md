@@ -190,3 +190,15 @@ Fuentes: 01-app/02-guides/environment-variables.md («Bundling Environment Varia
 **`SITE_URL` obligatoria en Vercel.** `resolveSiteUrl()` en `lib/metadata.ts` hace fallar el build si corre en Vercel (`VERCEL=1`, presente en todos los builds de la plataforma, incluidos los previews) y `SITE_URL` falta, es local (`localhost`, `127.0.0.1`, `[::1]`) o es el portfolio anterior (`portfolio-adla.vercel.app`). Fuera de Vercel sigue el fallback a `http://localhost:3000` para desarrollo. Como también aplica a los previews, `SITE_URL` tiene que estar definida en Preview, no solo en Production. En un preview, el canonical apunta igual a producción, y eso está bien porque los previews llevan `noindex`.
 
 **CI con verificación HTTP.** `.github/workflows/web.yml` compila con `SITE_URL=https://adla-portfolio.vercel.app`, levanta `next start`, espera a que `/es` responda y corre `verify:build` contra él. Así, en cada PR se comprueban canonical, hreflang, sitemap, Open Graph, 404, CV y PDF con el origen de producción.
+
+## Etapa 9.1: movimiento y UX (2026-12-03)
+
+**Transiciones entre páginas con `<ViewTransition>` de React.** React 19.3 trae el componente y Next 16 trata cada navegación como una transición, así que se activa sin configuración ni dependencias nuevas. Descarté una librería de animación (Framer Motion, etc.): sumaba peso y un ciclo de montaje propio para algo que el navegador ya hace con la View Transitions API. Sin soporte del navegador, la navegación funciona igual pero sin animar.
+- El layout envuelve `<main>` en `<ViewTransition default="page">`: la página vieja se va en 140 ms y la nueva entra con una subida corta. El header tiene su propio `view-transition-name`, así que no parpadea.
+- El campo de color del cartel en la home y el encabezado del case study comparten `name="field-<slug>"` con `share="field-morph"` y `default="none"`: al abrir un caso, el bloque del proyecto crece hasta convertirse en el encabezado. Las capturas se recortan arriba a la izquierda en vez de estirarse. El morph se forma cuando la página destino ya está precargada; si no, entra con el fundido de página.
+- Con `prefers-reduced-motion` no se anima ningún pseudo-elemento de transición.
+Fuente local: 01-app/02-guides/view-transitions.md y 01-app/03-api-reference/02-components/link.md (`transitionTypes`).
+
+**Entrada de los carteles con scroll timelines de CSS.** Solo los carteles de la home, nunca cada sección: al entrar en pantalla, las capturas suben el último tramo hasta el borde del campo, y la de mobile un poco más atrás. Usa `animation-timeline: view()` dentro de `@supports` y `prefers-reduced-motion: no-preference`, sin JS. Está atada a la posición del scroll, así que no se repite ni hace esperar. Anima `translate` para que el `transform` del hover siga componiendo.
+
+**Navegación con página actual.** `components/site-nav.tsx` es un Client Component con `usePathname`; marca Inicio o Proyectos (un case study cuenta como Proyectos) con `aria-current` y la barra naranja gruesa que la dirección reserva para «estás acá».

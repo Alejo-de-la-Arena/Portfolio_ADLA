@@ -1,3 +1,23 @@
+/* Static 404 documents served by Proxy (lib/not-found-document.ts). Same language as the site's direction B:
+   pure black and white, 2px rules, the number as the headline, signal orange only on the link. Only the two
+   fonts in public/fonts are served here, so the display figure is Hanken at its heaviest. */
 @font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
-body { font-family: "Hanken Grotesk"; line-height: 1.6; max-width: 72ch; margin: 2rem auto; padding: 0 1rem; }
-h1 { font-size: 2rem; }
+:root { color-scheme: light dark; --bg: #FFFFFF; --ink: #000000; --signal: #D9480F; }
+@media (prefers-color-scheme: dark) { :root { --bg: #000000; --ink: #FFFFFF; --signal: #FF6A2B; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Hanken Grotesk", sans-serif; font-size: 1.0625rem; line-height: 1.6; }
+main { padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem) 4rem; }
+main::before {
+  content: "404" / ""; display: block; font-weight: 900; font-size: clamp(8rem, 36vw, 28rem);
+  line-height: 0.8; letter-spacing: -0.06em; margin-left: -0.04em;
+}
+h1 { margin: 0 0 0.75rem; font-size: clamp(1.75rem, 4.5vw, 3rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.01em; }
+p { margin: 0 0 0.5rem; max-width: 44ch; font-size: 1.1875rem; }
+a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; font-size: 1.1875rem; color: inherit;
+  text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-thickness: 4px; }
+a:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+/* One page, or the bilingual one (no valid locale): every block opens with a 2px rule. */
+main > h1, main > section { margin-top: clamp(1.5rem, 3vw, 2.5rem); padding-top: 1.5rem; border-top: 2px solid var(--ink); }
+main > section + section { margin-top: 2rem; }

@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { ViewTransition, type CSSProperties } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { caseStudies, findCaseStudy } from "@/content/case-studies";
@@ -45,6 +45,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
   const theme = visuals ? { "--field": visuals.accent } as CSSProperties : undefined;
 
   return <article className={s.case} style={theme} aria-labelledby="case-title">
+    <ViewTransition name={`field-${study.slug}`} share="field-morph" default="none">
     <header className={s.field}>
       <h1 id="case-title" className={s.title}>{study.title[locale]}</h1>
       <p className={s.meta}>
@@ -54,6 +55,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
         <span>{d[study.status][locale]}</span>
       </p>
     </header>
+    </ViewTransition>
 
     {metrics.length > 0 && <section className={s.numbers} aria-labelledby="numbers-title">
       <h2 id="numbers-title" className="visually-hidden">{ui.metricsHeading[locale]}</h2>

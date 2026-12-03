@@ -1,7 +1,7 @@
 /* Case poster (home). --field is the project's accent; text on it is always black, in both modes.
    --overlap is how far the screenshot climbs into the field. */
 .poster { --overlap: clamp(4rem, 12vw, 10rem); }
-.poster + .poster { margin-top: clamp(4rem, 9vw, 8rem); }
+.poster + .poster { margin-top: var(--section-gap); }
 
 .field {
   background: var(--field); color: #000000;
@@ -16,8 +16,13 @@
   margin: 0; max-width: 20ch; font-family: var(--font-bricolage); font-weight: 800; font-stretch: 80%; font-variation-settings: "opsz" 72;
   font-size: clamp(1.75rem, 4.6vw, 4.5rem); line-height: 0.96; letter-spacing: -0.01em; text-wrap: balance;
 }
-.title a { color: #000000; text-decoration-line: none; }
-.title a:hover { text-decoration-line: underline; text-decoration-color: #000000; text-decoration-thickness: 3px; }
+/* The underline is always there, transparent until hover or focus: it fades in under every line of a long
+   title instead of popping, and never shifts the text. */
+.title a {
+  color: #000000; text-decoration-color: transparent; text-decoration-thickness: 0.06em; text-underline-offset: 0.1em;
+  transition: text-decoration-color var(--quick) var(--ease-out);
+}
+.title a:hover, .title a:focus-visible { text-decoration-color: #000000; text-decoration-thickness: 0.06em; text-underline-offset: 0.1em; }
 /* The field is a flat accent: the orange focus ring would vanish on some of them, so focus goes black here. */
 .title a:focus-visible { outline-color: #000000; }
 .meta { margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font: 500 0.9375rem/1.5 var(--font-jetbrains); }
@@ -29,10 +34,24 @@
 .desktop { width: 100%; }
 .mobile {
   position: absolute; right: -0.75rem; bottom: -2.5rem; width: 30%;
-  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform var(--settle) var(--ease-out);
 }
-/* The phone shot lifts off the desktop one: it says "this is a second view of the same system". */
-.media:hover .mobile { transform: translateY(-0.75rem); }
+/* The phone shot lifts off the desktop one: it says "this is a second view of the same system". Hovering
+   the title does the same, so the whole poster answers wherever the pointer is. */
+.media:hover .mobile, .poster:has(.title a:hover) .mobile { transform: translateY(-0.75rem); }
+
+/* Scroll entrance, posters only: as a poster comes into view its screenshots climb the last stretch onto
+   the field's edge (the overlap that defines the poster), the phone shot a little further behind. Driven
+   by the scroll position itself, so it never replays or waits; no JS, and browsers without scroll timelines
+   show the final layout. Uses `translate`, so the hover `transform` above still composes. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .desktop, .mobile { animation: climb linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .desktop { --climb: 3rem; }
+    .mobile { --climb: 5.5rem; }
+  }
+}
+@keyframes climb { from { translate: 0 var(--climb); } to { translate: 0 0; } }
 @media (prefers-color-scheme: dark) { .desktop, .mobile { border-color: #FFFFFF; } }
 
 .aside, .lead { min-width: 0; display: grid; gap: 1.25rem; align-content: start; }
@@ -60,6 +79,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mobile { transition: none; }
-  .media:hover .mobile { transform: none; }
+  .mobile, .title a { transition: none; }
+  .media:hover .mobile, .poster:has(.title a:hover) .mobile { transform: none; }
 }
