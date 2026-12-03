@@ -121,3 +121,4 @@ Web agency. I worked on 10+ projects at a time alongside designers and PMs.
 - Go Building: lead forms connected to Kommo CRM pipelines.
 
 Skills: WordPress · PHP · JavaScript · Sass · ACF
+
