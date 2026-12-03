@@ -1,7 +1,18 @@
 # Etapa 7 — Backend en Go, Order Pipeline Lab y /system
 
 Estado: plan revisado por Codex (revisión 1) e incorporado. Nada de esto está aplicado.
-Restricciones: costo objetivo cero (condicionado a cuotas gratuitas, ver Hosting), ~10 h/semana, y que Alejo aprenda Go escribiéndolo.
+Restricciones: costo objetivo cero (condicionado a cuotas gratuitas, ver Hosting) y ~10 h/semana.
+
+## Cambio de plan (2026-12-03, decidido por Alejo)
+
+Prioridad hasta el 31 de diciembre: portfolio lanzado y pulido (contenido, visual, animaciones, UX y funcionalidades). Este cambio pisa al resto del documento donde se contradigan:
+
+- **El Lab arranca después del lanzamiento.** Ninguna subetapa de la 7 empieza antes de que el portfolio esté publicado con dominio y redirecciones.
+- **El Go lo escribe Claude Code**, no Alejo. Eso incluye dominio, HTTP, SQL, concurrencia y sus tests. Alejo revisa los PRs, decide y tiene que poder explicar la arquitectura: para eso existe `docs/lab-explicado.md` (ver abajo).
+- **Tests livianos, también en el Lab.** Solo lógica que, si se rompe, rompe el Lab o su promesa: transiciones de estado del pedido, idempotencia (misma clave, mismo resultado; misma clave con otro payload, conflicto), verificación HMAC de webhooks, reconciliación del envío incierto, cuotas por corrida y validación de `Origin`. Nada de suites exhaustivas; las listas de casos de cada subetapa quedan como guía de qué es crítico, no como checklist obligatoria. CI mínimo: `go vet` y `go test -race`; `staticcheck` y `govulncheck` se suman si no agregan fricción.
+- **Honestidad en el sitio.** Si el Go lo escribe Claude Code, la página del Lab no puede presentarlo como «Go escrito por Alejo». La copia dice qué diseñó y decidió Alejo y cómo se construyó. Se redacta cuando llegue la UI del Lab.
+- **`docs/lab-explicado.md` (pendiente, se escribe cuando exista el Lab):** la arquitectura explicada en lenguaje simple para defenderla en una entrevista. Qué problema resuelve (la lista de Solution), el recorrido de un pedido de punta a punta, por qué cada decisión (SQLite por corrida, streaming NDJSON, leases, reintentos con reconciliación) y qué se descartó, qué preguntas puede hacer un entrevistador y cómo responderlas, y qué haría distinto con más tiempo. Se actualiza en cada subetapa, en el mismo PR que el código.
+- Las estimaciones en horas de abajo suponían que Alejo aprendía Go escribiéndolo; se recalculan al arrancar.
 
 ## Nota estratégica: el portfolio no espera al Lab
 
@@ -21,6 +32,8 @@ El Lab es esa lista construida y ejecutándose. La copia del sitio tiene que dec
 Un matiz que la UI tiene que explicar: en Solution solo se reintentaban errores de red, nunca un 5xx, porque crear un envío en Correo no era idempotente. En el Lab el carrier simulado acepta una referencia externa y el worker reconcilia antes de reintentar; eso es lo que vuelve seguro reintentar un 5xx. La diferencia de política es justamente la mejora.
 
 ## Cómo trabajamos en esta etapa (cambia respecto de 1–6)
+
+> **Reemplazado por el cambio de plan del 2026-12-03** (arriba): el Go y sus tests los escribe Claude Code. Lo que sigue es el reparto original, guardado como referencia.
 
 En `api/` los roles se invierten. Si yo escribo el Go, el portfolio dice que sabés Go y no es cierto.
 
