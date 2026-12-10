@@ -35,6 +35,9 @@ it("cada imagen y cada clip existen, con medidas", () => {
     for (const item of page.gallery) if (item.kind === "video") {
       for (const ext of [".webm", ".mp4", "-poster.webp"]) expect(existsSync(publicFile(item.src + ext)), item.src + ext).toBe(true);
     }
+    if (page.hoverPreview) {
+      for (const ext of [".webm", ".mp4", "-poster.webp"]) expect(existsSync(publicFile(page.hoverPreview.src + ext)), page.hoverPreview.src + ext).toBe(true);
+    }
   }
   for (const src of Object.keys(workMedia)) expect(existsSync(publicFile(src)), src).toBe(true);
 });

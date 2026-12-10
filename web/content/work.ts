@@ -42,6 +42,8 @@ export type WorkPage = {
   /** Card image and top of the page: a 16:10 desktop screenshot. */
   cover: GalleryImage;
   gallery: readonly GalleryItem[];
+  /** Optional hover-only clip; the detail gallery stays independent. */
+  hoverPreview?: { src: string; alt: Text };
   /** Projects without a case study only. */
   status?: WorkStatus;
   /** More precise public status or link label when the site's current state needs qualification. */
@@ -168,6 +170,7 @@ export const workPages: readonly WorkPage[] = [
   },
   {
     slug: "fefe-bakes", group: "freelance", status: "live",
+    hoverPreview: { src: "/work/fefe-bakes/hover", alt: t("Scroll de la portada de Fefe Bakes hasta la presentación de la pastelera y el inicio de productos destacados.", "Scrolling through Fefe Bakes' homepage to the baker's introduction and the start of featured products.") },
     accent: { light: "#756B5F", dark: "#9C8E7E" },
     type: t("Tienda online full-stack", "Full-stack online store"),
     line: t("Tienda online con frontend en React y backend en Node.js.", "An online store with a React frontend and a Node.js backend."),
@@ -203,6 +206,7 @@ export const workPages: readonly WorkPage[] = [
   },
   {
     slug: "manantial", group: "zetenta", status: "live",
+    hoverPreview: { src: "/work/manantial/hover", alt: t("Scroll de la portada de Manantial, sus cinco unidades y el inicio de Nosotros.", "Scrolling through Manantial's homepage, its five units and the start of the about section.") },
     accent: { light: "#002B5C", dark: "#6B84A0" },
     type: t("Sitio institucional en WordPress", "WordPress institutional website"),
     line: t("Más de 45 páginas en WordPress que su equipo edita sin tocar código.", "45+ WordPress pages its team edits without touching code."),
@@ -254,6 +258,7 @@ export const workPages: readonly WorkPage[] = [
   },
   {
     slug: "exagon-impact", group: "zetenta", status: "live",
+    hoverPreview: { src: "/work/exagon-impact/hover", alt: t("Scroll de la home de Exagon Impact Capital hasta el bloque del equipo.", "Scrolling through Exagon Impact Capital's homepage to the team section.") },
     accent: { light: "#00637B", dark: "#428C9D" },
     type: t("Secciones nuevas en WordPress", "New WordPress sections"),
     line: t("Portfolio, home y bloque de equipo para una firma de inversión de impacto.", "Portfolio, homepage and team block for an impact investment firm."),

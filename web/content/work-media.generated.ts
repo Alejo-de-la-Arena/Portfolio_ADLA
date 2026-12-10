@@ -91,10 +91,20 @@ export const workMedia: Readonly<Record<string, MediaFile>> = {
     "height": 900,
     "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoQAAoAA4BaJQBOgCHWre0AAP39IzNiQf1h2+FFpWfvtvkv+szd2EJstU3uZxg2hklCDUAAAAA="
   },
+  "/work/exagon-impact/hover-poster.webp": {
+    "width": 960,
+    "height": 600,
+    "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoQAAoAA4BaJYwCdAEO4dJBwAAA/ie+qJVC/T2ar1+v0NE87cRSG4SxV4zXbq5rxKVMAAAA"
+  },
   "/work/exagon-impact/portfolio-mobile.webp": {
     "width": 780,
     "height": 1688,
     "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACwBACdASoQACMAPulgp02pJaOiNVgIASAdCUAYz4iq2BeGhmBuzM+vXik3eNgwAP73EBZnOMJYTKDmuNs3uy5uq4GoxypyppPnimYYhnUIfdRRsYM1SbEZSUnFUzPdyeqCL7j17gz/EXT3srbgAA=="
+  },
+  "/work/fefe-bakes/hover-poster.webp": {
+    "width": 960,
+    "height": 600,
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoQAAoAA4BaJZQCw7ENW5P7xAAA/vZCeEyWfIZUpNs3YZvpgwpGwBHuWZXLGdngZSCeiHHjtkk+b0QAAAA="
   },
   "/work/format/ediciones-mobile.webp": {
     "width": 780,
@@ -195,6 +205,11 @@ export const workMedia: Readonly<Record<string, MediaFile>> = {
     "width": 1440,
     "height": 900,
     "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoQAAoAA4BaJZgC7AEDe8Q4SYViAAD+9Z24K2mFFm1VOAz1Noyb+Ef/vIdP70SWPh0z4h7XuB66+CPQrAz367LppUaYAAAA"
+  },
+  "/work/manantial/hover-poster.webp": {
+    "width": 960,
+    "height": 600,
+    "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAoAA4BaJZACdH8AF5rLGaCIAP7karbQpQsZAHZmXtxW9Al/Q8Xz/Vxqq2E3i2VP27YME1vUFJv7llG21zqiLS7TkiBQlXok3EIAAAA="
   },
   "/work/manantial/unidades-mobile.webp": {
     "width": 780,
