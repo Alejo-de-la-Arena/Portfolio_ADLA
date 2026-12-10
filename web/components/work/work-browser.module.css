@@ -1,0 +1,107 @@
+/* /work. The base is the version without JavaScript and with reduced motion: a native horizontal row with
+   snap points, every caption visible. [data-enhanced] turns it into the drum; the grid view is a plain grid.
+   Filters and the view are radio buttons read with :has(), so they also work before hydration. */
+.browser {
+  /* As wide as possible while the card and its name fit in the window under the header and filters. */
+  --card-w: min(56vw, 52rem, calc((100svh - 21rem) * 1.6));
+  --media-h: calc(var(--card-w) * 0.625);
+  --mark: 1.1rem;
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+@media (max-width: 47.99rem) { .browser { --card-w: 82vw; } }
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2.5rem;
+  max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) clamp(1rem, 3vw, 2rem);
+}
+.controls { display: flex; flex-wrap: wrap; gap: 0.25rem 2.5rem; }
+.choice { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.legend { float: left; margin-right: 0.25rem; color: var(--muted); font: 400 1rem/2.75rem var(--font-host); }
+.option {
+  position: relative; display: inline-flex; align-items: baseline; gap: 0.4rem; min-height: 2.75rem; padding-top: 0.85rem;
+  font: 500 1rem/1 var(--font-host); letter-spacing: -0.01em; color: var(--muted); cursor: pointer;
+}
+.option input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+/* The chosen option is in ink with the red rule under it, the site's mark for «this one». */
+.option::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0.4rem; height: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left; transition: transform var(--settle) var(--ease-out);
+}
+.option:has(input:checked) { color: var(--ink); }
+.option:has(input:checked)::after { transform: scaleX(1); }
+.option:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.count { font: 400 0.8125rem/1 var(--font-jetbrains); color: var(--muted); }
+
+/* ---------- Filtering (works with or without JavaScript) ---------- */
+.browser:has([data-filter-input="freelance"]:checked) .card:not([data-group="freelance"]),
+.browser:has([data-filter-input="zetenta"]:checked) .card:not([data-group="zetenta"]) { display: none; }
+
+/* ---------- Stage and the native row ---------- */
+.stage { position: relative; outline: none; }
+.track {
+  display: flex; gap: clamp(1rem, 2.5vw, 2rem); margin: 0; padding: 0.5rem calc(50vw - var(--card-w) / 2) 1rem; list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; overscroll-behavior-x: contain;
+}
+.card { flex: 0 0 var(--card-w); scroll-snap-align: center; }
+.link { display: block; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.link:focus-visible { outline: none; }
+.link:focus-visible .media { outline: 2px solid var(--accent); outline-offset: 4px; }
+.media { position: relative; display: block; aspect-ratio: 16 / 10; background: var(--rule); }
+.image { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+/* Two plates under the print: red and ink, the same size as the image. Offset by a few pixels they show
+   at the edges, like a print out of register. Hidden unless the drum moves them. */
+.ghost { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.ghost[data-ghost="red"] { background: var(--accent); }
+.ghost[data-ghost="ink"] { background: color-mix(in srgb, var(--ink) 55%, transparent); }
+.caption { display: grid; gap: 0.35rem; padding-top: 1.1rem; max-width: 40rem; }
+.title { font: 600 clamp(1.375rem, 2.2vw, 1.875rem)/1.05 var(--font-host); letter-spacing: -0.03em; }
+.line { color: var(--muted); font-size: 1rem; line-height: 1.5; }
+.counter { max-width: var(--max); margin: 0.75rem auto 0; padding: 0 var(--gutter); display: flex; gap: 1rem; align-items: baseline; }
+.index { font: 400 0.875rem/1 var(--font-jetbrains); color: var(--muted); }
+.currentTitle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.marks { display: none; }
+
+/* ---------- The drum ---------- */
+.browser[data-enhanced] .stage {
+  perspective: 2400px; perspective-origin: 50% 40%; touch-action: pan-y; user-select: none; cursor: grab;
+  overflow: hidden; padding: 1.5rem 0 0;
+}
+.browser[data-enhanced] .stage[data-dragging] { cursor: grabbing; }
+.browser[data-enhanced] .track {
+  position: relative; display: block; height: calc(var(--media-h) + 6.5rem); padding: 0; overflow: visible; transform-style: preserve-3d;
+}
+.browser[data-enhanced] .card {
+  position: absolute; top: 0; left: 50%; width: var(--card-w); margin-left: calc(var(--card-w) / -2);
+  will-change: transform; backface-visibility: hidden;
+}
+.browser[data-enhanced] .image { pointer-events: none; }
+/* Away from the centre the caption fades; the centre one reads under the crop marks. */
+.browser[data-enhanced] .caption { opacity: calc(1 - var(--off, 0) * 1.8); transition: none; }
+.browser[data-enhanced] .ghost { mix-blend-mode: multiply; }
+@media (prefers-color-scheme: dark) { .browser[data-enhanced] .ghost { mix-blend-mode: screen; } }
+/* Crop marks around the centre card: they stay still while the strip moves under them. */
+.browser[data-enhanced] .marks {
+  display: block; position: absolute; z-index: 200; pointer-events: none;
+  top: calc(1.5rem - var(--mark) * 0.6); left: 50%; width: calc(var(--card-w) + var(--mark) * 1.2); height: calc(var(--media-h) + var(--mark) * 1.2);
+  translate: -50% 0;
+}
+.marks span { position: absolute; width: var(--mark); height: var(--mark); border: 0 solid var(--accent); }
+.marks span:nth-child(1) { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.marks span:nth-child(2) { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.marks span:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.marks span:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+.browser[data-enhanced] .counter { justify-content: center; margin-top: 0; }
+
+/* ---------- Grid ---------- */
+.browser:has([data-view-input="grid"]:checked) .stage { perspective: none; overflow: visible; cursor: auto; padding: 0; }
+.browser:has([data-view-input="grid"]:checked) .track {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 2.5vw, 2rem);
+  height: auto; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); overflow: visible; scroll-snap-type: none;
+}
+.browser:has([data-view-input="grid"]:checked) .card { position: static; width: auto; margin: 0; transform: none !important; visibility: visible !important; }
+.browser:has([data-view-input="grid"]:checked) .caption { opacity: 1; }
+.browser:has([data-view-input="grid"]:checked) .title { font-size: 1.375rem; }
+.browser:has([data-view-input="grid"]:checked) .marks,
+.browser:has([data-view-input="grid"]:checked) .counter { display: none; }
+.browser:has([data-view-input="grid"]:checked) .link:hover .title { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
