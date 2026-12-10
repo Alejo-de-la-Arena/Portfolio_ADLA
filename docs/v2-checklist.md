@@ -2,6 +2,8 @@
 
 Estado contra el pedido original de la dirección v2. Auditoría inicial: 2026-12-10 (la rama `design/v2` existía solo en local, sin commits propios). Última actualización: 2026-12-10.
 
+Pendiente de tu lado: decidir si comprás la licencia de Akzidenz-Grotesk Pro y elegir si se mergea.
+
 Leyenda: **HECHO** · **PARCIAL** · **PENDIENTE**. Cada HECHO se revisó con capturas a 1440 y 390 (claro, oscuro y movimiento reducido).
 
 Preview: https://portfolio-git-design-v2-alejodla.vercel.app
@@ -73,4 +75,4 @@ Preview: https://portfolio-git-design-v2-alejodla.vercel.app
 | `AGENTS.md` con reglas de estética v2 | HECHO | |
 | README | HECHO | Fuentes y enlace a la dirección. |
 | Commits por partes y push | HECHO | Sistema visual, hero, declaración y trayectoria, visuales, proyectos y resto, case studies. |
-| Video del scroll y capturas por sección en `docs/capturas/v2/` | PENDIENTE | Se graba al final. |
+| Video del scroll y capturas por sección en `docs/capturas/v2/` | HECHO | `home-scroll-desktop.webm` (30 s, 1280×800) y `home-scroll-mobile.webm` (23 s, 390×844), más capturas de cada sección a 1440 y 390, sin movimiento y en oscuro. |
