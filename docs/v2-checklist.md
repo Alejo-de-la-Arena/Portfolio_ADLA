@@ -1,75 +1,76 @@
 # Checklist del rediseño v2
 
-Estado contra el pedido original de la dirección v2. Se actualiza al cerrar cada ítem.
-Auditoría inicial: 2026-12-10. La rama `design/v2` existía solo en local, sin commits propios: todo lo avanzado estaba sin commitear.
+Estado contra el pedido original de la dirección v2. Auditoría inicial: 2026-12-10 (la rama `design/v2` existía solo en local, sin commits propios). Última actualización: 2026-12-10.
 
-Leyenda: **HECHO** · **PARCIAL** · **PENDIENTE**
+Leyenda: **HECHO** · **PARCIAL** · **PENDIENTE**. Cada HECHO se revisó con capturas a 1440 y 390 (claro, oscuro y movimiento reducido).
+
+Preview: https://portfolio-git-design-v2-alejodla.vercel.app
 
 ## Se queda
 
 | Requisito | Estado | Por qué |
 |---|---|---|
-| Contenido de `web/content/` intacto (case studies, entradas, experiencia, CV) | HECHO | Solo se agregaron `home.ts` (datos de la home armados desde el contenido) y `media.ts` (imágenes); los textos no cambiaron. |
-| Idea de un visual interactivo por proyecto | HECHO | Siguen el diagrama, el plano y el selector; se rediseñan abajo. |
-| Infraestructura (i18n, estático, SEO, OG, Analytics, CV PDF, 404, CI) | PARCIAL | Todo sigue en pie y los tests pasan; falta re-verificar build y verify-build con la home nueva. |
+| Contenido de `web/content/` intacto | HECHO | Solo se sumaron datos derivados (`home.ts`, `media.ts`, `order-journey.ts`); los tests de copia literal siguen pasando. |
+| Idea de un visual interactivo por proyecto | HECHO | Los tres siguen, rediseñados. |
+| Infraestructura (i18n, estático, SEO, OG, Analytics, CV PDF, 404, CI) | HECHO | Lint, typecheck, tests, build y verify-build en verde; todas las rutas siguen estáticas. |
 
 ## Dirección visual
 
 | Requisito | Estado | Por qué |
 |---|---|---|
-| Fondo blanco, texto negro, mucho aire | PARCIAL | Tokens en `globals.css`; las secciones nuevas todavía no existen. |
-| Un acento no típico, 2 opciones justificadas, elegir una | PARCIAL | Elegido rojo de corrección `#D0281A` (5,25:1); falta documentar las dos opciones y la elección. |
-| Modo oscuro secundario bien resuelto | PARCIAL | Tokens oscuros definidos; falta revisarlo en cada sección. |
-| Tipografía de bleibtgleich identificada; libre o alternativa | PARCIAL | Es Akzidenz-Grotesk (comercial): se usa Host Grotesk (OFL) como alternativa. Falta explicar la diferencia y avisar por la licencia. |
-| Sans de lectura + mono para datos | HECHO | Commissioner y JetBrains Mono en `lib/fonts.ts`. |
-| Experiencia de scroll narrativa (pin, revelados, 3D sutil) | PARCIAL | Base lista (`components/motion/`: GSAP + ScrollTrigger diferidos, Lenis solo en desktop); faltan las escenas. |
-| Referencias analizadas y documentadas | PENDIENTE | No hay notas de qué se tomó de cada sitio. |
+| Fondo blanco, texto negro, mucho aire | HECHO | Tokens en `globals.css`, aplicados en home, case studies y `/work`. |
+| Un acento no típico, 2 opciones, elegir una | HECHO | Rojo de corrección `#D0281A` (5,25:1) frente a ocre `#A86400`; justificación en `design-direction.md`. |
+| Modo oscuro secundario bien resuelto | HECHO | Valores propios (`#FF5C47`, grises); revisado con capturas. |
+| Tipografía de bleibtgleich identificada | HECHO | Akzidenz Grotesk Pro Md (Berthold, comercial), verificado con Playwright; alternativa libre Host Grotesk, diferencias documentadas. **Decisión tuya:** si querés el carácter exacto, comprar la licencia web. |
+| Sans de lectura + mono para datos | HECHO | Commissioner y JetBrains Mono. |
+| Experiencia de scroll narrativa (pin, revelados, 3D sutil) | HECHO | Declaración cinética, trayectoria con año que rueda, recorrido horizontal con paradas, isométrica que gira con el scroll. |
+| Referencias analizadas y documentadas | HECHO | Qué se tomó de cada una en `design-direction.md`; pivenilya bloquea Playwright y se trabajó desde la descripción. |
 
 ## Home
 
 | Requisito | Estado | Por qué |
 |---|---|---|
-| 1. Hero: nombre, rol, bajada, 2 CTAs, redes, foto con 2–3 datos | PARCIAL | Datos y foto listos (`heroLead`, `heroFacts`, `portrait`); falta el componente. |
-| 2. Declaración con tipografía cinética | PARCIAL | Texto ES/EN en `home.ts`; falta la escena. |
-| 3. Trayectoria animada 2022 → 2026 | PARCIAL | Datos con fechas desde el contenido (`journey`); falta la sección. |
-| 4. Proyectos con scroll horizontal fijo | PENDIENTE | La home todavía muestra los pósters de la dirección B. |
-| 4b. «Otros trabajos» con capturas al final del recorrido | PARCIAL | 12 capturas optimizadas en `public/work/other/` y `media.ts`; falta la tarjeta. |
-| 4c. Mobile sin scroll horizontal secuestrado | PARCIAL | `WIDE` limita el pin a desktop con puntero fino; falta la secuencia mobile. |
-| 5. Cómo trabajo rediseñado | PENDIENTE | Sigue la versión de la dirección B. |
-| 6. Stack agrupado sin barras ni logos | PARCIAL | `skillGroups` arma los grupos del CV + CMS; falta la presentación. |
-| 7. Contacto grande: email (copiar), LinkedIn, GitHub, CV | PENDIENTE | Hoy está dentro del hero viejo. |
+| 1. Hero: nombre, rol, bajada, 2 CTAs, redes, foto con datos | HECHO | Foto anotada con tres datos del contenido y líneas guía rojas. |
+| 2. Declaración con tipografía cinética | HECHO | ES y EN desde «Cómo trabajo»; palabras de gris a tinta con el scroll. |
+| 3. Trayectoria animada 2022 → 2026 | HECHO | Fechas leídas de `web/content`; regla roja, capítulo activo y año que rueda. |
+| 4. Proyectos con scroll horizontal fijo | HECHO | Solo desktop con puntero fino; se detiene en cada visual. Teclado probado: 46 focos, 0 fuera de pantalla. |
+| 4b. «Otros trabajos» con capturas al final | HECHO | 12 capturas optimizadas en dos filas al final del recorrido. |
+| 4c. Mobile sin scroll horizontal secuestrado | HECHO | Secuencia vertical y carrusel táctil con `scroll-snap`. |
+| 5. Cómo trabajo rediseñado | HECHO | Tres principios bajo reglas de tinta, sin números. |
+| 6. Stack agrupado sin barras ni logos | HECHO | Hoja de especificación: grupo y nombres como texto. |
+| 7. Contacto grande | HECHO | Email como titular (corte antes de la @ en mobile), copiar, LinkedIn, GitHub, CV. |
 
 ## Visuales de proyecto
 
 | Requisito | Estado | Por qué |
 |---|---|---|
-| Don Teófilo: medidas → plano con cotas → isométrica que rota → foto real | PENDIENTE | Foto real lista; el componente sigue siendo el plano cíclico. |
-| Solution: el viaje de un pedido, una decisión por etapa | PENDIENTE | Sigue el diagrama de cajas. |
-| FORMAT: póster grande que cambia de Season con scroll o selector | PENDIENTE | Sigue el selector de la dirección B. |
-| Los tres con versión estática para reduced motion | PENDIENTE | Depende de los tres anteriores. |
+| Don Teófilo: medidas → plano → isométrica que rota → foto | HECHO | Proyección portada de `src/lib/iso.js`; gira 36°–54° sin cambiar de escala. |
+| Solution: el viaje de un pedido | HECHO | Seis etapas, una decisión del case study por etapa. |
+| FORMAT: póster grande que cambia con scroll o selector | HECHO | Variante `poster`; transición por fundido de tarjeta completa. |
+| Versión estática con reduced motion | HECHO | Los tres se renderizan quietos y completos (también sin JS). |
 
 ## Case studies
 
 | Requisito | Estado | Por qué |
 |---|---|---|
-| Estética nueva, lectura cómoda (medida, aire, jerarquía) | PARCIAL | `case.module.css` empezó a migrar; falta revisarlo con capturas. |
-| Transición de página desde el panel al case study | PARCIAL | Ya hay un crossfade con `ViewTransition`; falta la transición desde el panel. |
+| Estética nueva, lectura cómoda | HECHO | Títulos al margen, texto a 66ch, cifras sobre regla roja, visual con scroll. |
+| Transición de página desde el panel | HECHO | `<ViewTransition name="case-<slug>">` en el título del panel y del case study. |
 
 ## Técnica
 
 | Requisito | Estado | Por qué |
 |---|---|---|
-| Librerías elegidas y justificadas en `decisiones-next.md` (licencia, versión) | PARCIAL | GSAP 3.15.1 y Lenis 1.3.30 instalados; falta la justificación escrita. |
-| LCP y peso de JS de la home antes/después | PENDIENTE | Se mide main como línea de base. |
-| Accesibilidad: reduced motion, teclado, AA, sin hijack mobile | PENDIENTE | Se revisa al cerrar cada sección. |
-| Lint, typecheck, tests, build, verify-build; tests viejos actualizados | PARCIAL | Lint, typecheck y tests pasan; falta build y verify-build. |
+| Librerías justificadas (licencia, versión) | HECHO | GSAP 3.15.1 (licencia estándar sin costo) y Lenis 1.3.30 (MIT) en `decisiones-next.md`. |
+| LCP y JS antes/después | HECHO | LCP mobile 1.104 → ~1.070 ms, desktop 172 → ~160 ms; JS 169 → 223 KiB gzip. Tabla en `decisiones-next.md`. |
+| Accesibilidad | HECHO | Reduced motion completo, foco visible, teclado en el recorrido, contrastes AA medidos, sin hijack táctil. |
+| Lint, typecheck, tests, build, verify-build | HECHO | Tests del diagrama y del plano viejos retirados junto con su código; el de imports dinámicos apunta a los visuales nuevos. |
 
 ## Documentación y proceso
 
 | Requisito | Estado | Por qué |
 |---|---|---|
-| `docs/design-direction.md` con la v2 y la B en «Historial» | PENDIENTE | Sigue describiendo las direcciones A y B. |
-| `AGENTS.md` con reglas de estética v2 | PENDIENTE | |
-| README si menciona la estética vieja | PENDIENTE | |
-| Commits por partes y push para preview | PARCIAL | La rama no estaba en remoto; primer push con esta auditoría. |
-| Video del scroll (desktop y mobile) y capturas por sección en `docs/capturas/v2/` | PENDIENTE | Al final. |
+| `design-direction.md` con la v2 y la B en «Historial» | HECHO | |
+| `AGENTS.md` con reglas de estética v2 | HECHO | |
+| README | HECHO | Fuentes y enlace a la dirección. |
+| Commits por partes y push | HECHO | Sistema visual, hero, declaración y trayectoria, visuales, proyectos y resto, case studies. |
+| Video del scroll y capturas por sección en `docs/capturas/v2/` | PENDIENTE | Se graba al final. |

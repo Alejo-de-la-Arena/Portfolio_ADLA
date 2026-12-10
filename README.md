@@ -48,7 +48,7 @@ Ver [procedencia y datos faltantes](docs/content-migration.md).
 Se generan home, listado y cada proyecto en ambos idiomas, más el 404 global. Los 404 localizados son documentos estáticos servidos directamente por Proxy para evitar un bug confirmado de Next 16.4.5 (ver decisiones).
 Cache Components y ensureStatic="navigation" garantizan el renderizado estático. Proxy negocia / y responde a URLs desconocidas con 404 traducidos.
 Se requiere servidor Next; no es una exportación HTML sin servidor.
-Las fuentes provisorias son Hanken Grotesk y JetBrains Mono mediante next/font.
+Las fuentes son Host Grotesk, Commissioner y JetBrains Mono mediante next/font/local; la dirección visual está en [docs/design-direction.md](docs/design-direction.md).
 
 Ver [decisiones de Next](docs/decisiones-next.md) y [salida del build](docs/build-output.txt).
 
