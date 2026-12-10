@@ -15,6 +15,8 @@ No se incorporan Job Match Bot ni VYZON.
 
 ## Correcciones confirmadas de contenido
 
+- 2026-12-10, confirmaciones de Alejo: BOA conserva `espacioboa.com` pero tiene el dominio vencido; su página lo aclara sin enlazar un dominio caído. MDVproyectos fue rediseñado por otro desarrollador: se muestra la captura histórica, se etiqueta el enlace al sitio actual y se suman sus aportes confirmados de analítica de Meta e imágenes WebP. Fefe Bakes sigue activa; la clienta gestiona los productos desde el panel admin. Ver [revisión de contenido](projects-content-review.md).
+
 - Los siete proyectos de Zetenta no tienen fechas individuales. `ProjectEntry.period` puede omitirse solo cuando hay `employer`; el período del empleo (abril–octubre de 2025, relación de dependencia) vive una sola vez en `employments` y se muestra en el encabezado del grupo en `/work`.
 - Laura Kyriazis Law Group: período abril de 2024–agosto de 2026; stack Next.js, TypeScript, Tailwind CSS, Framer Motion, next-intl y Resend. Se actualizan el resumen ES/EN y la URL con los datos confirmados.
 - Solution: febrero–septiembre de 2026 corresponde al trabajo; abril–octubre de 2026 corresponde al período en producción. La diferencia es intencional y se conservan fechas y textos originales.

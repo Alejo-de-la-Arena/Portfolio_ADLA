@@ -86,14 +86,14 @@ export function resolveWork(page: WorkPage, locale: Locale): ResolvedWork {
   const job = entry.employer ? employments.find((e) => e.employer === entry.employer) : undefined;
   const period = entry.period ?? job?.period;
   if (!period) throw new Error("Project without a period: " + entry.slug);
-  const status = page.status === "offline" ? statusOffline[locale] : d.live[locale];
+  const status = page.statusLabel?.[locale] ?? (page.status === "offline" ? statusOffline[locale] : d.live[locale]);
   return {
     ...base, title: entryTitle(entry, locale), description: page.line[locale],
     period: { start: period.start, end: period.end ?? null }, periodFromEmployer: !entry.period,
     role: entry.role[locale], client: entry.client, workType: `${page.type[locale]}. ${groupLabel}`,
     stack: entry.stack, status,
     // A site that no longer answers is not offered as a link.
-    links: entry.url && page.status !== "offline" ? [{ label: d.visitSite[locale], href: entry.url }] : [],
+    links: entry.url && page.status !== "offline" ? [{ label: page.siteLabel?.[locale] ?? d.visitSite[locale], href: entry.url }] : [],
     sections: page.sections ?? [], featured: false,
   };
 }

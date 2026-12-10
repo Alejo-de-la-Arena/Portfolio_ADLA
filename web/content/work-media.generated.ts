@@ -206,41 +206,6 @@ export const workMedia: Readonly<Record<string, MediaFile>> = {
     "height": 900,
     "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQAAoAA4BaJbACdAEOwCYYAAD+eTTrvH1ovRwWF/uKxuS/VXk5sMb8kUx0wfMCwOXdha0KLXYctVC7NSMFgEgA"
   },
-  "/work/mdvproyectos/catalogo.webp": {
-    "width": 1440,
-    "height": 900,
-    "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoQAAoAA4BaJZwAAuaoKsncAAD+9aOFynEO6h5EnH3rCqgyt1JdE/emXjrODfugciCuAAAA"
-  },
-  "/work/mdvproyectos/espacio.webp": {
-    "width": 1440,
-    "height": 900,
-    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAoAA4BaJYgCdADDgLV5AAD+uDBELi28VGJhYGnDCuOrGLuHNTZTeVMxDariflK1Cxoy9yxBCVRQTkAAAA=="
-  },
-  "/work/mdvproyectos/hero-mobile.webp": {
-    "width": 780,
-    "height": 1688,
-    "blur": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABwBACdASoQACMAPuFgp02opiOiNUgBEBwJYgCdACy1m41Dp8kq6Huj5fPCYAD+1Q/AE0PxXSmQ5GYAfHJX3ihomLATNf7dIPHzrzjaw3k1mOCKDs6eBVbe30cBVKCSOoy7HXuYLwIM3v4kyxEcpV5GOPPLXtULRfG6NP8P3Jj+VErGSEJNRaJVTaPn6Fvx+TSZgAAA"
-  },
-  "/work/mdvproyectos/hero.webp": {
-    "width": 1440,
-    "height": 900,
-    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoQAAoAA4BaJQBOgB3y4r6uAAD+vJ7+m8w87CF8zU86iNg+IZxfdudg5HL9nHXn/DSvT2vEAAA="
-  },
-  "/work/mdvproyectos/proceso-mobile.webp": {
-    "width": 780,
-    "height": 1688,
-    "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABwBACdASoQACMAPu1irU2ppaSiKqwBMB2JQBbZDqPROzThUWViU/RArbzKAAD+o39965JkbBE8n/9aHqYOuWueppH/NkzP/2L4fU255iChf6OljqT8+uOy/Yivb7lo7oo6CazLiRaMBE518i8KGa7vpmtjp3hJJM0hx46Jz8Y8GN0EI3xSIAAA"
-  },
-  "/work/mdvproyectos/proceso.webp": {
-    "width": 1440,
-    "height": 900,
-    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAoAA4BaJYwAAtz90vtPAAD+1ivOqIdChnry7Tx3+CAM5NfUR1I9eVjd4EOozgLyvPNf2P7K7bXjKgAAAA=="
-  },
-  "/work/mdvproyectos/scroll-poster.webp": {
-    "width": 960,
-    "height": 600,
-    "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADwAQCdASoQAAoAA4BaJZQC7AEPArU5uAAA/vYSbKv0mhTVtz2sKUbQAAA="
-  },
   "/work/renova-tu-cocina/cocina-mobile.webp": {
     "width": 780,
     "height": 1688,

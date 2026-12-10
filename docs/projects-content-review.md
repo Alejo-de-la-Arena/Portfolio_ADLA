@@ -1,6 +1,6 @@
 # Contenido de proyectos: preguntas pendientes
 
-Fase design/projects (2026-12-10). Cada proyecto tiene página en `/work/<slug>`. Los textos de los proyectos sin case study salen solo de `web/content/projects.ts`, el CV y lo visible en el sitio en vivo; nada de lo que sigue está publicado como hecho. Lo que no tenía respaldo quedó fuera y está acá como pregunta.
+Fase design/projects (2026-12-10). Cada proyecto tiene página en `/work/<slug>`. Los textos de los proyectos sin case study salen de `web/content/projects.ts`, el CV, lo visible en el sitio en vivo y las confirmaciones de Alejo. Las preguntas abiertas de abajo no se publican como hechos; las respuestas incorporadas se identifican como confirmaciones.
 
 Las secciones que faltan en una página no se muestran (no hay títulos vacíos). Hoy ningún proyecto sin case study tiene «Qué haría distinto», y casi ninguno tiene «Decisiones que importaron» ni «Resultado».
 
@@ -9,14 +9,14 @@ Las secciones que faltan en una página no se muestran (no hay títulos vacíos)
 1. **Qué haría distinto:** una o dos frases por proyecto, si querés que aparezca la sección.
 2. **Decisiones que importaron:** una decisión técnica real por proyecto (qué elegiste, por qué, qué descartaste). Hoy solo la tienen MDVproyectos, Fefe Bakes y Laura Kyriazis, con lo que dice `projects.ts`.
 3. **Color de acento:** lo tomé de cada sitio y lo ajusté hasta llegar a AA (4,5:1) sobre el panel (`#F1F2F2` claro, `#161616` oscuro). Confirmá que se reconoce como la marca, sobre todo en Fefe Bakes (`#756B5F`, un gris cálido; el sitio no tiene un color dominante claro) y Zetenta (`#0A3D54`).
-4. **Estado:** todos figuran «En producción» salvo Madero Walk. Confirmá cada uno (ver abajo Espacio BOA).
+4. **Estado:** BOA figura «Dominio vencido» y Madero Walk «Fuera de línea». Fefe Bakes sigue activa, confirmado por Alejo. MDV figura «Sitio rediseñado», con el alcance aclarado junto al enlace al sitio actual. Queda confirmar el estado de los demás.
 5. **Año de los proyectos de Zetenta:** muestran «2025», el año del empleo (abril–octubre de 2025), porque no hay fechas por proyecto. Si sabés el mes de cada uno, se puede afinar.
 
 ## Freelance
 
 ### Espacio BOA
-- **El sitio no resuelve:** `espacioboa.com` y `www.espacioboa.com` dan `ERR_NAME_NOT_RESOLVED` (DNS) al 2026-12-10, aunque `projects.ts` dice que funciona en producción. ¿Cambió de dominio, se dio de baja o es temporal?
-- Mientras tanto, la página usa la captura anterior (`/work/other/espacio-boa.webp`) y no tiene galería nueva. El enlace «Visitar sitio» sigue apuntando al dominio: ¿lo marco como fuera de línea?
+- **Confirmado por Alejo (2026-12-10):** el dominio venció; la URL sigue siendo `https://espacioboa.com/`. No cambió de dirección ni se confirmó el cierre de la plataforma.
+- La página conserva la captura histórica y la URL en los datos; muestra «Dominio vencido» y no ofrece un enlace al dominio mientras no esté disponible. Los textos ya no afirman que el sitio esté accesible hoy.
 - Resultado: ¿hay algo medible (reservas, consultas, uso del panel)?
 
 ### Renová Tu Cocina
@@ -25,11 +25,12 @@ Las secciones que faltan en una página no se muestran (no hay títulos vacíos)
 - Recorté de las capturas el bloque de testimonios porque tiene nombres de clientes reales.
 
 ### MDVproyectos
-- **El sitio en vivo parece un rediseño reciente.** ¿Es todavía el WordPress en el que trabajaste? Si no, las capturas actuales mostrarían trabajo de otra persona y conviene reemplazarlas.
-- ¿Qué landings de campaña hiciste concretamente y qué mejoras sobre el sitio existente?
+- **Confirmado por Alejo (2026-12-10):** el sitio actual fue rediseñado por otro desarrollador y no representa su desarrollo anterior. Se retiraron las capturas nuevas, el clip y su selección de optimización; la portada usa la captura histórica (`/work/other/mdvproyectos.webp`) del portfolio anterior. La página aclara el alcance y etiqueta el enlace como sitio actual rediseñado.
+- **Aportes confirmados:** implementación de analítica de Meta y optimización general de imágenes servidas en WebP. No se inventan métricas ni mejoras porcentuales.
+- Pendiente: ¿qué landings de campaña hiciste concretamente? Si hay capturas históricas adicionales, se pueden sumar; no se captura el rediseño como trabajo propio.
 
 ### Fefe Bakes
-- **La tienda en vivo muestra «No hay productos destacados en este momento».** No la capturé así; la página usa la captura anterior. ¿Está pausada la tienda, o es un problema del sitio?
+- **Confirmado por Alejo (2026-12-10):** la tienda está activa. Los productos se gestionan desde el panel admin y esa gestión quedó a cargo de la clienta. Se desconoce por qué no hay productos destacados; no se interpreta como una falla ni una pausa de la tienda. La página conserva su captura anterior y agrega el panel al contenido.
 - Cómo se gestionan los pedidos: el resumen dice tienda propia; ¿con qué medio de pago y cómo le llegan los pedidos a la clienta?
 - Resultado: ¿pedidos por mes, o algo que haya cambiado para el negocio?
 

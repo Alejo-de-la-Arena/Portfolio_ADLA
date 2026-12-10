@@ -4,6 +4,8 @@ Fase `design/projects`, 2026-12-10. Build de producción local con `SITE_URL=htt
 
 Preview: https://portfolio-git-design-projects-alejodla.vercel.app/es/work (requiere sesión de Vercel; la solicitud sin sesión redirige a SSO con HTTP 302).
 
+Corrección de contenido posterior a estos recorridos (2026-12-10): Alejo confirmó el dominio vencido de BOA, la sustitución del desarrollo de MDV y la gestión de productos de Fefe Bakes por la clienta. El código actual refleja esos datos; MDV usa su captura histórica y ya no publica las imágenes ni el clip del rediseño ajeno. Los videos conservan el registro de la revisión de navegación anterior a esta confirmación.
+
 ## Recorridos
 
 - [Desktop, 1440 × 900](recorrido-desktop.webm): Inicio/Fin con recuperación del foco, dos flechas rápidas, rueda, filtro Zetenta, grilla, regreso al carrusel, Solution, galería completa, siguiente proyecto y regreso a Don Teófilo en el carrusel.

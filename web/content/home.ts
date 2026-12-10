@@ -87,14 +87,14 @@ export const journey: readonly JourneyChapter[] = [
       { kind: "degree" },
       { kind: "project", slug: "kyriazis", line: t("Mi primer trabajo profesional: el sitio de un estudio de planificación patrimonial en San Francisco.", "My first professional project: the website for an estate planning firm in San Francisco.") },
       { kind: "project", slug: "fefe-bakes", line: t("Tienda con frontend en React y backend Node.js/Express sobre PostgreSQL.", "A store with a React frontend and a Node.js/Express backend on PostgreSQL.") },
-      { kind: "project", slug: "mdvproyectos", line: t("Landings para campañas sobre su sitio WordPress.", "Campaign landing pages on its WordPress site.") },
+      { kind: "project", slug: "mdvproyectos", line: t("Landings de campaña, analítica de Meta y optimización de imágenes en WordPress.", "Campaign landing pages, Meta analytics and image optimization on WordPress.") },
     ],
   },
   {
     year: 2025, title: t("Agencia, jornada completa", "Agency, full-time"),
     items: [
       { kind: "employment", employer: "Zetenta", line: t("Web Developer en jornada completa: más de 10 proyectos en simultáneo junto a diseñadores y PMs.", "Full-time Web Developer: 10+ concurrent projects with designers and PMs.") },
-      { kind: "project", slug: "espacio-boa", line: t("Plataforma que publica la agenda y toma inscripciones; uno de los dueños la administra desde el panel.", "A platform that publishes the schedule and takes registrations; one of the owners runs it from the dashboard.") },
+      { kind: "project", slug: "espacio-boa", line: t("Plataforma de agenda e inscripciones, con un panel para que uno de los dueños gestione las actividades.", "A schedule and registration platform, with a dashboard for one of the owners to manage activities.") },
     ],
   },
   {

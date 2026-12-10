@@ -1,10 +1,11 @@
 import type { ContentBlock, Text } from "./types";
+import { otherWorkShots } from "./media.ts";
 
 /* Every project's place on /work and its own page (2026-12-10). Names, dates, roles, stack, links and summaries
    are not repeated here: they come from case-studies.ts and projects.ts (lib/work.ts joins them). This file adds
    only what the pages need on top: order, group, accent, the two-tone line, the type of work, the gallery and,
    for the projects without a case study, their summary split into the usual sections. Nothing here is new
-   information: each section is a sentence of the existing summary or of the CV (cv.ts), and image
+   information: sections come from the existing summary, the CV (cv.ts) or Alejo's confirmed corrections, and image
    descriptions say what the screenshot shows. Open questions are in docs/projects-content-review.md. */
 
 const t = (es: string, en: string): Text => ({ es, en });
@@ -43,6 +44,9 @@ export type WorkPage = {
   gallery: readonly GalleryItem[];
   /** Projects without a case study only. */
   status?: WorkStatus;
+  /** More precise public status or link label when the site's current state needs qualification. */
+  statusLabel?: Text;
+  siteLabel?: Text;
   sections?: readonly { heading: Text; blocks: readonly ContentBlock[] }[];
 };
 
@@ -111,17 +115,18 @@ export const workPages: readonly WorkPage[] = [
     ],
   },
   {
-    slug: "espacio-boa", group: "freelance", status: "live",
+    slug: "espacio-boa", group: "freelance", status: "offline",
+    statusLabel: t("Dominio vencido", "Domain expired"),
     accent: { light: "#1F7A66", dark: "#418F7E" },
     type: t("Plataforma web con panel", "Web platform with an admin panel"),
     line: t("Agenda e inscripciones online para un café y centro holístico.", "Online schedule and registration for a café and holistic centre."),
-    tagline: { muted: t("La agenda estaba colgada en la pared del café;", "The schedule hung on the café wall;"), strong: t("ahora se publica y se inscribe online.", "now it is published and booked online.") },
+    tagline: { muted: t("De un calendario en la pared del café", "From a calendar on the café wall"), strong: t("a una plataforma de agenda e inscripciones.", "to an online schedule and registration platform.") },
     cover: { src: "/work/other/espacio-boa.webp", alt: t("Portada de Espacio BOA: el café con plantas colgantes, el título «Café de especialidad, espacio holístico y cultural» y accesos a actividades y gastronomía.", "Espacio BOA homepage: the café with hanging plants, the headline «Café de especialidad, espacio holístico y cultural» and links to activities and food.") },
     gallery: [],
     sections: [
       { heading: H.context, blocks: [p("En BOA, las actividades del centro holístico se descubrían leyendo un calendario colgado en el café.", "At BOA, discovering the holistic center’s activities meant reading a calendar on the café wall.")] },
       { heading: H.built, blocks: [p("Desarrollé una plataforma que reúne ambos espacios, publica la agenda y permite inscribirse con anticipación.", "I built a platform that brings both spaces together, publishes the schedule, and supports advance registration.")] },
-      { heading: H.result, blocks: [p("Hoy funciona en producción y uno de los dueños administra las actividades desde el panel.", "It’s now live, with one of the owners managing activities through the dashboard.")] },
+      { heading: H.result, blocks: [p("La plataforma cuenta con un panel para que uno de los dueños gestione las actividades. Actualmente el dominio está vencido y el sitio no está disponible en su dirección habitual.", "The platform includes a dashboard for one of the owners to manage activities. The domain is currently expired, so the site is unavailable at its usual address.")] },
     ],
   },
   {
@@ -147,23 +152,17 @@ export const workPages: readonly WorkPage[] = [
   },
   {
     slug: "mdvproyectos", group: "freelance", status: "live",
+    statusLabel: t("Sitio rediseñado", "Site redesigned"),
+    siteLabel: t("Ver sitio actual (rediseñado)", "View current site (redesigned)"),
     accent: { light: "#93201C", dark: "#B86C69" },
     type: t("Mejoras y landings sobre WordPress", "WordPress improvements and landing pages"),
-    line: t("Landings de campaña y mejoras sobre un sitio en uso.", "Campaign landing pages and improvements to a running site."),
-    tagline: { muted: t("Mejoras sobre un sitio en uso,", "Improvements to a site in use,"), strong: t("en entregas cortas.", "in small deliveries.") },
-    cover: img("mdvproyectos", "hero", "Portada de MDVproyectos: una cocina con escalera de madera, el título «Muebles a medida en Zona Norte» y el botón «Pedí tu presupuesto». Vista de escritorio.", "MDVproyectos homepage: a kitchen with a wooden staircase, the headline «Muebles a medida en Zona Norte» and the «Pedí tu presupuesto» button. Desktop view."),
-    gallery: [
-      { kind: "wide", image: img("mdvproyectos", "espacio", "Un vestidor de madera iluminado a pantalla completa con la frase «El espacio a tu favor».", "A lit wooden walk-in closet at full screen with the line «El espacio a tu favor».") },
-      { kind: "video", src: "/work/mdvproyectos/scroll", alt: t("Recorrido por la portada de MDVproyectos, del inicio a las fotos de ambientes.", "Scrolling through MDVproyectos' homepage, from the top to the room photos.") },
-      { kind: "wide", image: img("mdvproyectos", "catalogo", "«Tu imaginación es nuestro catálogo»: una fila de tarjetas por ambiente, de living a comedor.", "«Tu imaginación es nuestro catálogo»: a row of cards by room, from living room to dining room.") },
-      { kind: "phones", images: [
-        img("mdvproyectos", "hero-mobile", "Portada de MDVproyectos en el celular, con los botones de WhatsApp y presupuesto fijos abajo.", "MDVproyectos' homepage on a phone, with the WhatsApp and quote buttons fixed at the bottom."),
-        img("mdvproyectos", "proceso-mobile", "«Cuatro pasos, un solo equipo» en el celular.", "«Cuatro pasos, un solo equipo» on a phone."),
-      ] },
-      { kind: "wide", image: img("mdvproyectos", "proceso", "El proceso en pasos numerados, con «Escuchamos tus ideas» junto a la foto de un mueble terminado.", "The process in numbered steps, with «Escuchamos tus ideas» next to a photo of a finished piece.") },
-    ],
+    line: t("Landings, analítica de Meta y optimización de imágenes en WordPress.", "Landing pages, Meta analytics and image optimization on WordPress."),
+    tagline: { muted: t("Analítica de Meta e imágenes WebP,", "Meta analytics and WebP images,"), strong: t("como parte de las mejoras sobre WordPress.", "as part of the WordPress improvements.") },
+    cover: otherWorkShots.mdvproyectos,
+    gallery: [],
     sections: [
-      { heading: H.built, blocks: [p("Trabajé sobre el sitio WordPress existente y desarrollé landings para campañas.", "I worked on the existing WordPress site and developed campaign landing pages.")] },
+      { heading: H.context, blocks: [p("El sitio actual fue rediseñado por otro desarrollador. La captura muestra la versión anterior sobre la que trabajé; mi participación fue en las mejoras y las landings de campaña.", "Another developer redesigned the current site. The screenshot shows the previous version I worked on; my contribution was the improvements and campaign landing pages.")] },
+      { heading: H.built, blocks: [p("Trabajé sobre el sitio WordPress existente y desarrollé landings para campañas. Implementé analítica de Meta y optimicé las imágenes servidas en WebP.", "I worked on the existing WordPress site and developed campaign landing pages. I implemented Meta analytics and optimized images served as WebP.")] },
       { heading: H.decisions, blocks: [p("Organicé las mejoras en entregas cortas para revisar cada cambio dentro del sitio en uso.", "I organized improvements into small deliveries to review each change within the running site.")] },
     ],
   },
@@ -178,6 +177,7 @@ export const workPages: readonly WorkPage[] = [
     sections: [
       { heading: H.built, blocks: [p("Desarrollé el frontend de la tienda con React y un backend Node.js/Express conectado a PostgreSQL.", "I developed the store frontend with React and a Node.js/Express backend connected to PostgreSQL.")] },
       { heading: H.decisions, blocks: [p("Separé interfaz y persistencia para mantener las responsabilidades de cada parte del sistema.", "I separated the interface from persistence to keep each part’s responsibilities distinct.")] },
+      { heading: H.result, blocks: [p("La tienda sigue activa. La clienta gestiona los productos desde el panel de administración.", "The store remains active. The client manages products through the admin panel.")] },
     ],
   },
   {

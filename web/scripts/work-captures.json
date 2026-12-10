@@ -107,40 +107,6 @@
       "seconds": 6
     }
   ],
-  "mdvproyectos": [
-    {
-      "from": "hero-desktop.png",
-      "name": "hero"
-    },
-    {
-      "from": "section-18.png",
-      "name": "espacio"
-    },
-    {
-      "from": "section-50.png",
-      "name": "catalogo"
-    },
-    {
-      "from": "section-66.png",
-      "name": "proceso"
-    },
-    {
-      "from": "hero-mobile.png",
-      "name": "hero-mobile",
-      "kind": "mobile"
-    },
-    {
-      "from": "section-mobile.png",
-      "name": "proceso-mobile",
-      "kind": "mobile"
-    },
-    {
-      "video": true,
-      "name": "scroll",
-      "from": 7.4,
-      "seconds": 6
-    }
-  ],
   "kyriazis": [
     {
       "from": "hero-desktop.png",
