@@ -1,5 +1,7 @@
 # Migración del contenido real
 
+Este documento conserva el registro de la migración inicial. La fase `design/projects` (2026-12-10) amplió el inventario: los 15 proyectos ahora tienen detalle propio, listado con filtros y galerías. `web/content/work.ts` agrega la presentación y `web/lib/work.ts` la combina con las fuentes originales. El inventario de rutas deriva de todos los proyectos; las secciones históricas de abajo describen el estado anterior. Las dudas de contenido actuales están en [projects-content-review.md](projects-content-review.md).
+
 Fuente: portfolio anterior, https://portfolio-adla.vercel.app/, leído desde la copia local `../Portfolio-Alejo/portfolio-dev` sin modificarla.
 Se leyeron `src/data/experiences.ts`, `src/data/caseStudies.ts` y `src/data/projectMedia.ts`.
 

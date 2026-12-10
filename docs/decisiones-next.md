@@ -255,3 +255,13 @@ El JS que suma la v2 (+54 KiB gzip) es sobre todo GSAP + ScrollTrigger + Lenis, 
 | `/es/work/renova-tu-cocina` (no existía) | — | LCP 156 / 988 ms, CLS 0, 241 KiB |
 
 El carrusel suma ~4 KiB gzip. En el detalle de Solution el LCP pasó a ser la captura del hero (antes, el título), servida con `priority`. Una corrida por versión.
+
+**Cierre de revisión (2026-12-10).** Los [recorridos grabados](capturas/projects/README.md) usan el build de producción local y Chrome 158, a 1440 × 900 y 390 × 844 con touch emulado. Se conserva el motor CSS 3D sin dependencias nuevas. Se corrigió el foco al usar Inicio/Fin: el escenario acepta foco programático mientras la tarjeta destino está oculta fuera del arco; lo entrega al enlace al llegar al centro, siempre que el visitante no haya salido con Tab. El script de grabación comprueba el foco del primer y último enlace además de las flechas rápidas. El preview requiere sesión de Vercel, por lo que la comprobación HTTP completa y las grabaciones de esta revisión se hicieron en local.
+
+**Medición posterior del build entregado.** Dos corridas con `measure-pages.mjs`, Chrome 158 y los mismos perfiles definidos en el script (mobile: CPU ×4, 1,6 Mbps, 150 ms):
+
+- `/es/work`: LCP desktop 1.068 / 1.436 ms; mobile 1.740 / 1.952 ms. JS desktop 241 KiB (16 archivos), mobile 235 KiB (15).
+- `/es/work/solution`: LCP desktop 384 / 364 ms; mobile 3.268 / 3.232 ms. JS desktop 243 KiB (17 archivos), mobile 237 KiB (16).
+- CLS 0 en ambas páginas y ambos perfiles, después de recorrer las páginas completas.
+
+Estas corridas son posteriores a la prioridad de carga de la primera tarjeta y al arreglo de foco. No reemplazan la comparación histórica anterior: no se reconstruyó main con este entorno y cambió la versión de Chrome. El LCP mobile de Solution salió consistentemente más alto que en el registro previo; queda pendiente perfilarlo con Lighthouse sobre el despliegue real (punto 8 del checklist v2). Un diagnóstico adicional encontró que su hero optimizado pesa unos 8 KiB y termina de llegar antes de 1 s: el retraso observado es posterior a la descarga, por lo que no se atribuye sin evidencia al tamaño de la captura. No se presentan estas mediciones locales como una mejora demostrada en producción.

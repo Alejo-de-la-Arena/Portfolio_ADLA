@@ -8,6 +8,12 @@ Leyenda: **HECHO** · **PARCIAL** · **PENDIENTE**. Cada HECHO se revisó con ca
 
 Preview: https://portfolio-git-design-v2-alejodla.vercel.app
 
+## Fase posterior: proyectos
+
+`design/projects` amplía la v2 con carrusel y filtros, grilla, transición compartida y detalle propio para los 15 proyectos. Está en revisión y no se mergea a main como parte de esta fase. Preview: https://portfolio-git-design-projects-alejodla.vercel.app/es/work (requiere sesión de Vercel).
+
+Los [videos desktop/mobile y capturas de revisión](capturas/projects/README.md) incluyen teclado, swipe, navegación al detalle, siguiente proyecto y regreso. Se comprobaron también reduced motion, filtros sin JS y modo oscuro en inglés. La revisión corrigió una pérdida de foco con Inicio/Fin en el carrusel. Las [preguntas de contenido](projects-content-review.md) siguen abiertas.
+
 ## Se queda
 
 | Requisito | Estado | Por qué |
