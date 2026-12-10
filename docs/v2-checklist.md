@@ -85,8 +85,8 @@ No bloquean el lanzamiento; salen de la revisión con capturas.
 2. **Solution en el case study:** el viaje del pedido ocupa la mitad izquierda del ancho; aprovechar el resto (por ejemplo, la captura de cada etapa al lado).
 3. **FORMAT en la home:** el póster podría crecer más en pantallas altas; hoy lo limita la columna del panel.
 4. **Hero en mobile:** la foto queda por debajo del primer pantallazo a 390; probar foto arriba o más grande.
-5. **«Otros trabajos» al final del recorrido horizontal:** el título sale de pantalla al avanzar por las tarjetas; dejarlo fijo a la izquierda.
-6. **Tarjetas de otros trabajos:** hoy enlazan al sitio del cliente; sumar un detalle propio o un enlace a su entrada en /work.
+5. ~~**«Otros trabajos» al final del recorrido horizontal:** el título sale de pantalla al avanzar por las tarjetas; dejarlo fijo a la izquierda.~~ Resuelto en design/projects: el título queda fijo a la izquierda sobre papel y las tarjetas pasan por debajo.
+6. ~~**Tarjetas de otros trabajos:** hoy enlazan al sitio del cliente; sumar un detalle propio o un enlace a su entrada en /work.~~ Resuelto en design/projects: cada tarjeta abre `/work/<slug>`, con la captura viajando hasta el detalle.
 7. **Open Graph:** revisar la imagen con la estética v2 en el Post Inspector de LinkedIn.
 8. **Medición en producción:** Lighthouse mobile en la home y un case study desde el dominio real (las cifras actuales son de un build local).
 9. **Foto de LinkedIn:** `web/public/me/linkedin-profile-photo.jpeg` sigue sin trackear y sin uso; decidir si se borra o se usa en el OG.

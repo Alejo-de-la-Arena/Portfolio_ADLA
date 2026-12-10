@@ -59,6 +59,24 @@ Los tres reciben su posición desde afuera (el recorrido horizontal, el scroll v
 
 Encabezado con el cliente como título grande y lo construido como subtítulo; el título viaja desde el panel de la home (React `<ViewTransition>` con nombre compartido `case-<slug>`). Debajo, las cifras sobre la regla roja (solo Solution las tiene), el visual narrado por scroll (sticky nativo, un tercio de pantalla por etapa) y la columna de lectura: títulos al margen en desktop, texto a 66 caracteres, capturas con sus anotaciones. El movimiento está en el encabezado y el visual; el texto se lee quieto.
 
+## Proyectos: el pliego en la imprenta (2026-12-10)
+
+Cada uno de los 15 proyectos tiene su página. La idea que ordena `/work` y el detalle es la de un pliego de imprenta: las capturas son las hojas, las marcas de corte encuadran la que se está mirando y el «fuera de registro» es lo que se ve cuando una hoja está en movimiento.
+
+**Carrusel de `/work`** (`components/work/work-browser.tsx`). Una fila de capturas grandes del hero de cada sitio, curvada como un tambor de impresión: las tarjetas de los costados giran y se alejan. La del centro queda entre cuatro marcas de corte en rojo, con el nombre y una línea debajo; el contador «03 / 15» dice dónde estás (es una secuencia real). Las tarjetas de los bordes muestran dos planchas corridas detrás de la imagen, una de tinta y una roja, como un pliego fuera de registro; el corrimiento crece con la distancia al centro y con la velocidad, y desaparece al quedar quieto. Es el cambio cromático de la referencia, traducido a la paleta propia. El título comparte fila con los filtros (Todos · Freelance · Zetenta, con su cantidad) y la vista (Carrusel o Grilla). Filtros y vista funcionan con radios y `:has()`, antes de hidratar.
+
+Entrada: rueda (al llegar a un extremo deja seguir el scroll de la página), arrastre con inercia, flechas, Re Pág/Av Pág, Inicio/Fin y swipe; el foco con Tab también lleva el tambor a la tarjeta enfocada. En táctil el gesto vertical sigue siendo scroll de la página (`touch-action: pan-y`): no hay secuestro del scroll. Al volver de un detalle, el carrusel aparece en ese proyecto.
+
+Sin movimiento (reduced motion o sin JS) es una fila nativa con `scroll-snap` o la grilla, con el mismo contenido y los mismos enlaces.
+
+**Transición tarjeta → detalle.** La captura de la tarjeta viaja hasta el hero del detalle (React `<ViewTransition>` con nombre `work-<slug>`, 620 ms). Lo mismo hacen «Siguiente proyecto» y las tarjetas de «Otros trabajos» de la home. Con reduced motion es un fundido de 180 ms.
+
+**Página de detalle** (`app/[locale]/work/[slug]`). En desktop, la galería ocupa el 65% izquierdo y el panel, el 35% derecho, fijo (sticky), en otro tono (`#F1F2F2`; `#161616` en oscuro). En el panel: «← Todos los proyectos», el índice «05 / 15», el nombre grande en el color del proyecto (su único uso del color, siempre AA sobre el panel), una frase en dos tonos (gris y después negro), la descripción corta y la hoja de datos (Año, Rol, Cliente, Tipo de trabajo, Stack, Estado, Links). La columna izquierda intercala las secciones (Contexto, Qué construí, Decisiones que importaron, Resultado, Qué haría distinto; solo las que tienen contenido) con la galería: capturas de escritorio enteras, pares de mobile, recortes y clips sin sonido que se cargan al acercarse y se reproducen mientras están a la vista. Solution, Don Teófilo y FORMAT conservan todo su case study y su visual interactivo. En mobile el orden es imagen principal, panel, galería.
+
+Movimiento del detalle: las capturas se «imprimen» (un recorte que se abre de arriba hacia abajo) y derivan levemente con el scroll, con `animation-timeline: view()` de CSS, sin JS, dentro de `@supports` y sin reduced motion.
+
+**Home.** Las tarjetas de «Otros trabajos» abren la página del proyecto con la misma captura que en `/work`. Al final del recorrido horizontal, el título «Otros trabajos» queda fijo a la izquierda sobre papel, y las tarjetas pasan por debajo.
+
 ## Qué se tomó de cada referencia
 
 Analizadas con Playwright el 2026-12-10 (capturas y estructura; ningún código, asset ni texto copiado).
@@ -67,7 +85,7 @@ Analizadas con Playwright el 2026-12-10 (capturas y estructura; ningún código,
 - **proofofwork.studio**: secciones encadenadas con elementos fijos (sticky) mientras cambia el contenido; tomado para la declaración y el año fijo de la trayectoria.
 - **sandrabamboo.com**: secciones fijadas (pin) donde pasan varias cosas antes de seguir; tomado para el recorrido de proyectos que se detiene en cada visual.
 - **lovelyfriendly.com**: narrativa con mucho ocurriendo en poco espacio y tipografía como protagonista; tomado como permiso para que la declaración ocupe la pantalla entera.
-- **pivenilya.com/portfolio**: bloquea el acceso automatizado (la página devuelve una pantalla vacía de 900 px), así que se trabajó desde la descripción: hero «info + foto + datos» y proyectos en scroll horizontal animado. La versión propia anota la foto como un plano y detiene el recorrido en cada proyecto en vez de solo deslizar tarjetas.
+- **pivenilya.com/portfolio**: bloquea el acceso automatizado (la página devuelve una pantalla vacía de 900 px), así que se trabajó desde la descripción: hero «info + foto + datos» y proyectos en scroll horizontal animado. La versión propia anota la foto como un plano y detiene el recorrido en cada proyecto en vez de solo deslizar tarjetas. Para la fase de proyectos (2026-12-10) se volvió a intentar con Claude in Chrome, pero la extensión no estaba conectada, así que el carrusel curvo, las marcas de esquina, el cambio cromático y el detalle partido salen de la descripción del brief, no de la página.
 
 ## Qué revisé contra los defaults
 

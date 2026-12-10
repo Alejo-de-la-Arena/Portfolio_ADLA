@@ -222,3 +222,36 @@ Fuente local: 01-app/02-guides/view-transitions.md y 01-app/03-api-reference/02-
 | JS de la home | 169 KiB gzip (547 KiB sin comprimir), 14 archivos | 223 KiB gzip (686 KiB sin comprimir), 15 archivos |
 
 El JS que suma la v2 (+54 KiB gzip) es sobre todo GSAP + ScrollTrigger + Lenis, cargados después de la hidratación, fuera del camino del primer pintado: el LCP no empeoró. En mobile el elemento LCP pasó a ser la foto del hero (antes era texto); llega con `preload` y un `sizes` ajustado a su ancho real. main se midió en una corrida; v2, en dos.
+
+## Proyectos: carrusel, transición y detalle (2026-12-10)
+
+**Carrusel con CSS 3D y un motor propio, no WebGL.** Las tarjetas son elementos del DOM ubicados sobre un cilindro con `translate3d` y `rotateY` (`components/work/work-browser.tsx`); un `requestAnimationFrame` interpola la posición y lee rueda, arrastre con inercia, teclado y foco.
+- Por qué no WebGL (Three.js u OGL): cada tarjeta tiene que seguir siendo un enlace real, con foco, texto alternativo en ES y EN y lectura por lectores de pantalla. Además las imágenes cargan con `next/image` (AVIF/WebP, `srcset` por ancho, placeholder borroso) y la View Transition de la tarjeta al detalle parte de ese mismo `<img>`. En WebGL las capturas serían texturas: habría que duplicar el DOM para la accesibilidad, cargar las imágenes a mano y la transición compartida no tendría de dónde salir. Sumaba además ~40 KiB (OGL) a ~150 KiB (Three.js) gzip.
+- Qué se resigna: una deformación real de la imagen (curvatura del plano, distorsión por velocidad). El cambio cromático se resolvió como un «fuera de registro» de imprenta: dos planchas (tinta y rojo) corridas detrás de la captura, que se mueven con `transform` y `opacity`, nunca con `filter`.
+- Rendimiento: solo se escriben `transform`, `opacity`, `z-index` y una variable `--off` por tarjeta y por cuadro; el bucle se detiene cuando la posición llega al destino. El motor y sus listeners existen solo con movimiento permitido y vista de carrusel; si no, la fila es nativa con `scroll-snap`.
+- Sin dependencias nuevas de runtime.
+
+**Filtros y vista con radios y `:has()`.** Funcionan antes de hidratar y sin JS; React solo guarda la elección en `sessionStorage` (leída con `useSyncExternalStore`, así el render del servidor y el primero del cliente coinciden). El último proyecto visto también va a `sessionStorage` (`components/work/remember.ts`) para que el carrusel vuelva a él.
+
+**Transición compartida con `<ViewTransition>` de React.** El mismo mecanismo que ya usaban los case studies: nombre `work-<slug>` en la imagen de la tarjeta (en `/work` y en la home), en el hero del detalle y en «Siguiente proyecto», con `share="work-morph"` (620 ms, `object-fit: cover` arriba para que no haya salto de recorte). Con reduced motion, todas las transiciones pasan a un fundido de 180 ms. Sin librería.
+
+**Detalle estático para los 15 proyectos.** `generateStaticParams` sobre `content/work.ts`; el proxy deja pasar los slugs y los clips enumerados (`lib/routes.ts`). Los clips (`components/work/lazy-video.tsx`) tienen `preload="none"`: las fuentes WebM y MP4 se agregan cuando el video está a 300 px de la pantalla y se reproduce solo mientras se ve más de un tercio; con reduced motion muestra controles en vez de reproducirse solo.
+
+**Capturas.** `scripts/capture-projects.mjs` (playwright-core, ya instalado) toma hero 1440 y 390, secciones y un clip de scroll; `scripts/optimize-projects.mjs` las pasa a WebP (máx. 1440 px; 780 los de mobile) con placeholder borroso, y los clips a WebM VP9 y MP4 H.264 de 960 px, sin audio, con póster. `next/image` sirve AVIF o WebP según el navegador (`images.formats` en `next.config.ts`).
+- **sharp 0.35.5** (Apache-2.0), devDependency exacta: lo usan los scripts de optimización. Next ya lo usa para optimizar imágenes en producción; declararlo hace que los scripts lo resuelvan.
+- **ffmpeg 8.0** se usa como herramienta del sistema, no como dependencia del proyecto.
+
+**Medición** (build de producción local, Chrome vía Playwright, `scripts/measure-pages.mjs`; mobile con CPU ×4 y red de 1,6 Mbps / 150 ms; LCP leído antes de hacer scroll, CLS después de recorrer toda la página):
+
+| | main | design/projects |
+|---|---|---|
+| `/es/work` LCP desktop | 736 ms | 592 ms |
+| `/es/work` LCP mobile | 1.520 ms | 876 ms |
+| `/es/work` CLS | 0 | 0 |
+| `/es/work` JS | 237 KiB gzip, 16 archivos | 241 KiB gzip, 16 archivos |
+| `/es/work/solution` LCP desktop / mobile | 192 / 1.004 ms (texto) | 200 / 1.036 ms (captura del hero) |
+| `/es/work/solution` CLS | 0 | 0 |
+| `/es/work/solution` JS | 239 KiB gzip | 243 KiB gzip |
+| `/es/work/renova-tu-cocina` (no existía) | — | LCP 156 / 988 ms, CLS 0, 241 KiB |
+
+El carrusel suma ~4 KiB gzip. En el detalle de Solution el LCP pasó a ser la captura del hero (antes, el título), servida con `priority`. Una corrida por versión.
