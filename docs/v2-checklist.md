@@ -2,7 +2,7 @@
 
 Estado contra el pedido original de la dirección v2. Auditoría inicial: 2026-12-10 (la rama `design/v2` existía solo en local, sin commits propios). Última actualización: 2026-12-10.
 
-Pendiente de tu lado: decidir si comprás la licencia de Akzidenz-Grotesk Pro y elegir si se mergea.
+Estado final: aprobado por Alejo el 2026-12-10 y mergeado a main para producción (https://adla-portfolio.vercel.app).
 
 Leyenda: **HECHO** · **PARCIAL** · **PENDIENTE**. Cada HECHO se revisó con capturas a 1440 y 390 (claro, oscuro y movimiento reducido).
 
@@ -76,3 +76,17 @@ Preview: https://portfolio-git-design-v2-alejodla.vercel.app
 | README | HECHO | Fuentes y enlace a la dirección. |
 | Commits por partes y push | HECHO | Sistema visual, hero, declaración y trayectoria, visuales, proyectos y resto, case studies. |
 | Video del scroll y capturas por sección en `docs/capturas/v2/` | HECHO | `home-scroll-desktop.webm` (30 s, 1280×800) y `home-scroll-mobile.webm` (23 s, 390×844), más capturas de cada sección a 1440 y 390, sin movimiento y en oscuro. |
+
+## Mejoras pendientes para iterar
+
+No bloquean el lanzamiento; salen de la revisión con capturas.
+
+1. **Tipografía:** decidir si se compra la licencia web de Akzidenz-Grotesk Pro (hoy, Host Grotesk como alternativa libre).
+2. **Solution en el case study:** el viaje del pedido ocupa la mitad izquierda del ancho; aprovechar el resto (por ejemplo, la captura de cada etapa al lado).
+3. **FORMAT en la home:** el póster podría crecer más en pantallas altas; hoy lo limita la columna del panel.
+4. **Hero en mobile:** la foto queda por debajo del primer pantallazo a 390; probar foto arriba o más grande.
+5. **«Otros trabajos» al final del recorrido horizontal:** el título sale de pantalla al avanzar por las tarjetas; dejarlo fijo a la izquierda.
+6. **Tarjetas de otros trabajos:** hoy enlazan al sitio del cliente; sumar un detalle propio o un enlace a su entrada en /work.
+7. **Open Graph:** revisar la imagen con la estética v2 en el Post Inspector de LinkedIn.
+8. **Medición en producción:** Lighthouse mobile en la home y un case study desde el dominio real (las cifras actuales son de un build local).
+9. **Foto de LinkedIn:** `web/public/me/linkedin-profile-photo.jpeg` sigue sin trackear y sin uso; decidir si se borra o se usa en el OG.
