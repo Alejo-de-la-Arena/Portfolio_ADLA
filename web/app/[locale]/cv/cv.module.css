@@ -16,7 +16,7 @@
 
 .header { margin-bottom: 1pt; }
 .name {
-  font-family: var(--font-host); font-weight: 800; font-stretch: 75%; font-variation-settings: "opsz" 96;
+  font-family: var(--font-host); font-weight: 700; letter-spacing: -0.02em;
   font-size: 26pt; line-height: 1; text-transform: uppercase; margin-bottom: 3pt;
 }
 .title { font-weight: 600; font-size: 10.5pt; margin-bottom: 1pt; }

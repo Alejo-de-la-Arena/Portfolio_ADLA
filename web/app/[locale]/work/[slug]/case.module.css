@@ -1,69 +1,66 @@
-/* Case study. --field is the project's accent, set inline on the article; text on it is always black. */
+/* Case study (direction v2). Movement lives in the header and the project's visual; the text reads still. */
 .case {
-  /* Callouts: ink leaders cased in the page colour, so they read over dark screenshots too. */
-  --an-ink: var(--ink); --an-muted: var(--ink); --an-rule: var(--ink); --an-surface: var(--bg);
-  --an-accent: var(--field); --an-on-accent: #000000; --an-leader: var(--ink); --an-halo: var(--bg);
-  --an-outline: 2px; --an-legend-size: var(--body-size);
+  /* Callouts on screenshots: ink leaders cased in the page colour, the red mark for the anchor. */
+  --an-ink: var(--ink); --an-muted: var(--muted); --an-rule: var(--ink); --an-surface: var(--paper);
+  --an-accent: var(--accent); --an-on-accent: var(--on-accent); --an-leader: var(--ink); --an-halo: var(--paper);
+  --an-outline: 2px; --an-legend-size: 1rem;
 }
 
-/* Field: the project's colour as a flat block, identical in both modes */
-.field { background: var(--field); color: #000000; padding: 2.5rem var(--gutter) 2rem; }
-.title {
-  margin: 0; font-family: var(--font-host); font-weight: 800; font-stretch: 75%; font-variation-settings: "opsz" 96;
-  font-size: clamp(2.5rem, 8.5vw, 8rem); line-height: 0.92; letter-spacing: -0.012em; max-width: 16ch; text-wrap: balance;
+.header { max-width: var(--max); margin: 0 auto; padding: clamp(2.5rem, 8vw, 7rem) var(--gutter) clamp(3rem, 7vw, 5rem); }
+.title { margin: 0; display: grid; gap: clamp(0.75rem, 1.6vw, 1.25rem); }
+.client { display: block; width: fit-content; font-size: clamp(3rem, 10vw, 9.5rem); line-height: 0.9; letter-spacing: -0.055em; }
+.subtitle { display: block; max-width: 24ch; font-size: clamp(1.5rem, 3vw, 2.75rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.03em; color: var(--muted); }
+.meta { margin: clamp(1.75rem, 3vw, 2.5rem) 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; color: var(--muted); font: 400 0.9375rem/1.5 var(--font-jetbrains); }
+/* One load moment: the subtitle and the details settle under the title (which may arrive from the home). */
+@media (prefers-reduced-motion: no-preference) {
+  .subtitle, .meta { animation: settle 720ms var(--ease-out) both; }
+  .subtitle { animation-delay: 120ms; }
+  .meta { animation-delay: 240ms; }
 }
-.meta { margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; font: 500 0.9375rem/1.5 var(--font-jetbrains); }
+@keyframes settle { from { opacity: 0; translate: 0 0.6rem; } }
 
-/* Numbers as headlines. Light: a solid black band; dark: the page itself is the band. */
-.numbers { padding: 2.5rem var(--gutter) 3rem; background: #000000; color: #FFFFFF; }
-@media (prefers-color-scheme: dark) { .numbers { border-bottom: 2px solid var(--ink); } }
-.numberList { margin: 0; display: grid; gap: 2rem; }
-.changeMetric, .countMetric { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.5rem; }
-.changeValue, .countValue {
-  margin: 0; font-family: var(--font-host); font-weight: 800; font-stretch: 75%; font-variation-settings: "opsz" 96;
-  line-height: 0.82; letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
-}
-.changeValue { font-size: clamp(5rem, 24vw, 22rem); }
-.arrow { font-weight: 300; font-stretch: 100%; padding-inline: 0.04em; color: var(--field); }
-.countValue { font-size: clamp(4rem, 15vw, 9rem); }
-.numberLabel { font-size: 1.1875rem; font-weight: 700; line-height: 1.4; }
+/* Figures: large, in ink, each on the red rule. */
+.numbers { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) clamp(3rem, 7vw, 6rem); }
+.numberList { margin: 0; display: grid; gap: 2rem 3rem; }
+@media (min-width: 48rem) { .numberList { grid-template-columns: 1.4fr 1fr 1fr; align-items: end; } }
+.changeMetric, .countMetric { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.5rem; padding-left: 1rem; border-left: 2px solid var(--accent); }
+.changeValue, .countValue { margin: 0; font-family: var(--font-host); font-weight: 600; line-height: 0.9; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.changeValue { font-size: clamp(3.5rem, 9vw, 8rem); }
+.countValue { font-size: clamp(2.75rem, 5.5vw, 5rem); }
+.arrow { font-weight: 300; padding-inline: 0.06em; }
+.numberLabel { color: var(--muted); font: 500 1rem/1.4 var(--font-host); }
 .numberNote { font-weight: 400; }
-@media (min-width: 64rem) {
-  .numberList { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
-  .changeMetric { grid-column: 1 / -1; }
-  .countMetric { border-top: 2px solid #FFFFFF; padding-top: 1rem; }
-}
 
-.flow { padding: 3rem var(--gutter); border-bottom: 2px solid var(--ink); }
-.flow > figure { max-width: var(--max); margin-inline: auto; }
+.flow { margin-bottom: clamp(3rem, 8vw, 6rem); }
 
-/* Reading column: body 17px / 1.6 */
-.column { padding-inline: var(--gutter); max-width: calc(44rem + 2 * var(--gutter)); }
-@media (min-width: 64rem) { .column { margin-left: max(var(--gutter), calc((100% - var(--max)) / 2 + 20rem)); } }
-.section { padding-block: 2.5rem 0; }
-.column > .section:first-child { padding-top: 3rem; }
-.section p { margin: 0 0 1rem; }
-.sectionHeading {
-  margin: 0 0 1rem; font-family: var(--font-host); font-weight: 800; font-stretch: 80%; font-variation-settings: "opsz" 72;
-  font-size: clamp(1.875rem, 4vw, 3rem); line-height: 1; letter-spacing: -0.01em;
-}
-.highlights { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
-.highlights li { padding-block: 0.75rem; border-bottom: 1px solid var(--ink); font-size: 1.125rem; font-weight: 500; }
-.stack { margin: 1.25rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font: 500 0.9375rem/1.6 var(--font-jetbrains); }
-.links { margin: 1rem 0 0; padding: 0; list-style: none; font-weight: 600; }
+/* Reading column: the heading in a margin on wide screens, the text at 66ch. */
+.column { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.section { padding-block: clamp(2.5rem, 5vw, 4rem) 0; display: grid; gap: 1rem 3rem; }
+@media (min-width: 64rem) { .section { grid-template-columns: minmax(0, 18rem) minmax(0, var(--measure)); } }
+.section > :not(h2) { min-width: 0; }
+.section p { margin: 0 0 1.1rem; max-width: var(--measure); }
+.sectionHeading { margin: 0; font-size: clamp(1.625rem, 2.6vw, 2.25rem); line-height: 1.05; }
+@media (min-width: 64rem) { .sectionHeading { position: sticky; top: 2rem; align-self: start; } }
+.highlights { margin: 0; padding: 0; list-style: none; }
+.highlights li { padding-block: 0.8rem; border-bottom: 1px solid var(--rule); font: 500 1.1875rem/1.4 var(--font-host); letter-spacing: -0.01em; }
+.highlights li:first-child { border-top: 1px solid var(--ink); }
+.stack { margin: 1.5rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; color: var(--muted); font: 400 0.9375rem/1.6 var(--font-jetbrains); }
+.links { margin: 1rem 0 0; padding: 0; list-style: none; font: 500 1.0625rem/1 var(--font-host); }
 .links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-.list { margin: 0; padding: 0; list-style: none; }
-.list li { padding-block: 1rem; border-top: 2px solid var(--ink); }
-.list strong { display: block; font-family: var(--font-host); font-weight: 700; font-variation-settings: "opsz" 32; font-size: 1.3125rem; line-height: 1.25; margin-bottom: 0.375rem; }
+.list { margin: 0 0 1rem; padding: 0; list-style: none; max-width: var(--measure); }
+.list li { padding-block: 1rem; border-top: 1px solid var(--rule); }
+.list strong { display: block; font: 600 1.3125rem/1.25 var(--font-host); letter-spacing: -0.02em; margin-bottom: 0.4rem; }
 .list code { font-size: 0.875em; }
+/* The first wrapper of a section holds the blocks (CaseSections renders a div without class). */
+.section > div { max-width: var(--measure); }
 
-/* Screenshots: one row per screen in content order, the desktop capture with its phone pair beside it */
-.screens { padding: 3rem var(--gutter); margin-top: 3rem; border-block: 2px solid var(--ink); }
-.screens > .sectionHeading { max-width: var(--max); margin-inline: auto; }
-.screenGrid { display: grid; gap: 4rem; max-width: var(--max); margin-inline: auto; }
-.shotRow { display: grid; gap: 3rem; align-items: start; }
+/* Screenshots: one row per screen, desktop with its phone pair. */
+.screens { max-width: var(--max); margin: clamp(4rem, 9vw, 7rem) auto 0; padding: 0 var(--gutter); }
+.screens > .sectionHeading { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); position: static; }
+.screenGrid { display: grid; gap: clamp(3rem, 6vw, 5rem); }
+.shotRow { display: grid; gap: 2.5rem; align-items: start; }
 .phoneShot { width: min(100%, 24rem); }
 @media (min-width: 64rem) {
-  .shotRow:has(> :nth-child(2)) { grid-template-columns: minmax(0, 1fr) 24rem; }
+  .shotRow:has(> :nth-child(2)) { grid-template-columns: minmax(0, 1fr) 22rem; }
   .phoneShot { width: auto; }
 }

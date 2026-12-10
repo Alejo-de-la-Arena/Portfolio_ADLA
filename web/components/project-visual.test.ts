@@ -5,8 +5,8 @@ import { expect, it } from "vitest";
    it shows. A value import of content/case-visuals.ts (every project's data) from a visual's code would
    put all the projects back into each chunk; type imports are erased and fine. */
 const visualModules = [
-  "components/system-diagram.tsx",
-  "components/elevation-plan.tsx",
+  "components/visuals/order-journey.tsx",
+  "components/visuals/cabinet-story.tsx",
   "components/season-selector.tsx",
   "components/season-sticker.tsx",
   "content/describe-diagram.ts",
@@ -24,7 +24,7 @@ it.each(visualModules)("%s no importa valores de case-visuals.ts", (path) => {
 
 it("project-visual.tsx carga cada visual con import dinámico", () => {
   const source = readFileSync(new URL("./project-visual.tsx", import.meta.url), "utf8");
-  for (const name of ["system-diagram", "elevation-plan", "season-selector"]) {
+  for (const name of ["visuals/order-journey", "visuals/cabinet-story", "season-selector"]) {
     expect(source).toContain(`dynamic(() => import("./${name}")`);
     expect(source).not.toMatch(new RegExp(`^import [^;]* from "\\./${name}";`, "m"));
   }
