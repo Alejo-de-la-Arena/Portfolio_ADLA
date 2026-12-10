@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type AnimationEvent, type CSSProperties } from "react";
+import { useEffect, useId, useState, type AnimationEvent, type CSSProperties } from "react";
 import { visualUi as ui } from "@/content/dictionary";
 import { describeSeasonParts } from "@/content/describe-seasons";
 import type { Season, SeasonSet } from "@/content/seasons";
@@ -17,8 +17,11 @@ const TIMING = { enter: 700, hold: 3300, exit: 0 };
 type Props = {
   set: SeasonSet;
   locale: Locale;
-  /** full: card with the Season list and legend beside it. thumbnail: card, compact buttons, legend. */
-  variant?: "full" | "thumbnail";
+  /** full: card with the Season list and legend beside it. thumbnail: card, compact buttons, legend.
+      poster: the full layout with a larger card, for the home's project panel. */
+  variant?: "full" | "thumbnail" | "poster";
+  /** Season shown, driven from outside (the scroll). The buttons still work; there is no automatic cycle. */
+  step?: number;
   className?: string;
 };
 
@@ -54,8 +57,12 @@ function SeasonCard({ season, set, index, locale, className, phase, stickerKey, 
     own colours (seasonAccentVars, the client's lib/theme.ts) and sticker, over the old one, which stays
     opaque underneath until the fade ends. No colour is interpolated, so text and background never pass
     through each other. With reduced motion the new card replaces the old one at once. */
-export function SeasonSelector({ set, locale, variant = "full", className }: Props) {
-  const { state, select, toggle, rootRef } = useCycle(set.items.length, TIMING);
+export function SeasonSelector({ set, locale, variant = "full", step, className }: Props) {
+  const driven = step !== undefined;
+  const { state, select, toggle, rootRef } = useCycle(set.items.length, TIMING, !driven);
+  useEffect(() => {
+    if (step !== undefined) select(Math.max(0, Math.min(set.items.length - 1, step)));
+  }, [step, select, set.items.length]);
   const baseId = useId();
   const season = set.items[state.index];
   const descriptionId = `${baseId}-description`;
@@ -108,12 +115,12 @@ export function SeasonSelector({ set, locale, variant = "full", className }: Pro
     </figure>;
   }
 
-  return <figure ref={rootRef} className={`${styles.root} ${className ?? ""}`}>
+  return <figure ref={rootRef} className={`${styles.root} ${variant === "poster" ? styles.poster : ""} ${className ?? ""}`}>
     <div className={styles.layout}>
       <div className={styles.canvas}>{card}{description}</div>
       <figcaption className={styles.panel}>
         <div className={styles.controls}>
-          {playButton}
+          {!driven && playButton}
           <p className={styles.status} aria-live={state.playing ? "off" : "polite"}>{season.nombre} · {number}</p>
         </div>
         {choices}

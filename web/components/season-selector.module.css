@@ -12,9 +12,8 @@
 
 .card {
   container-type: inline-size; position: relative; overflow: hidden; aspect-ratio: 4 / 5;
-  background: #C8D0D2; color: #111111; border: 2px solid #000000;
+  background: #C8D0D2; color: #111111; border-radius: 4px;
 }
-@media (prefers-color-scheme: dark) { .card { border-color: #FFFFFF; } }
 .entering { animation: card-in 600ms ease-out both; }
 @keyframes card-in { from { opacity: 0; } to { opacity: 1; } }
 .sheet { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; padding: 6cqi 6cqi 0; }
@@ -36,8 +35,8 @@
 @keyframes arrive { from { opacity: 0; scale: 0.82; rotate: -24deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
 
 .name {
-  font-family: var(--font-host); font-weight: 800; font-stretch: 75%; font-variation-settings: "opsz" 96;
-  font-size: 21cqi; line-height: 0.84; letter-spacing: -0.01em; padding-bottom: 3cqi; border-bottom: 3px solid var(--line);
+  font-family: var(--font-host); font-weight: 800;
+  font-size: 19cqi; line-height: 0.86; letter-spacing: -0.03em; padding-bottom: 3cqi; border-bottom: 3px solid var(--line);
 }
 .dates {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2cqi;
@@ -47,21 +46,23 @@
 .badge { background: var(--small-bg); color: var(--small-text); box-shadow: inset 0 0 0 max(2px, 0.5cqi) var(--accent-1); padding: 0.8cqi 2cqi; font-weight: 700; }
 .band {
   margin-inline: -6cqi !important; padding: 3.5cqi 6cqi; background: var(--accent-1); color: var(--on-accent-1);
-  font-family: var(--font-host); font-weight: 800; font-stretch: 80%; font-size: max(1rem, 7cqi); line-height: 1; letter-spacing: 0.01em;
+  font-family: var(--font-host); font-weight: 800; font-size: max(1rem, 6.4cqi); line-height: 1; letter-spacing: 0.01em;
 }
 
-.legend { margin: 0; font-size: 0.9375rem; line-height: 1.5; }
+.legend { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
 
 .choices { list-style: none; margin: 0; padding: 0; display: grid; }
 .choices button {
   all: unset; box-sizing: border-box; width: 100%; min-height: 2.75rem; cursor: pointer; color: var(--ink);
-  display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem; border: 1px solid var(--ink);
+  display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 1rem; border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--rule); transition: background-color var(--quick) var(--ease-out), box-shadow var(--quick) var(--ease-out);
 }
-.choices button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 700; }
-.choices button:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.choices button:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.choices button[aria-pressed="true"] { background: var(--ink); color: var(--paper); box-shadow: none; }
+.choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* The swatch is the Season's main colour, edged so it holds on either page colour. */
-.swatch { width: 1.25rem; height: 1.25rem; flex: none; border: 2px solid currentColor; }
-.choiceName { font-family: var(--font-host); font-weight: 800; font-size: 1.0625rem; letter-spacing: 0.02em; }
+.swatch { width: 1rem; height: 1rem; flex: none; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 2.5px currentColor; }
+.choiceName { font-family: var(--font-host); font-weight: 600; font-size: 1rem; letter-spacing: 0.02em; }
 .choiceMeta { margin-left: auto; font: 500 0.9375rem/1 var(--font-jetbrains); }
 
 /* Thumbnail (home): card, then pause and the Season buttons in a row, then the legend. */
@@ -81,6 +82,13 @@
   .layout { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 4rem; align-items: start; }
   .canvas { margin-inline: 0; }
   .panel { position: sticky; top: 1.5rem; }
+}
+
+/* Poster (home panel): a bigger card, the list beside it from medium widths. */
+.poster .canvas { max-width: min(34rem, 100%, 58svh); }
+@container (min-width: 36rem) {
+  .poster .layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
+  .poster .canvas { margin-inline: 0; }
 }
 
 /* Reduced motion: the new card replaces the old one at once. */
