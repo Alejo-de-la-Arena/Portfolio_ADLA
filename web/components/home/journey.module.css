@@ -1,0 +1,40 @@
+/* Path. Wide screens: a large rolling year on the left, the chapters on the right along a rule. */
+.journey { max-width: var(--max); margin: var(--section-gap) auto 0; padding: 0 var(--gutter); }
+.title { margin: 0 0 clamp(2.5rem, 6vw, 5rem); font-size: clamp(2.25rem, 5vw, 4.5rem); }
+
+.body { display: grid; gap: 2rem; }
+.years { display: none; }
+@media (min-width: 64rem) {
+  .body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 6rem); }
+  .years { display: block; position: sticky; top: calc(50svh - 0.5 * clamp(6rem, 13vw, 13rem)); align-self: start;
+    height: clamp(6rem, 13vw, 13rem); overflow: hidden; }
+  /* The reel: one year per line, moved to the current chapter. Without motion it shows the first year. */
+  .reel { --index: 0; display: grid; translate: 0 calc(var(--index) * -1 * clamp(6rem, 13vw, 13rem));
+    transition: translate 700ms var(--ease-out); }
+  .reel > span { display: block; height: clamp(6rem, 13vw, 13rem);
+    font: 600 clamp(6rem, 13vw, 13rem)/1 var(--font-host); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+  /* Without the scene the reel would be stuck on 2022: keep it out of the way. */
+  .body:not([data-motion]) .years { visibility: hidden; }
+}
+
+.list { position: relative; padding-left: clamp(1.5rem, 3vw, 2.5rem); }
+.rail { position: absolute; left: 0; top: 0.5rem; bottom: 0.5rem; width: 1px; background: var(--rule); }
+.fill { position: absolute; inset: 0; background: var(--accent); transform-origin: top; }
+.body:not([data-motion]) .fill { display: none; }
+
+.chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(3.5rem, 8vw, 7rem); }
+.chapter { transition: opacity 500ms var(--ease-out); }
+.body[data-motion] .chapter:not([data-active]) { opacity: 0.32; }
+.chapterTitle { margin: 0 0 1.5rem; font-size: clamp(1.625rem, 3vw, 2.5rem); line-height: 1.05; }
+.year { display: block; margin-bottom: 0.35rem; font-size: clamp(3rem, 12vw, 4.5rem); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+@media (min-width: 64rem) { .body[data-motion] .year { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
+.items { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
+.item p { margin: 0; }
+.itemTitle { font: 500 1.25rem/1.25 var(--font-host); letter-spacing: -0.02em; }
+.tag { color: var(--muted); font-weight: 400; }
+.meta { margin-top: 0.25rem !important; color: var(--muted); font: 400 0.9375rem/1.4 var(--font-jetbrains); }
+.line { margin-top: 0.5rem !important; max-width: 52ch; }
+.courses { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.courses li { font: 500 1.125rem/1.3 var(--font-host); letter-spacing: -0.015em; }
+.provider { color: var(--muted); font-weight: 400; }

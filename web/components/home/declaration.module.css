@@ -1,0 +1,15 @@
+/* Declaration: a held section. With motion the section is taller than the screen and the sentence stays
+   pinned (CSS sticky, native scroll on every device) while its words come up. */
+.declaration { max-width: var(--max); margin: var(--section-gap) auto 0; padding: 0 var(--gutter); }
+.inner { display: grid; align-content: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .declaration { height: 230svh; }
+  .inner { position: sticky; top: 0; min-height: 100svh; }
+}
+.statement {
+  margin: 0; font: 600 clamp(1.9rem, 6.6vw, 6.75rem)/1.02 var(--font-host); letter-spacing: -0.045em;
+}
+/* Each line steps right by its indent: the sentence is drawn on a grid of four columns. */
+.line { display: block; padding-left: calc(var(--indent) * clamp(0.9rem, 7.5vw, 9.5rem)); }
+.word { display: inline-block; margin-right: 0.24em; will-change: opacity, transform; }
+.word:last-child { margin-right: 0; }
