@@ -1,10 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { preferredLocale, isLocale } from "@/lib/locale";
-import { contentPaths, cvPaths, ogImagePaths, workImagePaths } from "@/lib/routes";
+import { contentPaths, cvPaths, ogImagePaths, workImagePaths, workVideoPaths } from "@/lib/routes";
 import { notFoundDocuments, globalNotFoundDocument } from "@/lib/not-found-document";
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone();
-  if (workImagePaths.includes(url.pathname) || ogImagePaths.includes(url.pathname)) return NextResponse.next();
+  if (workImagePaths.includes(url.pathname) || workVideoPaths.includes(url.pathname) || ogImagePaths.includes(url.pathname)) return NextResponse.next();
   if (url.pathname === "/") {
     url.pathname = "/" + preferredLocale(request.headers.get("accept-language"));
     const response = NextResponse.redirect(url, 307);

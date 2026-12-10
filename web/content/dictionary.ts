@@ -44,6 +44,34 @@ export const dictionary = {
   stackTitle: { es: "Stack", en: "Stack" },
 } satisfies Record<string, Text>;
 
+/** Interface text of /work (slider and grid) and of each project page. */
+export const workUi = {
+  allProjects: { es: "Todos los proyectos", en: "All projects" },
+  backToAll: { es: "← Todos los proyectos", en: "← All projects" },
+  filterLabel: { es: "Mostrar", en: "Show" },
+  filterAll: { es: "Todos", en: "All" },
+  filterFreelance: { es: "Freelance", en: "Freelance" },
+  filterZetenta: { es: "Zetenta", en: "Zetenta" },
+  viewLabel: { es: "Vista", en: "View" },
+  viewSlider: { es: "Carrusel", en: "Carousel" },
+  viewGrid: { es: "Grilla", en: "Grid" },
+  carousel: { es: "Proyectos", en: "Projects" },
+  carouselHelp: { es: "Usá las flechas del teclado, la rueda o arrastrá para recorrer los proyectos. Enter abre el proyecto del centro.", en: "Use the arrow keys, the wheel or drag to move through the projects. Enter opens the one in the center." },
+  indexOf: { es: "{n} / {total}", en: "{n} / {total}" },
+  year: { es: "Año", en: "Year" },
+  role: { es: "Rol", en: "Role" },
+  client: { es: "Cliente", en: "Client" },
+  workType: { es: "Tipo de trabajo", en: "Type of work" },
+  stack: { es: "Stack", en: "Stack" },
+  status: { es: "Estado", en: "Status" },
+  links: { es: "Links", en: "Links" },
+  freelance: { es: "Freelance", en: "Freelance" },
+  atZetenta: { es: "En Zetenta, agencia", en: "At Zetenta, an agency" },
+  nextProject: { es: "Siguiente proyecto", en: "Next project" },
+  gallery: { es: "Galería del proyecto", en: "Project gallery" },
+  videoLabel: { es: "Clip sin sonido: {alt}", en: "Silent clip: {alt}" },
+} satisfies Record<string, Text>;
+
 export const formatting = { leadSeparator: { es: " ", en: " " } } satisfies Record<string, Text>;
 
 /** Interface text for system diagrams, metrics and annotated screenshots. */

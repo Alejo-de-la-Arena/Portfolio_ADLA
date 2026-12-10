@@ -1,0 +1,342 @@
+{
+  "solution": [
+    {
+      "from": "hero-desktop.png",
+      "name": "hero"
+    },
+    {
+      "from": "section-82.png",
+      "name": "momentos"
+    }
+  ],
+  "don-teofilo-amoblamientos": [
+    {
+      "from": "hero-desktop.png",
+      "name": "hero"
+    },
+    {
+      "from": "section-18.png",
+      "name": "taller"
+    },
+    {
+      "from": "section-50.png",
+      "name": "proceso"
+    },
+    {
+      "from": "section-82.png",
+      "name": "medidas"
+    },
+    {
+      "from": "hero-mobile.png",
+      "name": "hero-mobile",
+      "kind": "mobile"
+    },
+    {
+      "from": "section-mobile.png",
+      "name": "servicios-mobile",
+      "kind": "mobile"
+    },
+    {
+      "video": true,
+      "name": "scroll",
+      "from": 7.4,
+      "seconds": 3.6
+    }
+  ],
+  "format": [
+    {
+      "from": "hero-desktop.png",
+      "name": "hero"
+    },
+    {
+      "from": "section-34.png",
+      "name": "ediciones"
+    },
+    {
+      "from": "section-66.png",
+      "name": "experiencia"
+    },
+    {
+      "from": "hero-mobile.png",
+      "name": "hero-mobile",
+      "kind": "mobile"
+    },
+    {
+      "from": "section-mobile.png",
+      "name": "ediciones-mobile",
+      "kind": "mobile"
+    },
+    {
+      "video": true,
+      "name": "scroll",
+      "from": 7.4,
+      "seconds": 6
+    }
+  ],
+  "renova-tu-cocina": [
+    {
+      "from": "hero-desktop.png",
+      "name": "hero"
+    },
+    {
+      "from": "section-18.png",
+      "name": "renovar"
+    },
+    {
+      "from": "section-34.png",
+      "name": "disenos"
+    },
+    {
+      "from": "section-66.png",
+      "name": "proceso"
+    },
+    {
+      "from": "hero-mobile.png",
+      "name": "hero-mobile",
+      "kind": "mobile"
+    },
+    {
+      "from": "section-mobile.png",
+      "name": "cocina-mobile",
+      "kind": "mobile"
+    },
+    {
+      "video": true,
+      "name": "scroll",
+      "from": 7.4,
+      "seconds": 6
+    }
+  ],
+  "mdvproyectos": [
+    {
+      "from": "hero-desktop.png",
+      "name": "hero"
+    },
+    {
+      "from": "section-18.png",
+      "name": "espacio"
+    },
+    {
+      "from": "section-50.png",
+      "name": "catalogo"
+    },
+    {
+      "from": "section-66.png",
+      "name": "proceso"
+    },
+    {
+      "from": "hero-mobile.png",
+      "name": "hero-mobile",
+      "kind": "mobile"
+    },
+    {
+      "from": "section-mobile.png",
+      "name": "proceso-mobile",
+      "kind": "mobile"
+    },
+    {
+      "video": true,
+      "name": "scroll",
+      "from": 7.4,
+      "seconds": 6
+    }
+  ],
+  "kyriazis": [
+    {
+      "from": "hero-desktop.png",
+      "name": "hero"
+    },
+    {
+      "from": "section-18.png",
+      "name": "proposito"
+    },
+    {
+      "from": "section-34.png",
+      "name": "servicios"
+    },
+    {
+      "from": "hero-mobile.png",
+      "name": "hero-mobile",
+      "kind": "mobile"
+    },
+    {
+      "from": "section-mobile.png",
+      "name": "por-que-mobile",
+      "kind": "mobile"
+    },
+    {
+      "video": true,
+      "name": "scroll",
+      "from": 7.4,
+      "seconds": 4
+    }
+  ],
+  "manantial": [
+    {
+      "from": "hero-desktop.png",
+      "name": "hero"
+    },
+    {
+      "from": "section-34.png",
+      "name": "unidades"
+    },
+    {
+      "from": "hero-mobile.png",
+      "name": "hero-mobile",
+      "kind": "mobile"
+    },
+    {
+      "from": "section-mobile.png",
+      "name": "unidades-mobile",
+      "kind": "mobile"
+    }
+  ],
+  "yacoub": [
+    {
+      "from": "hero-desktop.png",
+      "name": "hero"
+    },
+    {
+      "from": "section-34.png",
+      "name": "listado"
+    },
+    {
+      "from": "hero-mobile.png",
+      "name": "hero-mobile",
+      "kind": "mobile"
+    },
+    {
+      "from": "section-mobile.png",
+      "name": "listado-mobile",
+      "kind": "mobile"
+    },
+    {
+      "video": true,
+      "name": "scroll",
+      "from": 7.4,
+      "seconds": 4.5
+    }
+  ],
+  "exagon-impact": [
+    {
+      "from": "hero-desktop.png",
+      "name": "hero"
+    },
+    {
+      "from": "hero-mobile.png",
+      "name": "hero-mobile",
+      "kind": "mobile"
+    },
+    {
+      "from": "section-mobile.png",
+      "name": "portfolio-mobile",
+      "kind": "mobile"
+    },
+    {
+      "raw": "exagon-home",
+      "from": "hero-desktop.png",
+      "name": "home"
+    },
+    {
+      "raw": "exagon-home",
+      "from": "section-34.png",
+      "name": "equipo"
+    },
+    {
+      "raw": "exagon-home",
+      "from": "section-mobile.png",
+      "name": "equipo-mobile",
+      "kind": "mobile"
+    }
+  ],
+  "aeroclub": [
+    {
+      "from": "hero-desktop.png",
+      "name": "hero"
+    },
+    {
+      "from": "section-18.png",
+      "name": "escuela"
+    },
+    {
+      "from": "section-82.png",
+      "name": "pista"
+    },
+    {
+      "from": "hero-mobile.png",
+      "name": "hero-mobile",
+      "kind": "mobile"
+    },
+    {
+      "from": "section-mobile.png",
+      "name": "aeronaves-mobile",
+      "kind": "mobile"
+    },
+    {
+      "video": true,
+      "name": "scroll",
+      "from": 7.4,
+      "seconds": 6
+    }
+  ],
+  "zetenta-site": [
+    {
+      "from": "hero-desktop.png",
+      "name": "hero"
+    },
+    {
+      "from": "section-18.png",
+      "name": "servicios"
+    },
+    {
+      "from": "section-34.png",
+      "name": "casos"
+    },
+    {
+      "from": "hero-mobile.png",
+      "name": "hero-mobile",
+      "kind": "mobile"
+    },
+    {
+      "from": "section-mobile.png",
+      "name": "casos-mobile",
+      "kind": "mobile"
+    },
+    {
+      "video": true,
+      "name": "scroll",
+      "from": 7.4,
+      "seconds": 5
+    }
+  ],
+  "go-building": [
+    {
+      "from": "hero-desktop.png",
+      "name": "hero"
+    },
+    {
+      "from": "section-18.png",
+      "name": "proyectos"
+    },
+    {
+      "from": "section-50.png",
+      "name": "cifras"
+    },
+    {
+      "from": "hero-mobile.png",
+      "name": "hero-mobile",
+      "kind": "mobile"
+    },
+    {
+      "from": "section-mobile.png",
+      "name": "proyectos-mobile",
+      "kind": "mobile"
+    },
+    {
+      "video": true,
+      "name": "scroll",
+      "from": 7.4,
+      "seconds": 6
+    }
+  ]
+}

@@ -1,9 +1,14 @@
 import { caseStudies } from "../content/case-studies.ts";
 import { locales } from "../content/types.ts";
 import { mediaImages } from "../content/media.ts";
-export const contentSuffixes = ["", "/work", ...caseStudies.map((study) => "/work/" + study.slug)];
+import { workPages } from "../content/work.ts";
+import { workMedia } from "../content/work-media.generated.ts";
+// Every project has its page (content/work.ts), case study or not.
+export const contentSuffixes = ["", "/work", ...workPages.map((page) => "/work/" + page.slug)];
 export const contentPaths = locales.flatMap((locale) => contentSuffixes.map((suffix) => "/" + locale + suffix));
-export const workImagePaths = [...new Set([...caseStudies.flatMap(study => [study.cover, ...study.gallery]), ...mediaImages].map(image => image.src))];
+export const workImagePaths = [...new Set([...caseStudies.flatMap(study => [study.cover, ...study.gallery]), ...mediaImages].map(image => image.src).concat(Object.keys(workMedia)))];
+// Scroll clips of the project pages: each video item has a .webm and an .mp4 next to its poster.
+export const workVideoPaths = workPages.flatMap((page) => page.gallery.flatMap((item) => item.kind === "video" ? [item.src + ".webm", item.src + ".mp4"] : []));
 // Open Graph card per locale (app/[locale]/opengraph-image.tsx, generateImageMetadata id). Proxy lets these through.
 export const ogImageId = "card";
 export const ogImagePath = (locale: string) => "/" + locale + "/opengraph-image/" + ogImageId;
