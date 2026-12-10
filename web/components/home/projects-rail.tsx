@@ -77,21 +77,49 @@ export function ProjectsRail({ panels, works, locale, strings }: { panels: RailP
     tl.to({}, { duration: 0.6 });
     panels.forEach((panel, i) => {
       const proxy = { v: 0 };
+      tl.addLabel(`panel-${i}`);
       tl.to(proxy, { v: LAST[panel.kind], duration: LAST[panel.kind], onUpdate: () => setPosition(i, proxy.v) });
       tl.to({}, { duration: 0.4 });
       const next = items[i + 1] ?? others;
       if (next) tl.to(track, { x: () => -next.offsetLeft, duration: MOVE, ease: "power2.inOut" });
     });
+    tl.addLabel("others");
     if (others) {
       const rest = () => Math.max(0, track.scrollWidth - window.innerWidth - others.offsetLeft);
       tl.to(track, { x: () => -(others.offsetLeft + rest()), duration: () => Math.max(0.5, (rest() / window.innerWidth) * MOVE * 1.4) });
     }
-    ScrollTrigger.create({
+    const trigger = ScrollTrigger.create({
       trigger: el, animation: tl, pin: true, scrub: 0.7, start: "top top", invalidateOnRefresh: true, anticipatePin: 1,
       end: () => "+=" + tl.duration() * UNIT * window.innerHeight,
       onUpdate: (self) => progress?.style.setProperty("--progress", self.progress.toFixed(4)),
     });
-    return () => { delete el.dataset.pinned; setPositions(panels.map(() => undefined)); };
+    // Keyboard: focusing a link in a panel that is off to the side scrolls to where that panel is on screen.
+    const onFocus = (event: FocusEvent) => {
+      const target = event.target as HTMLElement;
+      const index = items.findIndex((item) => item.contains(target));
+      const label = index >= 0 ? `panel-${index}` : others?.contains(target) ? "others" : null;
+      if (!label) return;
+      let time = tl.labels[label];
+      if (label === "others" && others) {
+        // Inside the other work, the row keeps sliding: go to where the focused card is fully on screen.
+        const card = target.closest("li") ?? target;
+        const rest = Math.max(1, track.scrollWidth - window.innerWidth - others.offsetLeft);
+        const left = card.getBoundingClientRect().left - track.getBoundingClientRect().left - others.offsetLeft;
+        const p = Math.min(1, Math.max(0, (left + card.offsetWidth - window.innerWidth * 0.8) / rest));
+        time += p * (tl.duration() - time);
+      }
+      const at = time / tl.duration();
+      const y = trigger.start + (trigger.end - trigger.start) * at;
+      if (Math.abs(window.scrollY - y) > 4) {
+        window.scrollTo({ top: y, behavior: "instant" });
+        ScrollTrigger.update();
+        // Skip the scrub's easing: the focused element must be on screen now, not in 0.7 s.
+        trigger.getTween()?.progress(1);
+      }
+      el.scrollLeft = 0;
+    };
+    el.addEventListener("focusin", onFocus);
+    return () => { el.removeEventListener("focusin", onFocus); delete el.dataset.pinned; setPositions(panels.map(() => undefined)); };
   }, [wide]);
 
   return <section ref={root} id="proyectos" className={s.rail} aria-labelledby="projects-title" tabIndex={-1}>
