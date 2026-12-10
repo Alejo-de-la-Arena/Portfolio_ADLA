@@ -1,92 +1,76 @@
-import Link from "next/link";
-import { dictionary as d, visualUi as ui } from "@/content/dictionary";
+import { dictionary as d } from "@/content/dictionary";
 import { caseStudies } from "@/content/case-studies";
-import { employments, projectEntries } from "@/content/projects";
+import { caseVisuals } from "@/content/case-visuals";
+import { formatCvPeriod } from "@/content/cv";
+import { projectEntries } from "@/content/projects";
 import { profile } from "@/content/profile";
-import { experience, howIWork } from "@/content/home";
-import { formatDate } from "@/lib/dates";
+import { otherWorkShots } from "@/content/media";
+import type { CaseStudy, Locale } from "@/content/types";
+import { formatCount } from "@/lib/format-count";
 import { requireLocale } from "@/lib/routing";
 import { pageMetadata } from "@/lib/metadata";
-import { cvPdfPath } from "@/lib/routes";
-import { LanguageSelector } from "@/components/language-selector";
-import { CasePoster } from "@/components/case-poster";
-import { CopyButton } from "@/components/copy-button";
-import { DownloadLink } from "@/components/download-link";
-import s from "./home.module.css";
+import { Hero } from "@/components/home/hero";
+import { Declaration } from "@/components/home/declaration";
+import { Journey } from "@/components/home/journey";
+import { ProjectsRail, type RailPanel, type RailWork } from "@/components/home/projects-rail";
+import { Principles } from "@/components/home/principles";
+import { Stack } from "@/components/home/stack";
+import { Contact } from "@/components/home/contact";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">) {
   const locale = requireLocale((await params).locale);
   return pageMetadata(locale, "", profile.name + d.titleSeparator[locale] + d.siteTitle[locale], profile.headline[locale]);
 }
 
+const KIND: Record<string, RailPanel["kind"]> = { system: "order", elevation: "cabinet", seasons: "seasons" };
+/** Which highlight of the case study states its key result, when it has no figure. */
+const RESULT_HIGHLIGHT: Record<string, number> = { "don-teofilo-amoblamientos": 1, format: 0 };
+
+function keyResult(study: CaseStudy, locale: Locale): RailPanel["result"] {
+  const change = caseVisuals.find((v) => v.slug === study.slug)?.metrics.find((m) => m.kind === "change");
+  if (change?.kind === "change") {
+    const tilde = change.approximate ? "~" : "";
+    return { value: `${tilde}${formatCount(change.from, locale)} → ${tilde}${formatCount(change.to, locale)}`, text: change.label[locale] };
+  }
+  return { text: study.highlights[RESULT_HIGHLIGHT[study.slug] ?? 0][locale] };
+}
+
+/** The home tells who, then what: hero, a sentence on how I work, the path, the projects, the principles, the
+    stack and the way to get in touch. */
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const locale = requireLocale((await params).locale);
-  const featured = caseStudies.filter((study) => study.featured).sort((a, b) => a.order - b.order);
-  const groups = [
-    { label: d.independentWork[locale], entries: projectEntries.filter((entry) => !entry.employer) },
-    ...employments.map(({ employer }) => ({
-      label: d.atEmployer[locale].replace("{employer}", employer),
-      entries: projectEntries.filter((entry) => entry.employer === employer),
-    })),
-  ].filter((group) => group.entries.length > 0);
+  const panels: RailPanel[] = caseStudies.filter((study) => study.featured).sort((a, b) => a.order - b.order).flatMap((study) => {
+    const visual = caseVisuals.find((v) => v.slug === study.slug)?.visual;
+    if (!visual) return [];
+    // «Client: what was built» becomes a title and a subtitle.
+    const [title, ...rest] = study.title[locale].split(": ");
+    return [{
+      slug: study.slug, kind: KIND[visual.kind], title, subtitle: rest.join(": ") || undefined, summary: study.summary[locale],
+      result: keyResult(study, locale), href: `/${locale}/work/${study.slug}`,
+      meta: formatCvPeriod({ start: study.period.start, end: study.period.end }, locale),
+    }];
+  });
+  const works: RailWork[] = projectEntries.flatMap((entry) => {
+    const shot = otherWorkShots[entry.slug];
+    if (!shot) return [];
+    const role = entry.role[locale];
+    return [{
+      slug: entry.slug, name: entry.name[locale], href: entry.url,
+      meta: entry.client !== entry.name[locale] ? `${entry.client}. ${role}` : role,
+      image: { src: shot.src, width: shot.width, height: shot.height, alt: shot.alt[locale] },
+    }];
+  });
 
   return <>
-    <section className={s.hero} aria-labelledby="hero-title">
-      {/* Sized in container units so the name spans exactly the available width at any size. */}
-      <div className={s.nameFit}><h1 id="hero-title" className={s.name}>{profile.name}</h1></div>
-      <div className={s.intro}>
-        <p className={s.headline}>{profile.headline[locale]}</p>
-        <div className={s.reach}>
-          <p className={s.availability}>{profile.availability[locale]}</p>
-          <section id="contact" className={s.contact} aria-labelledby="contact-title" tabIndex={-1}>
-            <h2 id="contact-title" className="visually-hidden">{ui.contact[locale]}</h2>
-            <ul className={s.contactList}>
-              <li className={s.emailItem}>
-                <a href={`mailto:${profile.contact.email}`} className={s.email}>{profile.contact.email}</a>
-                <CopyButton value={profile.contact.email} locale={locale} className={s.copy} />
-              </li>
-              {profile.contact.links.map((link) => <li key={link.href}><a href={link.href} className={s.profileLink}>{link.label}</a></li>)}
-              {/* The CV in the page's language; the file name already says which. */}
-              <li><DownloadLink href={cvPdfPath(locale)} className={s.profileLink}>{d.downloadCv[locale]}</DownloadLink></li>
-            </ul>
-          </section>
-        </div>
-      </div>
-    </section>
-
-    <section className={s.featured} aria-labelledby="featured-title">
-      <h2 id="featured-title" className={s.sectionTitle}>{d.featured[locale]}</h2>
-      {featured.map((study, index) => <CasePoster key={study.slug} study={study} locale={locale} preload={index === 0} />)}
-    </section>
-
-    {/* Not a sequence, so no numbers: three principles side by side, each under its own rule. */}
-    <section className={s.principles} aria-labelledby="how-title">
-      <h2 id="how-title" className={s.sectionTitle}>{d.howIWork[locale]}</h2>
-      <ul className={s.principleList}>{howIWork.map((item) => <li key={item.title.en}>
-        <h3 className={s.principleTitle}>{item.title[locale]}</h3>
-        <p>{item.body[locale]}</p>
-      </li>)}</ul>
-    </section>
-
-    <section className={s.experience} aria-labelledby="experience-title">
-      <h2 id="experience-title" className={s.sectionTitle}>{d.experience[locale]}</h2>
-      <ol className={s.jobs}>{experience.map((job) => <li key={job.name.en} className={s.job}>
-        <p className={s.jobPeriod}><time dateTime={job.period.start}>{formatDate(job.period.start, locale)}</time>{d.periodSeparator[locale]}
-          {job.period.end === null ? d.present[locale] : <time dateTime={job.period.end}>{formatDate(job.period.end, locale)}</time>}</p>
-        <h3 className={s.jobName}>{job.name[locale]}</h3>
-        <p className={s.jobRole}>{job.role[locale]}</p>
-        <p className={s.jobLine}>{job.line[locale]}</p>
-      </li>)}</ol>
-    </section>
-
-    <section className={s.other} aria-labelledby="other-title">
-      <h2 id="other-title" className={s.sectionTitle}>{d.otherWork[locale]}</h2>
-      {groups.map((group) => <div key={group.label} className={s.group}>
-        <h3 className={s.groupLabel}>{group.label}</h3>
-        <ul className={s.names}>{group.entries.map((entry) => <li key={entry.slug}>{entry.name[locale]}</li>)}</ul>
-      </div>)}
-      <p className={s.allWork}><Link href={`/${locale}/work`}>{d.allWork[locale]}</Link></p>
-    </section>
-    <footer className="site-footer"><LanguageSelector locale={locale} /></footer>
+    <Hero locale={locale} />
+    <Declaration locale={locale} />
+    <Journey locale={locale} />
+    <ProjectsRail panels={panels} works={works} locale={locale} strings={{
+      title: d.work[locale], readCase: d.readCase[locale], otherWork: d.otherWork[locale],
+      allWork: d.allWork[locale], allWorkHref: `/${locale}/work`,
+    }} />
+    <Principles locale={locale} />
+    <Stack locale={locale} />
+    <Contact locale={locale} />
   </>;
 }

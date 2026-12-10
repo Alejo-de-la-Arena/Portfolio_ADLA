@@ -1,0 +1,66 @@
+/* Hero (direction v2). Two columns on wide screens: the text on a reading measure, the annotated portrait. */
+.hero {
+  max-width: var(--max); margin: 0 auto; padding: clamp(2rem, 6vw, 5rem) var(--gutter) 0;
+  display: grid; gap: clamp(3rem, 7vw, 4rem); align-items: end;
+}
+@media (min-width: 64rem) {
+  .hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; min-height: calc(100svh - 5.5rem); padding-block: clamp(1rem, 3vh, 2rem) clamp(2rem, 5vh, 4rem); }
+  .figure { --photo: 64%; }
+}
+
+.text { display: grid; gap: 0; align-content: end; }
+/* The name is set on two lines, first name and surname, tight but never touching. */
+.name {
+  margin: 0; font-size: clamp(3.25rem, 9.4vw, 8.75rem); font-weight: 600; line-height: 0.9; letter-spacing: -0.055em;
+}
+.name > span { display: block; }
+.role {
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0; font: 500 clamp(1.25rem, 2.2vw, 1.75rem)/1.2 var(--font-host); letter-spacing: -0.02em;
+}
+.lead { margin: 0.75rem 0 0; max-width: 34em; color: var(--muted); font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin-top: clamp(1.75rem, 3.5vw, 2.5rem); }
+.profiles {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 1.25rem 0 0; padding: 0;
+  font: 400 1rem/1 var(--font-host); color: var(--muted);
+}
+.profiles a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.profiles a:hover { color: var(--ink); }
+
+/* Portrait and its notes: the photo takes the left of the figure, the notes sit in a column to its right and
+   each one reaches back into the photo with a leader line ending on a dot. */
+.figure {
+  --photo: 62%; position: relative; margin: 0; display: grid; grid-template-columns: var(--photo) 1fr;
+  max-width: 40rem; width: 100%; justify-self: end;
+}
+@media (max-width: 63.99rem) { .figure { justify-self: stretch; max-width: 32rem; --photo: 60%; } }
+.photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--rule); }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+
+.facts { position: relative; margin: 0; }
+.fact { --y: 20%; position: absolute; left: 0; right: 0; top: var(--y); translate: 0 -50%; padding-left: clamp(1.25rem, 3vw, 2rem); }
+.fact[data-at="1"] { --y: 52%; }
+.fact[data-at="2"] { --y: 84%; }
+/* Leader line: from a dot inside the photo to the note. */
+.fact::before {
+  content: ""; position: absolute; top: 50%; right: calc(100% - clamp(0.75rem, 2vw, 1.5rem)); width: clamp(2.5rem, 7vw, 5rem);
+  height: 1px; background: var(--accent); transform-origin: left center;
+}
+.fact::after {
+  content: ""; position: absolute; top: 50%; right: calc(100% - clamp(0.75rem, 2vw, 1.5rem) + clamp(2.5rem, 7vw, 5rem));
+  width: 7px; height: 7px; margin: -3px -3px 0 0; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.factLabel { color: var(--muted); font-size: 0.875rem; line-height: 1.3; }
+.factValue { margin: 0.2rem 0 0; font: 600 clamp(1.125rem, 1.9vw, 1.625rem)/1.05 var(--font-host); letter-spacing: -0.03em; white-space: nowrap; }
+
+/* One load moment: the dots land, the lines run out to the notes, the notes settle. */
+@media (prefers-reduced-motion: no-preference) {
+  .fact::after { animation: dot 360ms var(--ease-out) both; animation-delay: calc(500ms + var(--i, 0) * 140ms); }
+  .fact::before { animation: lead 620ms var(--ease-out) both; animation-delay: calc(620ms + var(--i, 0) * 140ms); }
+  .fact > * { animation: note 620ms var(--ease-out) both; animation-delay: calc(900ms + var(--i, 0) * 140ms); }
+  .fact[data-at="1"] { --i: 1; }
+  .fact[data-at="2"] { --i: 2; }
+}
+@keyframes dot { from { scale: 0; } }
+@keyframes lead { from { transform: scaleX(0); } }
+@keyframes note { from { opacity: 0; translate: -0.5rem 0; } }

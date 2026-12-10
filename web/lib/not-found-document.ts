@@ -10,7 +10,7 @@ function content(locale: Locale) {
   return `<h1>${escapeHtml(d.notFoundTitle[locale])}</h1><p>${escapeHtml(d.notFoundDescription[locale])}</p><a href="/${locale}">${escapeHtml(d.backHome[locale])}</a>`;
 }
 function document(lang: Locale, body: string) {
-  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${escapeHtml(d.notFoundTitle[lang])}</title><link rel="stylesheet" href="/error-document.css"><link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin></head><body><main>${body}</main></body></html>`;
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${escapeHtml(d.notFoundTitle[lang])}</title><link rel="stylesheet" href="/error-document.css"><link rel="preload" href="/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin></head><body><main>${body}</main></body></html>`;
 }
 // Fixed documents, computed once when the Proxy module loads, never rendered per request.
 export const notFoundDocuments = Object.fromEntries(locales.map((locale) => [locale, document(locale, content(locale))])) as Record<Locale, string>;

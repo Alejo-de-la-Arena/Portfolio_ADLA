@@ -52,6 +52,6 @@ describe("proxy", () => {
 it.each(["/fonts/no-existe.woff2", "/favicon-missing.ico", "/es/no-existe", "/fr", "/robots.txt.bak", "/es/sitemap.xml", "/sitemap.xml/extra", "/_vercelx/insights", "/es/_vercel/insights/script.js", "/cv/alejo-de-la-arena-cv-fr.pdf", "/cv/otro.pdf", "/es/cv/alejo-de-la-arena-cv-es.pdf"])("matcher intercepts %s", (url) => {
   expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url })).toBe(true);
 });
-it.each(["/favicon.ico", "/icon.svg", "/fonts/hanken-grotesk-latin.woff2", "/fonts/jetbrains-mono-latin.woff2", "/error-document.css", "/robots.txt", "/sitemap.xml", "/_vercel/insights/script.js", "/_vercel/insights/view", ...cvPdfPaths])("matcher serves existing asset %s", (url) => {
+it.each(["/favicon.ico", "/icon.svg", "/fonts/host-grotesk-latin.woff2", "/fonts/commissioner-latin.woff2", "/fonts/jetbrains-mono-latin.woff2", "/error-document.css", "/robots.txt", "/sitemap.xml", "/_vercel/insights/script.js", "/_vercel/insights/view", ...cvPdfPaths])("matcher serves existing asset %s", (url) => {
   expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url })).toBe(false);
 });

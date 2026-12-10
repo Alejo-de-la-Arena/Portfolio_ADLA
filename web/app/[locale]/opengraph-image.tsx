@@ -8,16 +8,17 @@ import { requireLocale } from "@/lib/routing";
 import { ogImageId } from "@/lib/routes";
 
 // One card per locale. pageMetadata points every page to it: a page that declares its own openGraph would
-// otherwise drop the image the file convention adds at this segment. Static TTF instances of the site fonts
-// (scripts/instance-og-fonts.py): ImageResponse reads neither WOFF2 nor variable axes.
+// otherwise drop the image the file convention adds at this segment. ImageResponse reads neither WOFF2 nor
+// variable axes, so it gets static TTF instances of the site fonts (Google Fonts static files, same OFL versions;
+// assets/og-fonts).
 const font = (file: string) => readFile(join(process.cwd(), "assets/og-fonts", file));
 const [display, text, mono] = await Promise.all([
-  font("bricolage-grotesque-800-75.ttf"), font("hanken-grotesk-500.ttf"), font("jetbrains-mono-400.ttf"),
+  font("host-grotesk-600.ttf"), font("commissioner-400.ttf"), font("jetbrains-mono-400.ttf"),
 ]);
 export const size = ogImageSize;
 const contentType = "image/png";
-// Same colours as globals.css: pure black and white, the cyan field with black text (11.7:1).
-const ink = "#000000", paper = "#FFFFFF", field = "#35D3EA";
+// Same colours as globals.css: white paper, black ink, the red correction mark (5.25:1 on white).
+const ink = "#000000", paper = "#FFFFFF", muted = "#5C5C5C", accent = "#D0281A";
 
 // Locales come from the layout's generateStaticParams. Next's loader calls this twice: with {} while it
 // only enumerates ids for static generation, and with { locale } when it resolves the page metadata and
@@ -29,21 +30,26 @@ export async function generateImageMetadata({ params }: { params: Promise<{ loca
 }
 export default async function Image({ params }: { params: Promise<{ locale: string }> }) {
   const locale = requireLocale((await params).locale);
+  // The name with a red dimension line under it, like the annotations on the site: ticks at both ends.
+  const tick = { width: 2, height: 22, background: accent, transform: "rotate(45deg)" };
   return new ImageResponse(
-    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: paper, color: ink }}>
-      <div style={{ display: "flex", flexDirection: "column", padding: "48px 56px 36px", borderBottom: `2px solid ${ink}` }}>
-        <div style={{ display: "flex", fontFamily: "JetBrains Mono", fontSize: 24 }}>{metadataBase.host}</div>
-        <div style={{ display: "flex", fontFamily: "Bricolage Grotesque", fontSize: 208, lineHeight: 0.9, letterSpacing: "-0.015em", marginTop: 28 }}>{profile.name}</div>
-      </div>
-      <div style={{ display: "flex", flex: 1, alignItems: "flex-end", background: field, padding: "36px 56px 48px" }}>
-        <div style={{ display: "flex", fontFamily: "Hanken Grotesk", fontSize: 36, lineHeight: 1.3 }}>{profile.headline[locale]}</div>
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: paper, color: ink, padding: "56px 64px" }}>
+      <div style={{ display: "flex", fontFamily: "JetBrains Mono", fontSize: 22, color: muted }}>{metadataBase.host}</div>
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", fontFamily: "Host Grotesk", fontSize: 150, lineHeight: 0.92, letterSpacing: "-0.055em" }}>{profile.name}</div>
+        <div style={{ display: "flex", alignItems: "center", marginTop: 26, width: 1000 }}>
+          <div style={tick} />
+          <div style={{ display: "flex", flex: 1, height: 2, background: accent }} />
+          <div style={tick} />
+        </div>
+        <div style={{ display: "flex", fontFamily: "Commissioner", fontSize: 32, lineHeight: 1.35, marginTop: 30, maxWidth: 1000, color: ink }}>{profile.headline[locale]}</div>
       </div>
     </div>,
     {
       ...size,
       fonts: [
-        { name: "Bricolage Grotesque", data: display, weight: 800, style: "normal" },
-        { name: "Hanken Grotesk", data: text, weight: 500, style: "normal" },
+        { name: "Host Grotesk", data: display, weight: 600, style: "normal" },
+        { name: "Commissioner", data: text, weight: 400, style: "normal" },
         { name: "JetBrains Mono", data: mono, weight: 400, style: "normal" },
       ],
     },

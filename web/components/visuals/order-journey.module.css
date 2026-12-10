@@ -1,0 +1,37 @@
+/* Solution: the journey of one order. A vertical rule with one marker per stage; the order's tag travels it. */
+.root { margin: 0; container-type: inline-size; }
+.track { position: relative; }
+.rule { position: absolute; left: 0.4375rem; top: 0.6rem; bottom: 0.6rem; width: 1px; background: var(--rule); }
+.ruleFill { position: absolute; inset: 0; background: var(--accent); transform-origin: top; transition: transform 520ms var(--ease-out); }
+
+.stages { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1.1rem, 2.6cqi, 1.75rem); }
+.stage { position: relative; padding-left: 2.25rem; }
+.stage p { margin: 0; }
+.marker {
+  position: absolute; left: 0; top: 0.35rem; width: 0.875rem; height: 0.875rem; border-radius: 50%;
+  background: var(--paper); box-shadow: inset 0 0 0 1px var(--faint);
+  transition: background-color 300ms var(--ease-out), box-shadow 300ms var(--ease-out), scale 300ms var(--ease-out);
+}
+.name { font: 600 clamp(1.125rem, 4.4cqi, 1.625rem)/1.15 var(--font-host); letter-spacing: -0.025em; transition: color 300ms var(--ease-out); }
+.decision { margin-top: 0.3rem !important; max-width: 46ch; font-size: clamp(0.9375rem, 3cqi, 1.0625rem); line-height: 1.45; color: var(--muted); transition: color 300ms var(--ease-out); }
+.code { font-size: 0.85em; white-space: nowrap; }
+
+/* Passed and current stages: a red marker on the filled rule, ink text. */
+.stage[data-state="done"] .marker, .stage[data-state="current"] .marker { background: var(--accent); box-shadow: none; }
+.stage[data-state="current"] .marker { scale: 1.35; box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--accent); }
+.stage[data-state="done"] .name, .stage[data-state="current"] .name { color: var(--ink); }
+.stage[data-state="current"] .decision { color: var(--ink); }
+/* Ahead: grey, still AA (6.7:1). */
+.stage[data-state="next"] .name { color: var(--muted); }
+
+/* The order's tag rides on the right of the current stage on wide panels. */
+.tag {
+  position: absolute; right: 0; top: 0; z-index: 1; display: none; align-items: center; gap: 0.4rem;
+  padding: 0.35rem 0.7rem; border-radius: 999px; background: var(--ink); color: var(--paper);
+  font: 500 0.8125rem/1 var(--font-host); white-space: nowrap; transition: translate 520ms var(--ease-out);
+}
+.tag code { font-size: 0.8125rem; }
+@container (min-width: 34rem) {
+  .tag { display: inline-flex; }
+  .root[data-animated] .stage { padding-right: 10rem; }
+}

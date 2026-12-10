@@ -1,92 +1,122 @@
 @import "tailwindcss";
 @theme inline {
-  --font-sans: var(--font-hanken);
+  --font-sans: var(--font-commissioner);
   --font-mono: var(--font-jetbrains);
-  --default-font-family: var(--font-hanken);
+  --default-font-family: var(--font-commissioner);
   --default-mono-font-family: var(--font-jetbrains);
 }
 
-/* Direction B — Cartel (docs/design-direction.md). Pure black and white, one flat field of colour per
-   project (--field, set inline per case study or card), type that fills the width. No greys:
-   hierarchy comes from size, weight and stroke. Light and dark are designed separately. */
+/* Direction v2, «trabajo anotado» (docs/design-direction.md). White paper and black ink; the only colour is a
+   red correction mark, used the way an engineer marks up a drawing: dimension lines, leader lines, crop marks
+   and the current state. It never fills a block. Host Grotesk is the voice, Commissioner is for reading,
+   JetBrains Mono only carries data. */
 :root {
-  --bg: #FFFFFF; --ink: #000000;
-  /* Site signal orange: links underline and focus. In light it never carries normal text (4.3:1). */
-  --signal: #D9480F;
-  --field: #35D3EA;
-  --gutter: 1rem; --max: 90rem;
-  --body-size: 1.0625rem; --body-leading: 1.6;
-  /* Rhythm: one gap between major blocks of a page, one between a page's last block and the footer. */
-  --section-gap: clamp(4.5rem, 9vw, 8rem); --footer-gap: clamp(3.5rem, 7vw, 6rem);
-  /* Motion: everything answers an action or a scroll, settles fast and never overshoots. */
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1); --quick: 160ms; --settle: 280ms;
+  --paper: #FFFFFF; --ink: #000000;
+  /* Secondary text (6.7:1). --faint is for large type before it is revealed and for 3:1 rules (3.4:1). */
+  --muted: #5C5C5C; --faint: #8C8C8C; --rule: #E4E4E4;
+  /* Red correction mark: 5.25:1 on white, so it may carry text. */
+  --accent: #D0281A; --on-accent: #FFFFFF;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem); --max: 96rem;
+  --measure: 66ch;
+  --body-size: 1.1875rem; --body-leading: 1.62;
+  --section-gap: clamp(6rem, 14vw, 12rem);
+  /* Motion: answers a scroll or an action, settles without overshoot. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --quick: 180ms; --settle: 480ms;
+  /* Names from direction B still read by a few modules (CV, older visuals). */
+  --bg: var(--paper); --signal: var(--accent); --field: var(--accent);
   color-scheme: light dark;
-  scroll-padding-top: 1rem;
+  scroll-padding-top: 1.5rem;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #000000; --ink: #FFFFFF; --signal: #FF6A2B; }
+  :root { --paper: #000000; --ink: #FFFFFF; --muted: #A3A3A3; --faint: #737373; --rule: #262626; --accent: #FF5C47; --on-accent: #000000; }
 }
-@media (min-width: 48rem) { :root { --gutter: 2.5rem; } }
 
+html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--font-hanken); font-size: var(--body-size); line-height: var(--body-leading);
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font-commissioner); font-size: var(--body-size); line-height: var(--body-leading);
+  font-optical-sizing: auto; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
-code, pre, kbd, samp, time, .data { font-family: var(--font-jetbrains); }
+h1, h2, h3, h4 { font-family: var(--font-host); font-weight: 600; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
+p { text-wrap: pretty; }
+code, pre, kbd, samp, .data { font-family: var(--font-jetbrains); font-size: 0.86em; letter-spacing: 0; }
+::selection { background: var(--ink); color: var(--paper); }
+
 a {
-  color: inherit; text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 0.2em;
-  transition: text-decoration-thickness var(--quick) var(--ease-out), text-underline-offset var(--quick) var(--ease-out);
+  color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color var(--quick) var(--ease-out), text-decoration-thickness var(--quick) var(--ease-out);
 }
-/* Hover thickens the signal line and tucks it closer: the link answers without moving the text. */
-a:hover { text-decoration-thickness: 4px; text-underline-offset: 0.14em; }
-a:focus-visible, button:focus-visible, [tabindex="-1"]:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* Site header and footer (layout + LanguageSelector) */
-.site-header { padding: 1rem var(--gutter); border-bottom: 2px solid var(--ink); }
-.site-header nav, .site-footer nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-weight: 600; font-size: 1.0625rem; }
-.site-header a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-/* Current section: the thick signal bar the design reserves for "you are here" (3:1 is enough for it). */
-.site-header a[aria-current], .site-footer a[aria-current="page"] { text-decoration-thickness: 5px; text-underline-offset: 0.3em; }
-.site-header a:not([aria-current]):hover { text-decoration-thickness: 4px; }
-/* Navigation is not part of a printed page (the CV PDF is printed from /[locale]/cv). */
-@media print { .site-header { display: none; } }
-.site-footer { padding: 2rem var(--gutter) 3rem; margin-top: var(--footer-gap); border-top: 2px solid var(--ink); }
-.site-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+/* Buttons: the primary action is an ink pill; the secondary one is a plain underlined link next to it. */
+.button {
+  display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3rem; padding: 0 1.4rem; border-radius: 999px;
+  background: var(--ink); color: var(--paper); font: 500 1rem/1 var(--font-host); letter-spacing: -0.01em; text-decoration: none;
+  transition: background-color var(--quick) var(--ease-out), translate var(--quick) var(--ease-out);
+}
+.button:hover { background: var(--accent); color: var(--on-accent); text-decoration: none; }
+.text-link {
+  display: inline-flex; align-items: center; min-height: 3rem; font: 500 1rem/1 var(--font-host); letter-spacing: -0.01em;
+}
 
-/* Not-found inside the layout: a poster of its own. The 404 is the headline; the page title and the way
-   back sit under a 2px rule, like every other block on the site. */
-.plain-page { padding: clamp(2rem, 5vw, 4rem) var(--gutter) 0; }
+/* Site header: the name on the left is the way home; the sections and the language on the right. */
+.site-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap;
+  max-width: var(--max); margin: 0 auto; padding: 1.25rem var(--gutter);
+  font: 500 1rem/1 var(--font-host); letter-spacing: -0.01em;
+}
+.site-header a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.site-brand { font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.025em; }
+.site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.75rem; }
+/* Current section: a short red rule under the word, the same mark the site uses for "this one". */
+.site-header nav a { position: relative; }
+.site-header nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0.45rem; height: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left; transition: transform var(--settle) var(--ease-out);
+}
+.site-header nav a[aria-current]::after, .site-header nav a:hover::after { transform: scaleX(1); }
+.site-header .languages { display: flex; gap: 0.75rem; color: var(--muted); }
+.site-header .languages a[aria-current] { color: var(--ink); }
+@media print { .site-header, .site-footer { display: none; } }
+
+.site-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; align-items: center;
+  max-width: var(--max); margin: var(--section-gap) auto 0; padding: 1.5rem var(--gutter) 2.5rem;
+  border-top: 1px solid var(--rule); color: var(--muted); font: 400 0.9375rem/1.4 var(--font-host);
+}
+.site-footer nav { display: flex; gap: 1.25rem; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.site-footer a[aria-current="page"] { color: var(--ink); text-decoration-color: var(--accent); }
+
+/* Not-found inside the layout: the number is the headline, the way back sits under a hairline. */
+.plain-page { max-width: var(--max); margin: 0 auto; padding: clamp(3rem, 10vw, 8rem) var(--gutter) 0; }
 .plain-page::before {
-  content: "404" / ""; display: block; font-family: var(--font-bricolage); font-weight: 800; font-stretch: 75%;
-  font-variation-settings: "opsz" 96; font-size: clamp(8rem, 38vw, 30rem); line-height: 0.78; letter-spacing: -0.03em;
+  content: "404" / ""; display: block; font: 600 clamp(7rem, 30vw, 22rem)/0.82 var(--font-host); letter-spacing: -0.06em;
 }
-.plain-page h1 {
-  margin: clamp(1.5rem, 3vw, 2.5rem) 0 1rem; padding-top: 1.5rem; border-top: 2px solid var(--ink);
-  font-family: var(--font-bricolage); font-weight: 800; font-stretch: 80%; font-variation-settings: "opsz" 72;
-  font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1;
-}
-.plain-page p { margin: 0 0 1rem; max-width: 44ch; font-size: 1.1875rem; }
-.plain-page a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; font-size: 1.1875rem; }
+.plain-page h1 { margin: clamp(2rem, 4vw, 3rem) 0 0.75rem; padding-top: 1.5rem; border-top: 1px solid var(--ink); font-size: clamp(1.75rem, 4.5vw, 3rem); }
+.plain-page p { margin: 0 0 1rem; max-width: 44ch; color: var(--muted); }
+.plain-page a { font: 500 1.125rem/1 var(--font-host); display: inline-flex; min-height: 2.75rem; align-items: center; }
+
+/* Lenis (smooth wheel scrolling on desktop; components/motion). Its recommended rules. */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
 
 /* Page transitions (React <ViewTransition>, docs/decisiones-next.md). The old page leaves fast, the new one
-   settles in from a short rise; the header has its own name, so it never blinks. */
+   rises a little; the project's title and frame travel from the home panel to the case study header. */
 .site-header { view-transition-name: site-header; }
-::view-transition-old(.page) { animation: page-out 140ms ease-in both; }
+::view-transition-old(.page) { animation: page-out 160ms ease-in both; }
 ::view-transition-new(.page) { animation: page-in var(--settle) var(--ease-out) 60ms both; }
 @keyframes page-out { to { opacity: 0; } }
-@keyframes page-in { from { opacity: 0; translate: 0 0.75rem; } }
-/* Home poster -> case study: the project's field grows into the case header. Both snapshots are pinned to the
-   top-left and cropped, not stretched, so the title never distorts while the block changes size. */
-::view-transition-group(.field-morph) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }
-::view-transition-old(.field-morph), ::view-transition-new(.field-morph) {
-  height: 100%; width: 100%; object-fit: cover; object-position: left top;
-}
-::view-transition-old(.field-morph) { animation: page-out 180ms ease-in both; }
-::view-transition-new(.field-morph) { animation: field-in 300ms var(--ease-out) 80ms both; }
-@keyframes field-in { from { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; translate: 0 1rem; } }
+::view-transition-group(.case-morph) { animation-duration: 560ms; animation-timing-function: var(--ease-out); }
+::view-transition-old(.case-morph), ::view-transition-new(.case-morph) { height: 100%; width: 100%; object-fit: contain; object-position: left top; }
 
 @media (prefers-reduced-motion: reduce) {
-  a { transition: none; }
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

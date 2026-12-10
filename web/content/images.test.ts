@@ -3,6 +3,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { caseStudies } from "@/content/case-studies";
+import { mediaImages, otherWorkShots } from "@/content/media";
+import { projectEntries } from "@/content/projects";
 import { validateCaseStudies } from "@/content/validate";
 import type { WorkImage } from "@/content/types";
 
@@ -26,6 +28,16 @@ describe("capturas reales", () => {
       expect(image.alt.en.trim()).not.toBe("");
     });
   }
+  it.each(mediaImages)("$src (v2) existe con dimensiones y alt ES/EN", async image => {
+    const bytes = await readFile(path.join(process.cwd(), "public", image.src));
+    const actual = imageSize(bytes);
+    expect({ width: image.width, height: image.height }).toEqual({ width: actual.width, height: actual.height });
+    expect(image.alt.es.trim()).not.toBe("");
+    expect(image.alt.en.trim()).not.toBe("");
+  });
+  it("cada entrada compacta tiene su captura y no sobran capturas", () => {
+    expect(Object.keys(otherWorkShots).sort()).toEqual(projectEntries.map(entry => entry.slug).sort());
+  });
   it("rechaza cover, desktop o traducciones ausentes", () => {
     const study = caseStudies[0];
     expect(validateCaseStudies([{ ...study, cover: undefined as unknown as WorkImage }])).toContain("Cover ausente: " + study.slug);

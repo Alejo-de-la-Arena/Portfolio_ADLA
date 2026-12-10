@@ -1,18 +1,20 @@
-import { ViewTransition, type CSSProperties } from "react";
+import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { caseStudies, findCaseStudy } from "@/content/case-studies";
-import { findCaseVisuals, visualTitle } from "@/content/case-visuals";
+import { findCaseVisuals, visualTitle, type ProjectVisual } from "@/content/case-visuals";
 import { dictionary as d, visualUi as ui } from "@/content/dictionary";
 import { formatDate } from "@/lib/dates";
 import { pageMetadata } from "@/lib/metadata";
 import { requireLocale } from "@/lib/routing";
 import { pairScreenshots } from "@/lib/screenshots";
-import { LanguageSelector } from "@/components/language-selector";
-import { ProjectVisual } from "@/components/project-visual";
+import { CaseStory } from "@/components/case-story";
+import type { StoryKind } from "@/components/project-visual";
 import { AnnotatedImage } from "@/components/annotated-image";
 import { CaseSections, MetricValue } from "@/components/case-parts";
 import s from "./case.module.css";
+
+const STORY: Record<ProjectVisual["kind"], StoryKind> = { system: "order", elevation: "cabinet", seasons: "seasons" };
 
 export function generateStaticParams() {
   return caseStudies.map((study) => ({ slug: study.slug }));
@@ -42,12 +44,16 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
   const annotations = (src: string) => visuals?.annotations[src] ?? [];
   // The case keeps its summary for cards (home, listing); here the numbers band does that job.
   const [firstSections, laterSections] = [study.sections.slice(0, 2), study.sections.slice(2)];
-  const theme = visuals ? { "--field": visuals.accent } as CSSProperties : undefined;
+  // «Client: what was built» is set as the title and a subtitle, as on the home panel the title travels from.
+  const [client, ...rest] = study.title[locale].split(": ");
+  const subtitle = rest.join(": ");
 
-  return <article className={s.case} style={theme} aria-labelledby="case-title">
-    <ViewTransition name={`field-${study.slug}`} share="field-morph" default="none">
-    <header className={s.field}>
-      <h1 id="case-title" className={s.title}>{study.title[locale]}</h1>
+  return <article className={s.case} aria-labelledby="case-title">
+    <header className={s.header}>
+      <h1 id="case-title" className={s.title}>
+        <ViewTransition name={`case-${study.slug}`} share="case-morph" default="none"><span className={s.client}>{client}</span></ViewTransition>
+        {subtitle && <><span className="visually-hidden">: </span><span className={s.subtitle}>{subtitle}</span></>}
+      </h1>
       <p className={s.meta}>
         <span>{study.roleLine[locale]}</span>
         <span><time dateTime={study.period.start}>{formatDate(study.period.start, locale)}</time>{d.periodSeparator[locale]}
@@ -55,7 +61,6 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
         <span>{d[study.status][locale]}</span>
       </p>
     </header>
-    </ViewTransition>
 
     {metrics.length > 0 && <section className={s.numbers} aria-labelledby="numbers-title">
       <h2 id="numbers-title" className="visually-hidden">{ui.metricsHeading[locale]}</h2>
@@ -73,7 +78,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
 
     {visuals?.visual && <section className={s.flow} aria-labelledby="flow-title">
       <h2 id="flow-title" className="visually-hidden">{visualTitle(visuals.visual)[locale]}</h2>
-      <ProjectVisual visual={visuals.visual} locale={locale} variant="full" />
+      <CaseStory kind={STORY[visuals.visual.kind]} locale={locale} />
     </section>}
 
     <div className={s.column}>
@@ -106,6 +111,5 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
         classes={{ section: s.section, heading: s.sectionHeading, list: s.list }} />
     </div>}
 
-    <footer className="site-footer"><LanguageSelector locale={locale} suffix={"/work/" + study.slug} /></footer>
   </article>;
 }

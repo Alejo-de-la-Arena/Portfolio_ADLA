@@ -1,0 +1,17 @@
+.contact { max-width: var(--max); margin: var(--section-gap) auto 0; padding: 0 var(--gutter); outline: none; container-type: inline-size; }
+.title { margin: 0; font-size: clamp(2.25rem, 5vw, 4.5rem); }
+.lead { margin: 1rem 0 0; color: var(--muted); max-width: 44ch; }
+.emailRow { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: clamp(2rem, 5vw, 3.5rem); }
+/* The address is the headline: sized in container units so it fits the column on one line. */
+.email { font: 600 min(6.5cqi, 6.5rem)/1 var(--font-host); letter-spacing: -0.045em; text-decoration: none; overflow-wrap: anywhere;
+  background: linear-gradient(var(--accent), var(--accent)) left 100% / 0 2px no-repeat; padding-bottom: 0.08em;
+  transition: background-size var(--settle) var(--ease-out); }
+.email:hover, .email:focus-visible { background-size: 100% 2px; }
+/* Phones: the address breaks before the @ on purpose, so it can stay large. */
+@media (max-width: 40rem) { .email { font-size: 11.5cqi; line-height: 1.02; } .email > span { display: block; } }
+.links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0;
+  font: 500 clamp(1.25rem, 2vw, 1.625rem)/1 var(--font-host); letter-spacing: -0.02em; }
+.links a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; }
+.copy { min-height: 3rem; padding: 0 1.25rem; border-radius: 999px; border: 1px solid var(--ink); background: none; color: var(--ink);
+  font: 500 1rem/1 var(--font-host); cursor: pointer; }
+.copy:hover { background: var(--ink); color: var(--paper); }

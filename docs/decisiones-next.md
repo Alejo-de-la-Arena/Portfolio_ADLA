@@ -65,7 +65,7 @@ Se necesita servidor Next para Proxy; no se usa output: export.
 
 ## Fuentes
 
-Es guardar los materiales antes de abrir. Usamos next/font/local con Hanken Grotesk para texto y JetBrains Mono para fechas, stack y código.
+Es guardar los materiales antes de abrir. Usamos next/font/local con Host Grotesk (display e interfaz), Commissioner (lectura) y JetBrains Mono (datos), desde la dirección v2 (2026-12); antes eran Hanken Grotesk y JetBrains Mono.
 Los archivos Latin variables fueron descargados por next/font/google en la verificación inicial y quedaron en public/fonts con sus licencias OFL.
 Elegimos local frente a Google durante build para compartir los mismos archivos con el 404 directo y evitar futuras descargas de red.
 fallback: [] y adjustFontFallback: false evitan familias del sistema explícitas y fallback automático.
@@ -202,3 +202,23 @@ Fuente local: 01-app/02-guides/view-transitions.md y 01-app/03-api-reference/02-
 **Entrada de los carteles con scroll timelines de CSS.** Solo los carteles de la home, nunca cada sección: al entrar en pantalla, las capturas suben el último tramo hasta el borde del campo, y la de mobile un poco más atrás. Usa `animation-timeline: view()` dentro de `@supports` y `prefers-reduced-motion: no-preference`, sin JS. Está atada a la posición del scroll, así que no se repite ni hace esperar. Anima `translate` para que el `transform` del hover siga componiendo.
 
 **Navegación con página actual.** `components/site-nav.tsx` es un Client Component con `usePathname`; marca Inicio o Proyectos (un case study cuenta como Proyectos) con `aria-current` y la barra naranja gruesa que la dirección reserva para «estás acá».
+
+## Dirección v2: movimiento y scroll (2026-12-10)
+
+**GSAP 3.15.1 con ScrollTrigger y Lenis 1.3.30.** Versiones actuales en npm al 2026-12-10. GSAP pasó a una licencia estándar sin costo («Standard 'no charge' license», gsap.com/standard-license) que incluye todos sus plugins y permite uso comercial; Lenis es MIT.
+- Por qué GSAP y no Motion: lo central de la v2 es el scroll (secciones fijadas, un recorrido horizontal con paradas, escenas que avanzan por etapas). ScrollTrigger resuelve pin, scrub, timelines con etiquetas y recálculo en resize en una sola pieza probada; Motion tiene `useScroll`, pero el pin y el recorrido horizontal con paradas habría que construirlos a mano. Las View Transitions de React siguen haciendo las transiciones de página, sin librería.
+- Por qué Lenis: suaviza la rueda y el trackpad en desktop y comparte reloj con ScrollTrigger (`gsap.ticker`). No cambia la dirección ni la distancia del scroll, sigue la posición nativa (teclado, anclas y barra funcionan) y **se apaga en pantallas táctiles** y con movimiento reducido.
+- Carga diferida: `components/motion/motion.ts` importa GSAP y ScrollTrigger con `import()` después de hidratar y solo si el movimiento está permitido. Todas las páginas se prerenderizan en su estado final y quieto; una escena solo agrega movimiento encima, dentro de `gsap.context`, y al desmontarse o activarse reduced motion se revierte todo. Así la versión sin animaciones es la página misma, no una alternativa.
+- Sin 3D con WebGL: el único 3D es la isométrica de Don Teófilo, que es SVG calculado con la proyección portada del cliente. Three.js habría sumado ~150 KiB para algo que el SVG ya resuelve nítido y accesible.
+- Lo que no usa JavaScript: la declaración y la trayectoria se sostienen con `position: sticky` nativo (también en celulares); las líneas guía del hero son una animación CSS de carga.
+- Scroll horizontal solo con `(min-width: 64rem) and (pointer: fine)` y movimiento permitido. En táctil, la sección es vertical y «Otros trabajos» usa `overflow-x` con `scroll-snap`, que se mueve solo con el dedo.
+
+**Medición de la home** (build de producción local, Chrome 159 vía Playwright; mobile emulado como Moto G4 con CPU ×4 y red de 1,6 Mbps / 150 ms):
+
+| | main (dirección B) | design/v2 |
+|---|---|---|
+| LCP desktop 1440 | 172 ms | 148–176 ms |
+| LCP mobile | 1.104 ms (texto) | 1.060–1.076 ms (foto) |
+| JS de la home | 169 KiB gzip (547 KiB sin comprimir), 14 archivos | 223 KiB gzip (686 KiB sin comprimir), 15 archivos |
+
+El JS que suma la v2 (+54 KiB gzip) es sobre todo GSAP + ScrollTrigger + Lenis, cargados después de la hidratación, fuera del camino del primer pintado: el LCP no empeoró. En mobile el elemento LCP pasó a ser la foto del hero (antes era texto); llega con `preload` y un `sizes` ajustado a su ancho real. main se midió en una corrida; v2, en dos.

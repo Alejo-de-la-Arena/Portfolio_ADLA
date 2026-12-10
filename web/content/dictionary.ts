@@ -35,7 +35,13 @@ export const dictionary = {
   howIWork: { es: "Cómo trabajo", en: "How I work" },
   downloadCv: { es: "Descargar CV", en: "Download CV" },
   cvTitle: { es: "CV", en: "CV" },
-  ogImageAlt: { es: "Alejo de la Arena, desarrollador full-stack: nombre en letra grande sobre blanco y la presentación sobre un campo cian.", en: "Alejo de la Arena, full-stack developer: name in large type on white and the introduction on a cyan field." },
+  ogImageAlt: { es: "Alejo de la Arena, desarrollador full-stack: el nombre en letra grande sobre blanco, la presentación debajo y una línea de cota roja.", en: "Alejo de la Arena, full-stack developer: the name in large type on white, the introduction below and a red dimension line." },
+  backToTop: { es: "Volver arriba", en: "Back to top" },
+  viewProjects: { es: "Ver proyectos", en: "See projects" },
+  profiles: { es: "Perfiles y contacto", en: "Profiles and contact" },
+  email: { es: "Email", en: "Email" },
+  journey: { es: "Trayectoria", en: "Path so far" },
+  stackTitle: { es: "Stack", en: "Stack" },
 } satisfies Record<string, Text>;
 
 export const formatting = { leadSeparator: { es: " ", en: " " } } satisfies Record<string, Text>;
@@ -89,5 +95,14 @@ export const visualUi = {
   seasonColorOne: { es: "color {list}", en: "color {list}" },
   seasonColorMany: { es: "colores {list}", en: "colors {list}" },
   ink: { es: "tinta", en: "ink" },
+  order: { es: "Pedido", en: "Order" },
+  width: { es: "ancho", en: "width" },
+  height: { es: "alto", en: "height" },
+  depth: { es: "profundidad", en: "depth" },
+  storyMeasures: { es: "Medidas", en: "Measurements" },
+  storyPlan: { es: "Plano", en: "Plan" },
+  storyVolume: { es: "Volumen", en: "Volume" },
+  storyBuilt: { es: "Obra terminada", en: "Finished piece" },
+  storyDescription: { es: "De medidas a mueble, en cuatro pasos: las medidas de un bajo mesada ({w} de ancho, {h} de alto y {d} de profundidad); su plano frontal con las cotas; el mismo mueble en vista isométrica, calculada con la proyección del sitio del cliente; y una cocina terminada del taller.", en: "From measurements to cabinet, in four steps: the measurements of a base cabinet ({w} wide, {h} high and {d} deep); its front plan with the dimensions; the same cabinet in isometric view, computed with the projection from the client's site; and a finished kitchen from the workshop." },
   paper: { es: "papel", en: "paper" },
 } satisfies Record<string, Text>;

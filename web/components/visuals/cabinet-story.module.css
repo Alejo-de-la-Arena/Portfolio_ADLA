@@ -1,0 +1,61 @@
+/* Don Teófilo: measures → plan → volume → photo. Ink on paper; the dimensions are the red correction mark. */
+.root { margin: 0; container-type: inline-size; }
+
+/* Still: the four stages as a sequence of frames, each with its name. */
+.frames { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.frame { margin: 0; min-width: 0; container-type: inline-size; }
+.frameCaption { margin: 0.6rem 0 0; font: 500 1rem/1.2 var(--font-host); }
+.box { position: relative; aspect-ratio: 4 / 3; width: 100%; overflow: hidden; }
+.frame:nth-child(4) .box { background: var(--rule); }
+
+/* Story: one frame on screen, the others stacked under it; the current one comes in, the past one steps back. */
+.root[data-story] .frames { display: grid; grid-template-columns: 1fr; }
+.root[data-story] .frame { grid-area: 1 / 1; opacity: 0; scale: 0.97; transition: opacity 420ms var(--ease-out), scale 620ms var(--ease-out); }
+.root[data-story] .frame[data-on] { opacity: 1; scale: 1; }
+.root[data-story] .frame[data-past] { scale: 1.02; }
+
+.svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.casco, .oculto, .divisiones, .frentes, .tiradores, .cota, .mark, .ext { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+.casco { stroke-width: 1.6; }
+.divisiones { stroke-width: 0.9; }
+.frentes { stroke-width: 1.2; }
+.tiradores { stroke-width: 1.8; }
+.oculto { stroke-width: 1; stroke-dasharray: 4 3; opacity: 0.7; }
+.cota { stroke: var(--accent); stroke-width: 1.25; stroke-linecap: butt; }
+.mark { stroke: var(--accent); stroke-width: 1; stroke-linecap: butt; }
+.ext { stroke: var(--accent); stroke-width: 0.75; }
+.label { fill: var(--accent); font: 600 13px var(--font-jetbrains); text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; }
+
+/* Measures: the three numbers that define the cabinet. */
+.measures { position: absolute; inset: 0; display: grid; align-content: center; gap: clamp(0.5rem, 3cqi, 1.25rem); padding-left: 4%; }
+.measure { margin: 0; display: flex; align-items: baseline; gap: 0.9rem; }
+.measureValue { font: 500 clamp(1.5rem, 14cqi, 6rem)/0.95 var(--font-jetbrains); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.measureLabel { color: var(--muted); font: 400 0.9375rem/1 var(--font-host); }
+
+.photo { object-fit: cover; }
+
+/* The drawing draws itself each time its frame comes on: carcass, then fronts, then the dimensions. */
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-story] .frame[data-on] :is(.casco, .divisiones, .frentes, .tiradores, .cota) {
+    stroke-dasharray: 1 1; animation: draw var(--duration, 700ms) var(--delay, 0ms) cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  }
+  .root[data-story] .frame[data-on] :is(.oculto, .mark, .ext, .label) { animation: fade 400ms var(--delay, 0ms) ease-out both; }
+  .divisiones { --delay: 300ms; }
+  .frentes { --delay: 450ms; }
+  .tiradores { --delay: 700ms; --duration: 300ms; }
+  .oculto { --delay: 500ms; }
+  .cota { --delay: 800ms; --duration: 600ms; }
+  .mark, .ext, .label { --delay: 1100ms; }
+  .root[data-story] .frame[data-on] .measure { animation: rise 600ms var(--ease-out) both; }
+  .root[data-story] .frame[data-on] .measure:nth-child(2) { animation-delay: 120ms; }
+  .root[data-story] .frame[data-on] .measure:nth-child(3) { animation-delay: 240ms; }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; translate: 0 0.4em; } }
+
+/* Stage names under the story: where in the sequence the drawing is. */
+.stages { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 1rem 0 0; padding: 0; font: 500 0.9375rem/1.4 var(--font-host); color: var(--muted); }
+.stages li { position: relative; transition: color 300ms var(--ease-out); }
+.stages li[data-on] { color: var(--ink); }
+.stages li[data-on]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.2rem; height: 2px; background: var(--accent); }

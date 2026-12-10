@@ -9,7 +9,8 @@ export type CycleTiming = { enter: number; hold: number; exit: number };
 
 /** Runs the cycle reducer with timers. It starts the first time the root is on screen (never with
     reduced motion), waits while it is off screen, and stops if reduced motion turns on mid-cycle. */
-export function useCycle(total: number, timing: CycleTiming) {
+/** autoStart false: the cycle never plays by itself (an outside control, like the scroll, drives it). */
+export function useCycle(total: number, timing: CycleTiming, autoStart = true) {
   const [state, dispatch] = useReducer(cycleReducer, initialCycle);
   const [visible, setVisible] = useState(false);
   const started = useRef(false);
@@ -20,14 +21,14 @@ export function useCycle(total: number, timing: CycleTiming) {
     if (!root) return;
     const observer = new IntersectionObserver(([entry]) => {
       setVisible(entry.isIntersecting);
-      if (entry.isIntersecting && !started.current && !window.matchMedia(motionQuery).matches) {
+      if (entry.isIntersecting && autoStart && !started.current && !window.matchMedia(motionQuery).matches) {
         started.current = true;
         dispatch({ type: "start" });
       }
     }, { threshold: 0.35 });
     observer.observe(root);
     return () => observer.disconnect();
-  }, []);
+  }, [autoStart]);
 
   useEffect(() => {
     const query = window.matchMedia(motionQuery);
