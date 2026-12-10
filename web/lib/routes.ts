@@ -8,7 +8,10 @@ export const contentSuffixes = ["", "/work", ...workPages.map((page) => "/work/"
 export const contentPaths = locales.flatMap((locale) => contentSuffixes.map((suffix) => "/" + locale + suffix));
 export const workImagePaths = [...new Set([...caseStudies.flatMap(study => [study.cover, ...study.gallery]), ...mediaImages].map(image => image.src).concat(Object.keys(workMedia)))];
 // Scroll clips of the project pages: each video item has a .webm and an .mp4 next to its poster.
-export const workVideoPaths = workPages.flatMap((page) => page.gallery.flatMap((item) => item.kind === "video" ? [item.src + ".webm", item.src + ".mp4"] : []));
+export const workVideoPaths = [...new Set(workPages.flatMap((page) => [
+  ...page.gallery.flatMap((item) => item.kind === "video" ? [item.src + ".webm", item.src + ".mp4"] : []),
+  ...(page.hoverPreview ? [page.hoverPreview.src + ".webm", page.hoverPreview.src + ".mp4"] : []),
+]))];
 // Open Graph card per locale (app/[locale]/opengraph-image.tsx, generateImageMetadata id). Proxy lets these through.
 export const ogImageId = "card";
 export const ogImagePath = (locale: string) => "/" + locale + "/opengraph-image/" + ogImageId;

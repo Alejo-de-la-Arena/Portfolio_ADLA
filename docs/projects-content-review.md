@@ -42,7 +42,7 @@ Las secciones que faltan en una página no se muestran (no hay títulos vacíos)
 
 ### Manantial
 - Agregué «a partir de los diseños en Figma» porque está en el CV. ¿Qué parte fue tuya y qué parte del equipo (diseño, contenido, carga)?
-- Saqué el clip de scroll de la galería. Si querés video, ¿qué sección mostrarías?
+- La galería conserva sus capturas. En la iteración del carrusel infinito se agregó un preview al hover de portada → cinco unidades → inicio de Nosotros, evitando el pie de página.
 
 ### Bajó de precio (Yacoub)
 - La API externa basada en Excel: ¿quién mantiene el Excel y cada cuánto se actualiza la página? Sería una buena «Decisión que importó».

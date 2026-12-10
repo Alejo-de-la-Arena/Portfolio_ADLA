@@ -1,4 +1,4 @@
 /* /work: the title shares a row with the filters; the carousel takes the full width of the window
    (components/work/work-browser). */
-.page { padding-top: clamp(1rem, 3vw, 2.25rem); overflow-x: clip; }
-.title { margin: 0; font-size: clamp(2.5rem, 5.5vw, 4.75rem); line-height: 0.9; letter-spacing: -0.055em; }
+.page { overflow-x: clip; }
+.title { margin: 0; font-size: clamp(2.5rem, 4vw, 3.5rem); line-height: 0.9; letter-spacing: -0.055em; }

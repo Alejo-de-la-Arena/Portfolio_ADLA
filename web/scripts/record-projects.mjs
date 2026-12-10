@@ -51,6 +51,20 @@ try {
     const stage = page.locator('[data-lenis-prevent]');
     if (name === "desktop") {
       await page.locator('[data-slug="solution"] a').focus();
+      await page.keyboard.press("ArrowRight");
+      await page.locator("[data-moving]").waitFor({ state: "detached" });
+      await page.locator('[data-slug="don-teofilo-amoblamientos"] a').hover();
+      await page.waitForFunction(() => [...document.querySelectorAll("video")].some((video) => !video.paused && video.currentTime > 0));
+      await screenshot(page, name + "-01b-hover");
+      await page.keyboard.press("Home");
+      await page.locator("[data-moving]").waitFor({ state: "detached" });
+      await page.keyboard.press("ArrowLeft");
+      await page.waitForFunction(() => document.activeElement?.closest("[data-card]")?.getAttribute("data-slug") === "go-building");
+      await page.locator("[data-moving]").waitFor({ state: "detached" });
+      await page.keyboard.press("ArrowRight");
+      await page.waitForFunction(() => document.activeElement?.closest("[data-card]")?.getAttribute("data-slug") === "solution");
+      await page.locator("[data-moving]").waitFor({ state: "detached" });
+      assert.equal(await page.locator("[data-card]").count(), 15, "No duplicate project nodes after wrapping");
       await page.keyboard.press("End");
       await page.waitForFunction(() => document.activeElement?.closest("[data-card]")?.getAttribute("data-slug") === "go-building");
       await page.keyboard.press("Home");
@@ -107,7 +121,7 @@ try {
     await context.close();
     await video.saveAs(resolve(out, "recorrido-" + name + ".webm"));
     await video.delete();
-    findings.push({ profile: name, journey: (name === "desktop" ? "End/Home with focus; rapid arrows" : "touch swipe") + " → filter → grid → carousel → Solution → gallery → next → return", errors });
+    findings.push({ profile: name, journey: (name === "desktop" ? "wrap both directions; End/Home with focus; rapid arrows" : "touch swipe") + " → filter → grid → carousel → Solution → gallery → next → return", errors });
     console.log(name + ": journey and recording complete");
   }
 

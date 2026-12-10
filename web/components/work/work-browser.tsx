@@ -4,18 +4,21 @@ import { ViewTransition, useCallback, useEffect, useLayoutEffect, useRef, useSta
 import Image from "next/image";
 import Link from "next/link";
 import { useMotionAllowed } from "@/components/motion/motion";
+import { circularDistance, circularIndex, nearestPosition } from "@/lib/carousel";
 import { rememberProject, recallProject } from "./remember";
+import { HoverVideo } from "./hover-video";
 import s from "./work-browser.module.css";
 
 export type WorkCard = {
   slug: string; group: "freelance" | "zetenta"; href: string; title: string; line: string; accent: string;
   image: { src: string; width: number; height: number; alt: string; blur?: string };
+  preview?: string;
 };
 type Filter = "all" | "freelance" | "zetenta";
 type View = "slider" | "grid";
 export type WorkBrowserStrings = {
   filterLabel: string; filters: Record<Filter, string>; viewLabel: string; views: Record<View, string>;
-  carousel: string; help: string; indexOf: string;
+  carousel: string; roleDescription: string; help: string; indexOf: string;
 };
 
 /* Filter and view chosen in this tab, kept in sessionStorage. Read through useSyncExternalStore: the server and
@@ -43,7 +46,7 @@ function writePrefs(next: Partial<Prefs>) {
 }
 function subscribePrefs(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; }
 /** Angle between two neighbouring cards on the drum, in radians: the row bends only a little. */
-const STEP = 0.2;
+const STEP = 0.24;
 /** Cards past this angle are not drawn. */
 const LIMIT = 1.25;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -59,6 +62,8 @@ export function WorkBrowser({ cards, strings, heading }: { cards: WorkCard[]; st
   const motion = useMotionAllowed();
   const { filter, view } = useSyncExternalStore(subscribePrefs, readPrefs, () => DEFAULT_PREFS);
   const [active, setActive] = useState(0);
+  const [moving, setMoving] = useState(false);
+  const [preview, setPreview] = useState<string | null>(null);
   const engine = useRef<Engine | null>(null);
 
   const visible = useCallback(() => {
@@ -79,11 +84,17 @@ export function WorkBrowser({ cards, strings, heading }: { cards: WorkCard[]; st
       if (view === "slider") items[start]?.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
       return;
     }
-    const e = new Engine(el, items, setActive);
+    const e = new Engine(el, items, setActive, setMoving);
     e.jump(start);
     engine.current = e;
     return () => { e.destroy(); engine.current = null; };
   }, [enhanced, view, visible]);
+
+  useEffect(() => {
+    const onVisibility = () => { if (document.visibilityState !== "visible") setPreview(null); };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
 
   // In the native row, the counter follows the card closest to the centre.
   useEffect(() => {
@@ -108,13 +119,13 @@ export function WorkBrowser({ cards, strings, heading }: { cards: WorkCard[]; st
     // The engine's target, not the rendered index: two quick presses move two cards.
     const from = engine.current?.index() ?? active;
     if (event.key in keys) to = from + keys[event.key];
-    else if (event.key === "Home") to = 0;
-    else if (event.key === "End") to = items.length - 1;
+    else if (event.key === "Home") to = engine.current ? nearestPosition(from, 0, items.length) : 0;
+    else if (event.key === "End") to = engine.current ? nearestPosition(from, items.length - 1, items.length) : items.length - 1;
     if (to === null) return;
     event.preventDefault();
-    to = Math.max(0, Math.min(items.length - 1, to));
     if (engine.current) engine.current.go(to, true);
     else {
+      to = circularIndex(to, items.length);
       items[to]?.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
       items[to]?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
     }
@@ -131,7 +142,7 @@ export function WorkBrowser({ cards, strings, heading }: { cards: WorkCard[]; st
         <legend className={s.legend}>{strings.filterLabel}</legend>
         {(["all", "freelance", "zetenta"] as const).map((value) => <label key={value} className={s.option}>
           <input type="radio" name="work-filter" value={value} checked={filter === value} data-filter-input={value}
-            onChange={() => { setActive(0); writePrefs({ filter: value }); }} />
+            onChange={() => { setPreview(null); setActive(0); writePrefs({ filter: value }); }} />
           <span>{strings.filters[value]}</span>
           <span className={s.count}>{value === "all" ? cards.length : cards.filter((c) => c.group === value).length}</span>
         </label>)}
@@ -140,7 +151,7 @@ export function WorkBrowser({ cards, strings, heading }: { cards: WorkCard[]; st
         <legend className={s.legend}>{strings.viewLabel}</legend>
         {(["slider", "grid"] as const).map((value) => <label key={value} className={s.option}>
           <input type="radio" name="work-view" value={value} checked={view === value} data-view-input={value}
-            onChange={() => writePrefs({ view: value })} />
+            onChange={() => { setPreview(null); writePrefs({ view: value }); }} />
           <span>{strings.views[value]}</span>
         </label>)}
       </fieldset>
@@ -150,13 +161,20 @@ export function WorkBrowser({ cards, strings, heading }: { cards: WorkCard[]; st
     <div ref={stage} className={s.stage} data-lenis-prevent="" onKeyDown={onKeyDown} tabIndex={-1}
       // Links and images are draggable by default; that native drag would swallow the carousel's own.
       onDragStart={(event) => { if (enhanced) event.preventDefault(); }}
-      role="region" aria-roledescription={view === "slider" ? "carousel" : undefined} aria-label={strings.carousel}>
+      role="region" aria-roledescription={view === "slider" ? strings.roleDescription : undefined} aria-label={strings.carousel}>
       <p className="visually-hidden">{strings.help}</p>
+      <div className={s.viewport}>
       <ul className={s.track} data-track="">
         {cards.map((card, i) => <li key={card.slug} className={s.card} data-card="" data-slug={card.slug} data-group={card.group}
           style={{ "--project": card.accent } as CSSProperties}>
-          <Link href={card.href} className={s.link} onClick={(event) => {
+          <Link href={card.href} className={s.link}
+            onPointerEnter={(event) => { if (event.pointerType === "mouse" && window.matchMedia("(hover: hover) and (pointer: fine)").matches) setPreview(card.slug); }}
+            onPointerLeave={() => setPreview((current) => current === card.slug ? null : current)}
+            onFocus={() => { if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) setPreview(card.slug); }}
+            onBlur={() => setPreview((current) => current === card.slug ? null : current)}
+            onClick={(event) => {
             if (engine.current?.consumeClick(event.currentTarget.closest("li") as HTMLElement)) { event.preventDefault(); return; }
+            setPreview(null);
             rememberProject(card.slug);
           }}>
             <span className={s.media}>
@@ -164,9 +182,10 @@ export function WorkBrowser({ cards, strings, heading }: { cards: WorkCard[]; st
               <span className={s.ghost} data-ghost="red" aria-hidden="true" />
               <ViewTransition name={`work-${card.slug}`} share="work-morph" default="none">
                 <Image src={card.image.src} alt={card.image.alt} width={card.image.width} height={card.image.height}
-                  sizes="(min-width: 64rem) 52vw, 82vw" className={s.image} draggable={false} priority={i === 0}
+                  sizes="(min-width: 160rem) 48rem, (min-width: 64rem) 30vw, (min-width: 48rem) 52vw, 82vw" className={s.image} draggable={false} priority={i === 0}
                   placeholder={card.image.blur ? "blur" : "empty"} blurDataURL={card.image.blur} />
               </ViewTransition>
+              {motion && !moving && preview === card.slug && card.preview && <HoverVideo src={card.preview} />}
             </span>
             <span className={s.caption}>
               <span className={s.title}>{card.title}</span>
@@ -176,6 +195,7 @@ export function WorkBrowser({ cards, strings, heading }: { cards: WorkCard[]; st
         </li>)}
       </ul>
       <div className={s.marks} aria-hidden="true"><span /><span /><span /><span /></div>
+      </div>
       <p className={s.counter} aria-live="polite" aria-atomic="true">
         <span className={s.index}>{strings.indexOf.replace("{n}", pad(active + 1)).replace("{total}", pad(total))}</span>
         {current && <span className={s.currentTitle}>{current.title}</span>}
@@ -200,7 +220,7 @@ class Engine {
   private focusTarget: number | null = null;
   private readonly ro: ResizeObserver;
 
-  constructor(private el: HTMLElement, private items: HTMLElement[], private onActive: (i: number) => void) {
+  constructor(private el: HTMLElement, private items: HTMLElement[], private onActive: (i: number) => void, private onMoving: (moving: boolean) => void) {
     this.measure();
     this.ro = new ResizeObserver(() => { this.measure(); this.render(); });
     this.ro.observe(el);
@@ -210,6 +230,8 @@ class Engine {
   }
 
   destroy() {
+    this.onMoving(false);
+    this.el.removeAttribute("data-moving");
     cancelAnimationFrame(this.raf);
     clearTimeout(this.wheelTimer);
     this.ro.disconnect();
@@ -232,10 +254,10 @@ class Engine {
   }
 
   index() { return Math.round(this.target); }
-  jump(index: number) { this.pos = this.target = this.clamp(index); this.render(); }
+  jump(index: number) { this.pos = this.target = circularIndex(index, this.items.length); this.render(); }
   go(index: number, keyboardFocus = false) {
-    this.target = this.clamp(index);
-    this.focusTarget = keyboardFocus ? this.target : null;
+    this.target = index;
+    this.focusTarget = keyboardFocus ? circularIndex(Math.round(index), this.items.length) : null;
     if (keyboardFocus) {
       // A distant card is visibility:hidden until it reaches the drum's visible arc. Keep the keyboard
       // on the stage meanwhile, so Home/End and rapid arrows keep working throughout the movement.
@@ -248,14 +270,16 @@ class Engine {
   consumeClick(item: HTMLElement | null): boolean {
     if (this.dragged) { this.dragged = false; return true; }
     const index = item ? this.items.indexOf(item) : -1;
-    if (index >= 0 && index !== Math.round(this.pos)) { this.go(index); return true; }
+    if (index >= 0 && index !== circularIndex(Math.round(this.pos), this.items.length)) {
+      this.go(nearestPosition(this.target, index, this.items.length)); return true;
+    }
     return false;
   }
 
-  private clamp(v: number) { return Math.max(0, Math.min(this.items.length - 1, v)); }
-
   private start() {
     if (this.raf) return;
+    this.el.setAttribute("data-moving", "");
+    this.onMoving(true);
     this.last = performance.now();
     this.raf = requestAnimationFrame(this.tick);
   }
@@ -273,6 +297,13 @@ class Engine {
     this.render();
     this.raf = 0;
     if (this.drag || this.pos !== this.target) this.raf = requestAnimationFrame(this.tick);
+    else {
+      // Rebase complete turns only at rest, keeping floating-point coordinates bounded indefinitely.
+      const turns = Math.floor(this.pos / this.items.length) * this.items.length;
+      this.pos -= turns; this.target -= turns;
+      this.el.removeAttribute("data-moving");
+      this.onMoving(false);
+    }
   };
 
   private render() {
@@ -280,7 +311,7 @@ class Engine {
     // Out of register only while it moves or away from the centre; capped so it never smears.
     const speed = Math.max(-1, Math.min(1, this.velocity / 6));
     this.items.forEach((item, i) => {
-      const d = i - this.pos;
+      const d = circularDistance(i, this.pos, this.items.length);
       const angle = d * STEP;
       if (Math.abs(angle) > LIMIT) { item.style.visibility = "hidden"; return; }
       item.style.visibility = "";
@@ -298,7 +329,7 @@ class Engine {
         ghost.style.opacity = strength.toFixed(3);
       });
     });
-    const index = Math.round(this.pos);
+    const index = circularIndex(Math.round(this.pos), this.items.length);
     if (index !== this.shown) {
       this.items[this.shown]?.removeAttribute("data-active");
       this.items[index]?.setAttribute("data-active", "");
@@ -312,14 +343,12 @@ class Engine {
   }
 
   private onWheel = (event: WheelEvent) => {
+    if (event.ctrlKey) return;
     const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-    const pixels = event.deltaMode === 1 ? delta * 32 : delta;
-    const atEdge = (pixels < 0 && this.target <= 0) || (pixels > 0 && this.target >= this.items.length - 1);
-    // At the first or last card the wheel goes back to scrolling the page.
-    if (atEdge) return;
+    const pixels = delta * (event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? this.el.clientWidth : 1);
     this.focusTarget = null;
     event.preventDefault();
-    this.target = this.clamp(this.target + pixels / this.spacing * 0.9);
+    this.target += pixels / this.spacing * 0.9;
     this.start();
     clearTimeout(this.wheelTimer);
     this.wheelTimer = window.setTimeout(() => { this.target = Math.round(this.target); this.start(); }, 140);
@@ -352,7 +381,7 @@ class Engine {
     const v = (event.clientX - drag.lastX) / Math.max(1, now - drag.t);
     this.velocityPx = this.velocityPx * 0.6 + v * 0.4;
     drag.lastX = event.clientX; drag.t = now;
-    this.pos = this.clamp(drag.pos - dx / this.spacing);
+    this.pos = drag.pos - dx / this.spacing;
     this.target = this.pos;
   };
   private velocityPx = 0;
@@ -364,7 +393,7 @@ class Engine {
       this.dragged = true;
       // Inertia: a fling carries on in proportion to its speed, then settles on a card.
       const fling = -this.velocityPx * 260 / this.spacing;
-      this.target = this.clamp(Math.round(this.pos + fling));
+      this.target = Math.round(this.pos + fling);
     }
     this.release();
     this.start();
@@ -382,6 +411,8 @@ class Engine {
   private onFocus = (event: FocusEvent) => {
     const item = (event.target as HTMLElement).closest<HTMLElement>("[data-card]");
     const index = item ? this.items.indexOf(item) : -1;
-    if (index >= 0 && index !== Math.round(this.target)) this.go(index);
+    if (index >= 0 && index !== circularIndex(Math.round(this.target), this.items.length)) {
+      this.go(nearestPosition(this.target, index, this.items.length));
+    }
   };
 }

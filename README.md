@@ -43,6 +43,7 @@ ISODate y los tests validan fechas; Intl.DateTimeFormat las presenta por idioma 
 Un mes se compara como su día 1, pero se muestra sin día. end: null significa proyecto en curso.
 Los bloques admiten párrafos y bullets con segmentos tipados de texto, código inline y enlaces, con lead opcional en strong. Cada case study tiene estado, orden, destacado, resumen y capturas locales en public/work/<slug>/ con alt ES/EN y dimensiones explícitas, servidas con next/image.
 Los 15 proyectos tienen detalle propio. work.ts define orden, grupo (Freelance o Zetenta), acento y galería; lib/work.ts combina esos datos con los case studies y projects.ts sin duplicar fechas, stack ni destinos de enlaces. Las fechas de los proyectos de Zetenta que no tienen período propio se toman del empleo. Un período ausente o un final omitido representan datos desconocidos; end: null se reserva para trabajo en curso.
+El carrusel animado es circular, con previews de video al hover o foco cuando hay un clip válido. Sin JS y con reduced motion se conserva la fila nativa o la grilla. Ver [revisión del carrusel infinito](docs/capturas/infinite-carousel/README.md).
 Ver [procedencia y datos faltantes](docs/content-migration.md).
 Las preguntas pendientes sobre autoría, estado y resultados están en [revisión de contenido de proyectos](docs/projects-content-review.md).
 

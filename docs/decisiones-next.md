@@ -1,5 +1,13 @@
 # Decisiones de Next.js — revisión 2026-11-10
 
+## Carrusel infinito y previews al hover (2026-12-10)
+
+Se conserva Next.js, React View Transitions y CSS 3D; no se añade un framework, WebGL ni una dependencia de runtime. La nueva referencia visual es la captura local de Piven Ilya aportada por Alejo: varias tarjetas visibles y fila centrada en la pantalla, manteniendo el papel, tinta y marcas rojas propios.
+
+El motor usa una posición circular: cada proyecto ocupa la vuelta más cercana al centro y se recoloca fuera del área visible. No duplica imágenes ni enlaces en el DOM, no duplica nombres de View Transition y no crece con cada vuelta. Rueda, arrastre y flechas pasan del último al primero en ambas direcciones; Inicio/Fin siguen llevando al primer/último proyecto por el camino más corto. La fila nativa y la grilla siguen siendo el prerender completo, también sin JS y con reduced motion. En touch el gesto vertical sigue perteneciendo a la página.
+
+Los previews reutilizan los clips locales válidos. Solo se añaden fuentes de video al interactuar con la tarjeta; se reproduce sin sonido mientras tenga hover o foco de teclado y esté visible, y se pausa al salir, arrastrar, cambiar filtros/vista, ocultar la pestaña o activar reduced motion. Con movimiento reducido y sin hover se mantiene la captura. Los proyectos sin clip válido no muestran un video ajeno, una web rota ni una animación inventada.
+
 Versión instalada y conservada: Next.js 16.4.5. Se consultaron sus guías en web/node_modules/next/dist/docs/ antes de aplicar las decisiones.
 
 ## App Router, parámetros y tipos generados

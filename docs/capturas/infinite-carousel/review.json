@@ -1,0 +1,27 @@
+{
+  "base": "http://localhost:3200",
+  "profiles": [
+    {
+      "profile": "desktop",
+      "journey": "wrap both directions; End/Home with focus; rapid arrows → filter → grid → carousel → Solution → gallery → next → return",
+      "errors": []
+    },
+    {
+      "profile": "mobile",
+      "journey": "touch swipe → filter → grid → carousel → Solution → gallery → next → return",
+      "errors": []
+    },
+    {
+      "profile": "reduced-motion",
+      "checks": "native row; filters and grid; detail navigation; no overflow"
+    },
+    {
+      "profile": "sin-js",
+      "checks": "native row; filters and grid; detail navigation; no overflow"
+    },
+    {
+      "profile": "oscuro-en",
+      "checks": "native row; filters and grid; detail navigation; no overflow"
+    }
+  ]
+}
