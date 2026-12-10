@@ -32,7 +32,7 @@
 .visual[data-kind="cabinet"] { max-width: 40rem; justify-self: center; }
 
 /* Other work. */
-.others { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.others { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .othersHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.5rem; }
 .othersHead p { margin: 0; font: 500 1rem/1 var(--font-host); }
 .othersHead a { display: inline-flex; align-items: center; min-height: 2.75rem; }
@@ -46,7 +46,7 @@
 .cardMeta { margin-top: 0.2rem !important; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
 /* Phones: the other work is a row you swipe, each card most of the screen wide. */
 @media (max-width: 47.99rem) {
-  .cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; overflow-x: auto; scroll-snap-type: x mandatory;
+  .cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(78vw, 22rem); overflow-x: auto; scroll-snap-type: x mandatory;
     margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 0.5rem; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; }
   .card { scroll-snap-align: start; }
 }
@@ -60,7 +60,7 @@
 .rail[data-pinned] .track { display: flex; gap: 0; height: 100%; width: max-content; will-change: transform; }
 .rail[data-pinned] .panel { width: 100vw; height: 100%; display: grid; align-items: center; padding-block: 5rem 4rem; }
 .rail[data-pinned] .visual { max-height: calc(100svh - 10rem); }
-.rail[data-pinned] .others { max-width: none; margin: 0; height: 100%; display: grid; align-content: center; padding: 5rem var(--gutter) 4rem clamp(3rem, 8vw, 8rem); }
+.rail[data-pinned] .others { width: auto; max-width: none; margin: 0; height: 100%; display: grid; align-content: center; padding: 5rem var(--gutter) 4rem clamp(3rem, 8vw, 8rem); }
 .rail[data-pinned] .cards { grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: min(22rem, 26vw); gap: 1.5rem 2rem; }
 .rail[data-pinned] .shot { aspect-ratio: 16 / 9; }
 .rail[data-pinned] .progress {

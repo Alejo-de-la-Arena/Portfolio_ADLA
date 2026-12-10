@@ -33,7 +33,7 @@ export function Hero({ locale }: { locale: Locale }) {
     <figure className={s.figure}>
       <div className={s.photo}>
         <Image src={portrait.src} alt={portrait.alt[locale]} width={portrait.width} height={portrait.height}
-          sizes="(min-width: 64rem) 34vw, (min-width: 40rem) 60vw, 88vw" preload />
+          sizes="(min-width: 64rem) 28vw, (min-width: 40rem) 40vw, 58vw" preload />
       </div>
       {/* Facts as a description list: the value is the figure, the label says what it counts. */}
       <dl className={s.facts}>

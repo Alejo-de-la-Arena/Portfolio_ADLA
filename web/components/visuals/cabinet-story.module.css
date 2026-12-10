@@ -3,7 +3,7 @@
 
 /* Still: the four stages as a sequence of frames, each with its name. */
 .frames { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
-.frame { margin: 0; min-width: 0; }
+.frame { margin: 0; min-width: 0; container-type: inline-size; }
 .frameCaption { margin: 0.6rem 0 0; font: 500 1rem/1.2 var(--font-host); }
 .box { position: relative; aspect-ratio: 4 / 3; width: 100%; overflow: hidden; }
 .frame:nth-child(4) .box { background: var(--rule); }
@@ -29,7 +29,7 @@
 /* Measures: the three numbers that define the cabinet. */
 .measures { position: absolute; inset: 0; display: grid; align-content: center; gap: clamp(0.5rem, 3cqi, 1.25rem); padding-left: 4%; }
 .measure { margin: 0; display: flex; align-items: baseline; gap: 0.9rem; }
-.measureValue { font: 500 clamp(2.5rem, 15cqi, 6rem)/0.95 var(--font-jetbrains); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.measureValue { font: 500 clamp(1.5rem, 14cqi, 6rem)/0.95 var(--font-jetbrains); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .measureLabel { color: var(--muted); font: 400 0.9375rem/1 var(--font-host); }
 
 .photo { object-fit: cover; }
