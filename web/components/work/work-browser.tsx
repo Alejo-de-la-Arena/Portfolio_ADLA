@@ -113,10 +113,11 @@ export function WorkBrowser({ cards, strings, heading }: { cards: WorkCard[]; st
     if (to === null) return;
     event.preventDefault();
     to = Math.max(0, Math.min(items.length - 1, to));
-    if (engine.current) engine.current.go(to);
-    else items[to]?.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
-    // Keep keyboard focus on the card in the centre, so Enter opens it.
-    items[to]?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+    if (engine.current) engine.current.go(to, true);
+    else {
+      items[to]?.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
+      items[to]?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+    }
   };
 
   const total = cards.filter((c) => filter === "all" || c.group === filter).length;
@@ -146,7 +147,7 @@ export function WorkBrowser({ cards, strings, heading }: { cards: WorkCard[]; st
       </div>
     </div>
 
-    <div ref={stage} className={s.stage} data-lenis-prevent="" onKeyDown={onKeyDown}
+    <div ref={stage} className={s.stage} data-lenis-prevent="" onKeyDown={onKeyDown} tabIndex={-1}
       // Links and images are draggable by default; that native drag would swallow the carousel's own.
       onDragStart={(event) => { if (enhanced) event.preventDefault(); }}
       role="region" aria-roledescription={view === "slider" ? "carousel" : undefined} aria-label={strings.carousel}>
@@ -196,6 +197,7 @@ class Engine {
   private wheelTimer = 0;
   private spacing = 1;
   private shown = -1;
+  private focusTarget: number | null = null;
   private readonly ro: ResizeObserver;
 
   constructor(private el: HTMLElement, private items: HTMLElement[], private onActive: (i: number) => void) {
@@ -231,7 +233,16 @@ class Engine {
 
   index() { return Math.round(this.target); }
   jump(index: number) { this.pos = this.target = this.clamp(index); this.render(); }
-  go(index: number) { this.target = this.clamp(index); this.start(); }
+  go(index: number, keyboardFocus = false) {
+    this.target = this.clamp(index);
+    this.focusTarget = keyboardFocus ? this.target : null;
+    if (keyboardFocus) {
+      // A distant card is visibility:hidden until it reaches the drum's visible arc. Keep the keyboard
+      // on the stage meanwhile, so Home/End and rapid arrows keep working throughout the movement.
+      this.el.focus({ preventScroll: true });
+    }
+    this.start();
+  }
 
   /** A click right after a drag is not a click; a click on a card away from the centre brings it to the centre. */
   consumeClick(item: HTMLElement | null): boolean {
@@ -294,6 +305,10 @@ class Engine {
       this.shown = index;
       this.onActive(index);
     }
+    if (index === this.focusTarget) {
+      this.focusTarget = null;
+      if (document.activeElement === this.el) this.items[index]?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+    }
   }
 
   private onWheel = (event: WheelEvent) => {
@@ -302,6 +317,7 @@ class Engine {
     const atEdge = (pixels < 0 && this.target <= 0) || (pixels > 0 && this.target >= this.items.length - 1);
     // At the first or last card the wheel goes back to scrolling the page.
     if (atEdge) return;
+    this.focusTarget = null;
     event.preventDefault();
     this.target = this.clamp(this.target + pixels / this.spacing * 0.9);
     this.start();
@@ -311,6 +327,7 @@ class Engine {
 
   private onDown = (event: PointerEvent) => {
     if (event.button !== 0) return;
+    this.focusTarget = null;
     this.dragged = false;
     this.drag = { x: event.clientX, y: event.clientY, pos: this.pos, moved: false, id: event.pointerId, t: performance.now(), lastX: event.clientX, decided: false };
     window.addEventListener("pointermove", this.onMove);
