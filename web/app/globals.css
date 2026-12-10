@@ -22,6 +22,8 @@
   --section-gap: clamp(6rem, 14vw, 12rem);
   /* Motion: answers a scroll or an action, settles without overshoot. */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --quick: 180ms; --settle: 480ms;
+  /* Names from direction B still read by a few modules (CV, older visuals). */
+  --bg: var(--paper); --signal: var(--accent); --field: var(--accent);
   color-scheme: light dark;
   scroll-padding-top: 1.5rem;
 }
