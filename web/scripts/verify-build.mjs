@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { contentSuffixes, contentPaths, workImagePaths, ogImagePath, cvPaths, cvPdfPath } from "../lib/routes.ts";
+import { contentSuffixes, contentPaths, workImagePaths, workVideoPaths, ogImagePath, cvPaths, cvPdfPath } from "../lib/routes.ts";
+import { workPages } from "../content/work.ts";
+import { workMedia } from "../content/work-media.generated.ts";
+import { otherWorkShots } from "../content/media.ts";
 import { caseStudies } from "../content/case-studies.ts";
-import { projectEntries } from "../content/projects.ts";
 import { locales } from "../content/types.ts";
 import { dictionary as d } from "../content/dictionary.ts";
 
@@ -13,8 +15,10 @@ const site = process.env.SITE_URL ?? "http://localhost:3000";
 const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
 const get = (path, init = {}) => fetch(base + path, { ...init, headers: { ...(bypass ? { "x-vercel-protection-bypass": bypass } : {}), ...init.headers } });
 assert.equal(contentPaths.length, locales.length * contentSuffixes.length);
+// Attribute values come back decoded (alt texts may hold & or quotes).
+const decode = (value) => value.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const tags = (html, name) => [...html.matchAll(new RegExp("<" + name + "\\b[^>]*>", "g"))].map(([tag]) =>
-  Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, key, value]) => [key.toLowerCase(), value])));
+  Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, key, value]) => [key.toLowerCase(), decode(value)])));
 
 for (const locale of locales) {
   for (const suffix of contentSuffixes) {
@@ -46,11 +50,19 @@ for (const locale of locales) {
       assert.ok(tags(html, "a").some((a) => a.href === cvPdfPath(locale) && "download" in a && a.type === "application/pdf"), "CV download link: " + path);
     }
     if (suffix.startsWith("/work/")) {
-      assert.match(html, /<h2[ >]/); assert.match(html, /<ul[ >]/);
-      assert.match(html, /<strong[ >]/); assert.match(html, /<time /);
-      const study = caseStudies.find(study => suffix === "/work/" + study.slug);
-      for (const image of [study.cover, ...study.gallery]) {
-        assert.ok(tags(html, "img").some(tag => tag.alt === image.alt[locale] && Number(tag.width) === image.width && Number(tag.height) === image.height), "Rendered image: " + image.src);
+      // Project page: title, data sheet with its year, and every image of its gallery with its own alt and size.
+      assert.match(html, /<h1[ >]/); assert.match(html, /<dl[ >]/); assert.match(html, /<time /);
+      const page = workPages.find(page => suffix === "/work/" + page.slug);
+      const study = caseStudies.find(study => study.slug === page.slug);
+      const images = [page.cover, ...page.gallery.flatMap(item => item.kind === "wide" ? [item.image] : item.kind === "phones" ? item.images : [])]
+        .map(image => {
+          const known = workMedia[image.src] ?? [study?.cover, ...(study?.gallery ?? []), ...Object.values(otherWorkShots)].find(item => item?.src === image.src);
+          return { src: image.src, alt: image.alt[locale], width: known.width, height: known.height };
+        });
+      const shots = page.gallery.flatMap(item => item.kind === "shot" ? [study.cover, ...study.gallery].filter(image => image.src === item.src) : [])
+        .map(image => ({ alt: image.alt[locale], width: image.width, height: image.height, src: image.src }));
+      for (const image of [...images, ...shots]) {
+        assert.ok(tags(html, "img").some(tag => tag.alt === image.alt && Number(tag.width) === image.width && Number(tag.height) === image.height), "Rendered image: " + image.src);
       }
     }
     console.log("STATIC + 200 + lang + canonical + hreflang + OG: " + path);
@@ -64,7 +76,6 @@ for (const [language, target] of [["en-US", "/en"], ["es-AR", "/es"], ["es;q=0.2
 }
 for (const [path, locale] of [
   ...locales.flatMap((locale) => [["/" + locale + "/missing/deep", locale], ["/" + locale + "/work/missing", locale], ["/" + locale + "/404", locale]]),
-  ...locales.flatMap(locale => projectEntries.map(entry => ["/" + locale + "/work/" + entry.slug, locale])),
   ["/work/format/missing.png", "es"],
   ["/fr", "es"], ["/missing/deep", "es"], ["/fonts/no-existe.woff2", "es"], ["/es/no-existe", "es"], ["/es/preview/b", "es"], ["/en/preview/a", "en"],
 ]) {
@@ -143,5 +154,12 @@ for (const path of workImagePaths) {
     assert.ok((await response.arrayBuffer()).byteLength > 0, imagePath);
   }
   console.log("200 + original + next/image: " + path);
+}
+for (const path of workVideoPaths) {
+  const response = await get(path);
+  assert.equal(response.status, 200, path);
+  assert.ok(response.headers.get("content-type")?.startsWith("video/"), path);
+  assert.ok((await response.arrayBuffer()).byteLength > 0, path);
+  console.log("200 + video: " + path);
 }
 console.log("Build verification passed.");

@@ -1,5 +1,7 @@
 # Migración del contenido real
 
+Este documento conserva el registro de la migración inicial. La fase `design/projects` (2026-12-10) amplió el inventario: los 15 proyectos ahora tienen detalle propio, listado con filtros y galerías. `web/content/work.ts` agrega la presentación y `web/lib/work.ts` la combina con las fuentes originales. El inventario de rutas deriva de todos los proyectos; las secciones históricas de abajo describen el estado anterior. Las dudas de contenido actuales están en [projects-content-review.md](projects-content-review.md).
+
 Fuente: portfolio anterior, https://portfolio-adla.vercel.app/, leído desde la copia local `../Portfolio-Alejo/portfolio-dev` sin modificarla.
 Se leyeron `src/data/experiences.ts`, `src/data/caseStudies.ts` y `src/data/projectMedia.ts`.
 
@@ -12,6 +14,8 @@ Las seis capturas se copiaron sin conversión desde `public/images/experiencia/`
 No se incorporan Job Match Bot ni VYZON.
 
 ## Correcciones confirmadas de contenido
+
+- 2026-12-10, confirmaciones de Alejo: BOA conserva `espacioboa.com` pero tiene el dominio vencido; su página lo aclara sin enlazar un dominio caído. MDVproyectos fue rediseñado por otro desarrollador: se muestra la captura histórica, se etiqueta el enlace al sitio actual y se suman sus aportes confirmados de analítica de Meta e imágenes WebP. Fefe Bakes sigue activa; la clienta gestiona los productos desde el panel admin. Ver [revisión de contenido](projects-content-review.md).
 
 - Los siete proyectos de Zetenta no tienen fechas individuales. `ProjectEntry.period` puede omitirse solo cuando hay `employer`; el período del empleo (abril–octubre de 2025, relación de dependencia) vive una sola vez en `employments` y se muestra en el encabezado del grupo en `/work`.
 - Laura Kyriazis Law Group: período abril de 2024–agosto de 2026; stack Next.js, TypeScript, Tailwind CSS, Framer Motion, next-intl y Resend. Se actualizan el resumen ES/EN y la URL con los datos confirmados.

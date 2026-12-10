@@ -4,7 +4,8 @@ import { caseVisuals } from "@/content/case-visuals";
 import { formatCvPeriod } from "@/content/cv";
 import { projectEntries } from "@/content/projects";
 import { profile } from "@/content/profile";
-import { otherWorkShots } from "@/content/media";
+import { findWorkPage } from "@/content/work";
+import { resolveWork } from "@/lib/work";
 import type { CaseStudy, Locale } from "@/content/types";
 import { formatCount } from "@/lib/format-count";
 import { requireLocale } from "@/lib/routing";
@@ -50,14 +51,16 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       meta: formatCvPeriod({ start: study.period.start, end: study.period.end }, locale),
     }];
   });
+  // Every other project, with the same image as its card on /work: a card opens the project's page.
   const works: RailWork[] = projectEntries.flatMap((entry) => {
-    const shot = otherWorkShots[entry.slug];
-    if (!shot) return [];
+    const page = findWorkPage(entry.slug);
+    if (!page) return [];
+    const work = resolveWork(page, locale);
     const role = entry.role[locale];
     return [{
-      slug: entry.slug, name: entry.name[locale], href: entry.url,
+      slug: entry.slug, name: entry.name[locale], href: work.href,
       meta: entry.client !== entry.name[locale] ? `${entry.client}. ${role}` : role,
-      image: { src: shot.src, width: shot.width, height: shot.height, alt: shot.alt[locale] },
+      image: { src: work.cover.src, width: work.cover.width, height: work.cover.height, alt: work.cover.alt[locale], blur: work.cover.blur },
     }];
   });
 

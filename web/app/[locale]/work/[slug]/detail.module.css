@@ -1,0 +1,113 @@
+/* Project page. Wide screens: the gallery scrolls on the left (about 65%) and the data sheet stays on the right on
+   a cool grey sheet. Phones and tablets: the main image, the sheet, then the gallery in one column.
+   The project's colour only paints its name (AA on the sheet in both modes, see content/work.ts). */
+.project {
+  --sheet: #F1F2F2;
+  --name: var(--project);
+  /* Callouts on Solution's annotated screenshots (components/annotated-image). */
+  --an-ink: var(--ink); --an-muted: var(--muted); --an-rule: var(--ink); --an-surface: var(--paper);
+  --an-accent: var(--accent); --an-on-accent: var(--on-accent); --an-leader: var(--ink); --an-halo: var(--paper);
+  --an-outline: 2px; --an-legend-size: 1rem;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "panel" "flow";
+}
+@media (prefers-color-scheme: dark) { .project { --sheet: #161616; --name: var(--project-dark); } }
+@media (min-width: 64rem) {
+  .project { grid-template-columns: minmax(0, 65fr) minmax(0, 35fr); grid-template-areas: "hero panel" "flow panel"; grid-template-rows: auto 1fr; }
+}
+
+/* ---------- Data sheet ---------- */
+.panel { grid-area: panel; background: var(--sheet); }
+.panelInner { display: grid; align-content: start; gap: 1.25rem; padding: clamp(1.5rem, 5vw, 2.5rem) var(--gutter) 2.5rem; }
+@media (min-width: 64rem) {
+  .panelInner {
+    position: sticky; top: 0; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+    padding: 2rem clamp(1.75rem, 3vw, 3rem) 2.5rem;
+  }
+}
+.panelTop { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.back { display: inline-flex; align-items: center; min-height: 2.75rem; font: 500 1rem/1 var(--font-host); letter-spacing: -0.01em; text-decoration: none; }
+.back:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.index { font: 400 0.875rem/1 var(--font-jetbrains); color: var(--muted); }
+.name {
+  margin: clamp(0.5rem, 3vh, 2.5rem) 0 0; color: var(--name);
+  font-size: clamp(2.5rem, 4.6vw, 4.75rem); line-height: 0.92; letter-spacing: -0.05em; overflow-wrap: anywhere; hyphens: manual;
+}
+.name > span { display: inline-block; }
+.tagline { margin: 0; font: 500 clamp(1.25rem, 1.7vw, 1.5rem)/1.22 var(--font-host); letter-spacing: -0.02em; max-width: 30ch; }
+.taglineMuted { color: var(--muted); }
+.taglineStrong { color: var(--ink); }
+.description { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.6; max-width: 46ch; }
+.facts { margin: 0.5rem 0 0; border-top: 1px solid var(--ink); }
+.facts > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; padding-block: 0.7rem; border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.facts dt { color: var(--muted); font: 400 0.9375rem/1.45 var(--font-host); }
+.facts dd { margin: 0; font: 500 0.9375rem/1.45 var(--font-host); letter-spacing: -0.005em; }
+.data, .stack { font-family: var(--font-jetbrains); font-weight: 400; font-size: 0.875rem; }
+.factNote { color: var(--muted); }
+.stack { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; margin: 0; padding: 0; list-style: none; }
+.links { margin: 0; padding: 0; list-style: none; }
+.links a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -0.6rem; }
+
+/* ---------- Main image: the end of the card's transition ---------- */
+.hero { grid-area: hero; padding: clamp(0.75rem, 2vw, 1.5rem) var(--gutter) 0; }
+@media (min-width: 64rem) { .hero { padding: 2rem clamp(1.5rem, 3vw, 3rem) 0 var(--gutter); } }
+.heroImage { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; border: 1px solid var(--rule); }
+
+/* ---------- Gallery and reading ---------- */
+.flow { grid-area: flow; min-width: 0; padding: 0 var(--gutter) clamp(3rem, 8vw, 6rem); }
+@media (min-width: 64rem) { .flow { padding: 0 clamp(1.5rem, 3vw, 3rem) 6rem var(--gutter); } }
+.gallery { display: grid; gap: clamp(3rem, 7vw, 6rem); margin-top: clamp(3rem, 7vw, 6rem); }
+.frame { overflow: clip; border: 1px solid var(--rule); background: var(--rule); }
+.image, .video { display: block; width: 100%; height: auto; }
+.wide { margin: 0; }
+.phones { display: flex; justify-content: center; gap: clamp(1rem, 4vw, 3rem); }
+.phones[data-count="1"] { justify-content: flex-start; padding-left: clamp(0rem, 8vw, 6rem); }
+.phone { margin: 0; flex: 0 1 min(44%, 20rem); }
+.phone .frame { border-radius: 1.25rem; }
+.shotWide { min-width: 0; }
+.shotPhone { width: min(70%, 22rem); justify-self: center; }
+.visual { min-width: 0; }
+
+.reading { max-width: var(--measure); }
+.section { display: grid; gap: 1rem; }
+.section p { margin: 0 0 1.1rem; }
+.sectionHeading { margin: 0; font-size: clamp(1.625rem, 2.6vw, 2.25rem); line-height: 1.05; }
+.list { margin: 0 0 1rem; padding: 0; list-style: none; }
+.list li { padding-block: 1rem; border-top: 1px solid var(--rule); }
+.list strong { display: block; font: 600 1.3125rem/1.25 var(--font-host); letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+.list code { font-size: 0.875em; }
+
+/* Figures (Solution): on the red rule, as in the case studies before. */
+.numbers { margin-top: clamp(3rem, 6vw, 5rem); }
+.numberList { margin: 0; display: grid; gap: 2rem 2.5rem; }
+@media (min-width: 48rem) { .numberList { grid-template-columns: 1.5fr 1fr 1fr; align-items: end; } }
+.metric { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.5rem; padding-left: 1rem; border-left: 2px solid var(--accent); }
+.changeValue, .countValue { margin: 0; font-family: var(--font-host); font-weight: 600; line-height: 0.9; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.changeValue { font-size: clamp(3rem, 6vw, 5.75rem); }
+.countValue { font-size: clamp(2.25rem, 3.6vw, 3.5rem); }
+.arrow { font-weight: 300; padding-inline: 0.06em; }
+.numberLabel { color: var(--muted); font: 500 1rem/1.4 var(--font-host); }
+.numberNote { font-weight: 400; }
+
+/* Screenshots come out of the frame like a sheet from a press, tied to the scroll, and drift a little inside it.
+   Only images, never text; nothing waits for a timer. Without support or with reduced motion they sit still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .wide .frame, .phone .frame { animation: print linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+    .wide .image { scale: 1.05; animation: drift linear both; animation-timeline: view(); animation-range: cover; }
+  }
+}
+@keyframes print { from { clip-path: inset(0 0 14% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes drift { from { translate: 0 -2%; } to { translate: 0 2%; } }
+
+/* ---------- Next project ---------- */
+.next { margin-top: clamp(5rem, 10vw, 9rem); padding-top: 1.25rem; border-top: 1px solid var(--ink); }
+.nextLabel { margin: 0 0 1rem; color: var(--muted); font: 500 1rem/1.4 var(--font-host); letter-spacing: -0.01em; }
+.nextLink { display: grid; gap: 0.5rem; text-decoration: none; }
+.nextName { color: var(--next); font: 600 clamp(2.5rem, 6vw, 5.5rem)/0.92 var(--font-host); letter-spacing: -0.05em; }
+@media (prefers-color-scheme: dark) { .nextName { color: var(--next-dark); } }
+.nextLine { color: var(--muted); font-size: 1rem; }
+.nextMedia { display: block; margin-top: 1.25rem; overflow: clip; border: 1px solid var(--rule); }
+.nextImage { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+.nextLink:hover .nextName { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; text-decoration-color: var(--accent); }
+.nextLink:focus-visible { outline: none; }
+.nextLink:focus-visible .nextMedia { outline: 2px solid var(--accent); outline-offset: 4px; }

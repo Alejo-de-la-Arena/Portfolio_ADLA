@@ -9,6 +9,7 @@ import { useScrollScene, useWide } from "@/components/motion/motion";
 import { OrderJourney } from "@/components/visuals/order-journey";
 import { CabinetStory } from "@/components/visuals/cabinet-story";
 import { SeasonSelector } from "@/components/season-selector";
+import { rememberProject } from "@/components/work/remember";
 import s from "./projects-rail.module.css";
 
 export type RailPanel = {
@@ -16,8 +17,8 @@ export type RailPanel = {
   result: { value?: string; text: string }; href: string; meta: string;
 };
 export type RailWork = {
-  slug: string; name: string; meta: string; href?: string;
-  image: { src: string; width: number; height: number; alt: string };
+  slug: string; name: string; meta: string; href: string;
+  image: { src: string; width: number; height: number; alt: string; blur?: string };
 };
 type Strings = { title: string; readCase: string; otherWork: string; allWork: string; allWorkHref: string };
 
@@ -86,7 +87,12 @@ export function ProjectsRail({ panels, works, locale, strings }: { panels: RailP
     tl.addLabel("others");
     if (others) {
       const rest = () => Math.max(0, track.scrollWidth - window.innerWidth - others.offsetLeft);
-      tl.to(track, { x: () => -(others.offsetLeft + rest()), duration: () => Math.max(0.5, (rest() / window.innerWidth) * MOVE * 1.4) });
+      const duration = () => Math.max(0.5, (rest() / window.innerWidth) * MOVE * 1.4);
+      tl.to(track, { x: () => -(others.offsetLeft + rest()), duration });
+      // The title moves back exactly as far as the row moves on, so it stays put at the left while the cards
+      // slide under it.
+      const head = others.querySelector<HTMLElement>("[data-others-head]");
+      if (head) tl.to(head, { x: () => rest(), duration }, "<");
     }
     const trigger = ScrollTrigger.create({
       trigger: el, animation: tl, pin: true, scrub: 0.7, start: "top top", invalidateOnRefresh: true, anticipatePin: 1,
@@ -145,15 +151,22 @@ export function ProjectsRail({ panels, works, locale, strings }: { panels: RailP
           </div>
         </article>)}
         <section className={s.others} data-others="" aria-labelledby="others-title">
-          <div className={s.othersHead}>
+          <div className={s.othersHead} data-others-head="">
             <h3 id="others-title" className={s.othersTitle}>{strings.otherWork}</h3>
             <p><Link href={strings.allWorkHref}>{strings.allWork}</Link></p>
           </div>
           <ul className={s.cards}>{works.map((work) => <li key={work.slug} className={s.card}>
-            <div className={s.shot}><Image src={work.image.src} alt={work.image.alt} width={work.image.width} height={work.image.height}
-              sizes="(min-width: 64rem) 24rem, 78vw" /></div>
-            <p className={s.cardName}>{work.href ? <a href={work.href}>{work.name}</a> : work.name}</p>
-            <p className={s.cardMeta}>{work.meta}</p>
+            {/* The whole card opens the project's page; its image travels there (share="work-morph"). */}
+            <Link href={work.href} className={s.cardLink} onClick={() => rememberProject(work.slug)}>
+              <span className={s.shot}>
+                <ViewTransition name={`work-${work.slug}`} share="work-morph" default="none">
+                  <Image src={work.image.src} alt={work.image.alt} width={work.image.width} height={work.image.height}
+                    sizes="(min-width: 64rem) 24rem, 78vw" placeholder={work.image.blur ? "blur" : "empty"} blurDataURL={work.image.blur} />
+                </ViewTransition>
+              </span>
+              <span className={s.cardName}>{work.name}</span>
+              <span className={s.cardMeta}>{work.meta}</span>
+            </Link>
           </li>)}</ul>
         </section>
       </div>

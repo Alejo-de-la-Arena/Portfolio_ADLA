@@ -201,8 +201,8 @@ export const projectEntries: readonly ProjectEntry[] = [
       "Resend"
     ],
     "summary": {
-      "es": "En BOA, las actividades del centro holístico se descubrían leyendo un calendario colgado en el café. Desarrollé una plataforma que reúne ambos espacios, publica la agenda y permite inscribirse con anticipación. Hoy funciona en producción y uno de los dueños administra las actividades desde el panel.",
-      "en": "At BOA, discovering the holistic center’s activities meant reading a calendar on the café wall. I built a platform that brings both spaces together, publishes the schedule, and supports advance registration. It’s now live, with one of the owners managing activities through the dashboard."
+      "es": "En BOA, las actividades del centro holístico se descubrían leyendo un calendario colgado en el café. Desarrollé una plataforma que reúne ambos espacios, publica la agenda y permite inscribirse con anticipación, con un panel para que uno de los dueños gestione las actividades. Actualmente el dominio está vencido.",
+      "en": "At BOA, discovering the holistic center’s activities meant reading a calendar on the café wall. I built a platform that brings both spaces together, publishes the schedule, and supports advance registration, with a dashboard for one of the owners to manage activities. The domain is currently expired."
     },
     "url": "https://espacioboa.com/"
   },
@@ -252,11 +252,13 @@ export const projectEntries: readonly ProjectEntry[] = [
     "stack": [
       "WordPress",
       "SEO",
-      "Performance"
+      "Performance",
+      "Meta Analytics",
+      "WebP"
     ],
     "summary": {
-      "es": "Trabajé sobre el sitio WordPress existente y desarrollé landings para campañas. Organicé las mejoras en entregas cortas para revisar cada cambio dentro del sitio en uso.",
-      "en": "I worked on the existing WordPress site and developed campaign landing pages. I organized improvements into small deliveries to review each change within the running site."
+      "es": "Trabajé sobre el sitio WordPress existente y desarrollé landings para campañas. Implementé analítica de Meta y optimicé las imágenes servidas en WebP. Organicé las mejoras en entregas cortas para revisar cada cambio dentro del sitio en uso. El sitio actual fue rediseñado por otro desarrollador; la captura corresponde a la versión anterior.",
+      "en": "I worked on the existing WordPress site and developed campaign landing pages. I implemented Meta analytics and optimized images served as WebP. I organized improvements into small deliveries to review each change within the running site. Another developer redesigned the current site; the screenshot shows the previous version."
     },
     "url": "https://mdvproyectos.com.ar/"
   },
@@ -284,8 +286,8 @@ export const projectEntries: readonly ProjectEntry[] = [
       "Sequelize"
     ],
     "summary": {
-      "es": "Desarrollé el frontend de la tienda con React y un backend Node.js/Express conectado a PostgreSQL. Separé interfaz y persistencia para mantener las responsabilidades de cada parte del sistema.",
-      "en": "I developed the store frontend with React and a Node.js/Express backend connected to PostgreSQL. I separated the interface from persistence to keep each part’s responsibilities distinct."
+      "es": "Desarrollé el frontend de la tienda con React y un backend Node.js/Express conectado a PostgreSQL. Separé interfaz y persistencia para mantener las responsabilidades de cada parte del sistema. La tienda sigue activa y la clienta gestiona los productos desde el panel de administración.",
+      "en": "I developed the store frontend with React and a Node.js/Express backend connected to PostgreSQL. I separated the interface from persistence to keep each part’s responsibilities distinct. The store remains active, and the client manages products through the admin panel."
     },
     "url": "https://fefebakes.com/"
   },

@@ -116,7 +116,22 @@ html.lenis, html.lenis body { height: auto; }
 ::view-transition-group(.case-morph) { animation-duration: 560ms; animation-timing-function: var(--ease-out); }
 ::view-transition-old(.case-morph), ::view-transition-new(.case-morph) { height: 100%; width: 100%; object-fit: contain; object-position: left top; }
 
+/* A project's image travels from its card (/work, the home, «Next project») to the top of its page. Same
+   16:10 frame on both ends, so it only moves and grows; the page fades around it. */
+::view-transition-group(.work-morph) { animation-duration: 620ms; animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1); }
+::view-transition-old(.work-morph), ::view-transition-new(.work-morph) { height: 100%; width: 100%; object-fit: cover; object-position: center top; }
+::view-transition-old(.work-morph) { animation: none; opacity: 0; }
+::view-transition-new(.work-morph) { animation: none; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  /* Nothing moves: shared elements stay put and the whole page only crossfades. */
+  ::view-transition-group(*) { animation: none !important; }
+  ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  ::view-transition-old(root), ::view-transition-old(.page) { animation: vt-fade-out 180ms linear both !important; }
+  ::view-transition-new(root), ::view-transition-new(.page) { animation: vt-fade-in 180ms linear both !important; }
+  ::view-transition-old(.work-morph), ::view-transition-old(.case-morph) { animation: vt-fade-out 180ms linear both !important; opacity: 1; }
+  ::view-transition-new(.work-morph), ::view-transition-new(.case-morph) { animation: vt-fade-in 180ms linear both !important; }
 }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }

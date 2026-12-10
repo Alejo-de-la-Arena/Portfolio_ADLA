@@ -1,10 +1,10 @@
 # Portfolio de Alejo
 
-Monorepo de un portfolio full-stack bilingüe, con Next.js 16.4.5 App Router y contenido tipado. Todavía sin diseño visual definitivo.
+Monorepo de un portfolio full-stack bilingüe, con Next.js 16.4.5 App Router, contenido tipado y dirección visual v2 «trabajo anotado».
 
 - web/: aplicación, contenido, tests y verificación.
-- api/: servicio Go previsto para semana 3.
-- docs/: decisiones y salida del build.
+- api/: reservado para el Order Pipeline Lab en Go, posterior al lanzamiento.
+- docs/: dirección visual, decisiones, pendientes y capturas de revisión.
 - AGENTS.md: reglas del repositorio.
 
 ## Ejecutar
@@ -37,19 +37,20 @@ Sin SITE_URL se usa http://localhost:3000; establecer el dominio real antes de p
 
 ## Contenido
 
-Editar web/content/case-studies.ts, projects.ts y dictionary.ts. El alias @/ apunta a web/.
+Editar web/content/case-studies.ts, projects.ts, work.ts y dictionary.ts. El alias @/ apunta a web/.
 Cada proyecto tiene un slug técnico compartido, fechas ISO (YYYY-MM o YYYY-MM-DD), stack e href sin duplicación. Texto visible traducible requiere es/en.
 ISODate y los tests validan fechas; Intl.DateTimeFormat las presenta por idioma en UTC.
 Un mes se compara como su día 1, pero se muestra sin día. end: null significa proyecto en curso.
 Los bloques admiten párrafos y bullets con segmentos tipados de texto, código inline y enlaces, con lead opcional en strong. Cada case study tiene estado, orden, destacado, resumen y capturas locales en public/work/<slug>/ con alt ES/EN y dimensiones explícitas, servidas con next/image.
-Las entradas compactas no tienen detalle propio; las de Zetenta se agrupan por employer. Un período ausente o un final omitido representan datos desconocidos; end: null se reserva para trabajo en curso.
+Los 15 proyectos tienen detalle propio. work.ts define orden, grupo (Freelance o Zetenta), acento y galería; lib/work.ts combina esos datos con los case studies y projects.ts sin duplicar fechas, stack ni destinos de enlaces. Las fechas de los proyectos de Zetenta que no tienen período propio se toman del empleo. Un período ausente o un final omitido representan datos desconocidos; end: null se reserva para trabajo en curso.
 Ver [procedencia y datos faltantes](docs/content-migration.md).
+Las preguntas pendientes sobre autoría, estado y resultados están en [revisión de contenido de proyectos](docs/projects-content-review.md).
 
 Se generan home, listado y cada proyecto en ambos idiomas, más el 404 global. Los 404 localizados son documentos estáticos servidos directamente por Proxy para evitar un bug confirmado de Next 16.4.5 (ver decisiones).
 Cache Components y ensureStatic="navigation" garantizan el renderizado estático. Proxy negocia / y responde a URLs desconocidas con 404 traducidos.
 Se requiere servidor Next; no es una exportación HTML sin servidor.
 Las fuentes son Host Grotesk, Commissioner y JetBrains Mono mediante next/font/local; la dirección visual está en [docs/design-direction.md](docs/design-direction.md).
 
-Ver [decisiones de Next](docs/decisiones-next.md) y [salida del build](docs/build-output.txt).
+Ver [decisiones de Next](docs/decisiones-next.md), [checklist v2](docs/v2-checklist.md) y [recorridos de proyectos](docs/capturas/projects/README.md).
 
 El canario de notFound sin Proxy está salteado por defecto. Activarlo con NEXT_NOT_FOUND_CANARY=1; procedimiento y criterio de retirada del workaround en [decisiones de Next](docs/decisiones-next.md#canario-de-retirada-del-workaround).

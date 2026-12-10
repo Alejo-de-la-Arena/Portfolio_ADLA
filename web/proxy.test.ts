@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
 import { proxy, config } from "@/proxy";
 import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
-import { contentPaths, cvPaths, cvPdfPaths, ogImagePaths, workImagePaths } from "@/lib/routes";
+import { contentPaths, cvPaths, cvPdfPaths, ogImagePaths, workImagePaths, workVideoPaths } from "@/lib/routes";
 import { projectEntries } from "@/content/projects";
 import { dictionary as d } from "@/content/dictionary";
 import { locales } from "@/content/types";
@@ -23,8 +23,14 @@ describe("proxy", () => {
   it.each(locales)("otra imagen OG en %s responde 404", (locale) => {
     expect(proxy(new NextRequest("http://localhost:3000/" + locale + "/opengraph-image/otra")).status).toBe(404);
   });
-  it.each(projectEntries)("no crea detalle para $slug", entry => {
-    expect(proxy(new NextRequest("http://localhost:3000/es/work/" + entry.slug)).status).toBe(404);
+  it.each(projectEntries)("deja pasar el detalle de $slug", entry => {
+    expect(proxy(new NextRequest("http://localhost:3000/es/work/" + entry.slug)).status).toBe(200);
+  });
+  it.each(workVideoPaths)("deja pasar el clip %s", (path) => {
+    expect(proxy(new NextRequest("http://localhost:3000" + path)).status).toBe(200);
+  });
+  it("no deja pasar un clip inexistente", () => {
+    expect(proxy(new NextRequest("http://localhost:3000/work/format/otro.webm")).status).toBe(404);
   });
   it.each(locales)("404 estático en %s", async (locale) => {
     const response = proxy(new NextRequest("http://localhost:3000/" + locale + "/work/missing"));
