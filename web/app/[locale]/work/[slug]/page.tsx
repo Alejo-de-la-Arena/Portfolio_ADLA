@@ -8,7 +8,6 @@ import { formatDate } from "@/lib/dates";
 import { pageMetadata } from "@/lib/metadata";
 import { requireLocale } from "@/lib/routing";
 import { pairScreenshots } from "@/lib/screenshots";
-import { LanguageSelector } from "@/components/language-selector";
 import { ProjectVisual } from "@/components/project-visual";
 import { AnnotatedImage } from "@/components/annotated-image";
 import { CaseSections, MetricValue } from "@/components/case-parts";
@@ -106,6 +105,5 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
         classes={{ section: s.section, heading: s.sectionHeading, list: s.list }} />
     </div>}
 
-    <footer className="site-footer"><LanguageSelector locale={locale} suffix={"/work/" + study.slug} /></footer>
   </article>;
 }

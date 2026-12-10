@@ -9,7 +9,7 @@
 /* Field: the project's colour as a flat block, identical in both modes */
 .field { background: var(--field); color: #000000; padding: 2.5rem var(--gutter) 2rem; }
 .title {
-  margin: 0; font-family: var(--font-bricolage); font-weight: 800; font-stretch: 75%; font-variation-settings: "opsz" 96;
+  margin: 0; font-family: var(--font-host); font-weight: 800; font-stretch: 75%; font-variation-settings: "opsz" 96;
   font-size: clamp(2.5rem, 8.5vw, 8rem); line-height: 0.92; letter-spacing: -0.012em; max-width: 16ch; text-wrap: balance;
 }
 .meta { margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; font: 500 0.9375rem/1.5 var(--font-jetbrains); }
@@ -20,7 +20,7 @@
 .numberList { margin: 0; display: grid; gap: 2rem; }
 .changeMetric, .countMetric { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.5rem; }
 .changeValue, .countValue {
-  margin: 0; font-family: var(--font-bricolage); font-weight: 800; font-stretch: 75%; font-variation-settings: "opsz" 96;
+  margin: 0; font-family: var(--font-host); font-weight: 800; font-stretch: 75%; font-variation-settings: "opsz" 96;
   line-height: 0.82; letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
 }
 .changeValue { font-size: clamp(5rem, 24vw, 22rem); }
@@ -44,7 +44,7 @@
 .column > .section:first-child { padding-top: 3rem; }
 .section p { margin: 0 0 1rem; }
 .sectionHeading {
-  margin: 0 0 1rem; font-family: var(--font-bricolage); font-weight: 800; font-stretch: 80%; font-variation-settings: "opsz" 72;
+  margin: 0 0 1rem; font-family: var(--font-host); font-weight: 800; font-stretch: 80%; font-variation-settings: "opsz" 72;
   font-size: clamp(1.875rem, 4vw, 3rem); line-height: 1; letter-spacing: -0.01em;
 }
 .highlights { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
@@ -54,7 +54,7 @@
 .links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .list { margin: 0; padding: 0; list-style: none; }
 .list li { padding-block: 1rem; border-top: 2px solid var(--ink); }
-.list strong { display: block; font-family: var(--font-bricolage); font-weight: 700; font-variation-settings: "opsz" 32; font-size: 1.3125rem; line-height: 1.25; margin-bottom: 0.375rem; }
+.list strong { display: block; font-family: var(--font-host); font-weight: 700; font-variation-settings: "opsz" 32; font-size: 1.3125rem; line-height: 1.25; margin-bottom: 0.375rem; }
 .list code { font-size: 0.875em; }
 
 /* Screenshots: one row per screen in content order, the desktop capture with its phone pair beside it */

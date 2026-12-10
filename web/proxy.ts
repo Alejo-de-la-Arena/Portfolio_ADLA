@@ -32,5 +32,5 @@ function notFound(html: string) {
 // robots.txt y sitemap.xml son rutas de metadata de Next con su excepción exacta; otros íconos y opengraph-image necesitan la suya cuando se agreguen.
 // Matcher must be a literal so Next can analyze it at build time.
 export const config = {
-  matcher: ["/((?!_next/|_vercel/|fonts/(?:hanken-grotesk-latin\\.woff2|jetbrains-mono-latin\\.woff2|Hanken-Grotesk-OFL\\.txt|JetBrains-Mono-OFL\\.txt|README\\.md)$|error-document\\.css$|favicon\\.ico$|icon\\.svg$|robots\\.txt$|sitemap\\.xml$|cv/alejo-de-la-arena-cv-(?:es|en)\\.pdf$).*)"],
+  matcher: ["/((?!_next/|_vercel/|fonts/(?:host-grotesk-latin\\.woff2|commissioner-latin\\.woff2|jetbrains-mono-latin\\.woff2|Host-Grotesk-OFL\\.txt|Commissioner-OFL\\.txt|JetBrains-Mono-OFL\\.txt|README\\.md)$|error-document\\.css$|favicon\\.ico$|icon\\.svg$|robots\\.txt$|sitemap\\.xml$|cv/alejo-de-la-arena-cv-(?:es|en)\\.pdf$).*)"],
 };

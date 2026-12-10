@@ -9,11 +9,11 @@
   display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(1rem, 3vw, 2.5rem); align-items: start;
 }
 .order {
-  grid-row: span 2; font-family: var(--font-bricolage); font-weight: 800; font-stretch: 75%; font-variation-settings: "opsz" 96;
+  grid-row: span 2; font-family: var(--font-host); font-weight: 800; font-stretch: 75%; font-variation-settings: "opsz" 96;
   font-size: clamp(4.5rem, 13vw, 12rem); line-height: 0.76; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
 }
 .title {
-  margin: 0; max-width: 20ch; font-family: var(--font-bricolage); font-weight: 800; font-stretch: 80%; font-variation-settings: "opsz" 72;
+  margin: 0; max-width: 20ch; font-family: var(--font-host); font-weight: 800; font-stretch: 80%; font-variation-settings: "opsz" 72;
   font-size: clamp(1.75rem, 4.6vw, 4.5rem); line-height: 0.96; letter-spacing: -0.01em; text-wrap: balance;
 }
 /* The underline is always there, transparent until hover or focus: it fades in under every line of a long

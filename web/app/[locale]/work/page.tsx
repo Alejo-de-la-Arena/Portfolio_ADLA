@@ -7,7 +7,6 @@ import { ProjectList } from "@/components/project-list";
 import { dictionary as d } from "@/content/dictionary";
 import { requireLocale } from "@/lib/routing";
 import { pageMetadata } from "@/lib/metadata";
-import { LanguageSelector } from "@/components/language-selector";
 import s from "./work.module.css";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/work">) {
@@ -35,6 +34,5 @@ export default async function Work({ params }: PageProps<"/[locale]/work">) {
         </section>)}
       </div>
     </div>
-    <footer className="site-footer"><LanguageSelector locale={locale} suffix="/work" /></footer>
   </>;
 }

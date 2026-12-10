@@ -19,7 +19,7 @@
 .node rect { fill: var(--bg); stroke: var(--ink); stroke-width: 3; transition: stroke 200ms, fill 200ms; }
 .node[data-state="idle"] rect { stroke-width: 1.25; }
 .node[data-state="active"] rect { fill: var(--field); stroke-width: 5; }
-.svg .nodeName { font-family: var(--font-bricolage); font-weight: 650; fill: var(--ink); }
+.svg .nodeName { font-family: var(--font-host); font-weight: 650; fill: var(--ink); }
 .svg .nodeRole { fill: var(--ink); }
 .node[data-state="active"] .nodeName, .node[data-state="active"] .nodeRole { fill: #000000; }
 

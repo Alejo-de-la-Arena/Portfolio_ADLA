@@ -3,12 +3,10 @@ import { dictionary as d, visualUi as ui } from "@/content/dictionary";
 import { caseStudies } from "@/content/case-studies";
 import { employments, projectEntries } from "@/content/projects";
 import { profile } from "@/content/profile";
-import { experience, howIWork } from "@/content/home";
-import { formatDate } from "@/lib/dates";
+import { howIWork } from "@/content/home";
 import { requireLocale } from "@/lib/routing";
 import { pageMetadata } from "@/lib/metadata";
 import { cvPdfPath } from "@/lib/routes";
-import { LanguageSelector } from "@/components/language-selector";
 import { CasePoster } from "@/components/case-poster";
 import { CopyButton } from "@/components/copy-button";
 import { DownloadLink } from "@/components/download-link";
@@ -68,17 +66,6 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       </li>)}</ul>
     </section>
 
-    <section className={s.experience} aria-labelledby="experience-title">
-      <h2 id="experience-title" className={s.sectionTitle}>{d.experience[locale]}</h2>
-      <ol className={s.jobs}>{experience.map((job) => <li key={job.name.en} className={s.job}>
-        <p className={s.jobPeriod}><time dateTime={job.period.start}>{formatDate(job.period.start, locale)}</time>{d.periodSeparator[locale]}
-          {job.period.end === null ? d.present[locale] : <time dateTime={job.period.end}>{formatDate(job.period.end, locale)}</time>}</p>
-        <h3 className={s.jobName}>{job.name[locale]}</h3>
-        <p className={s.jobRole}>{job.role[locale]}</p>
-        <p className={s.jobLine}>{job.line[locale]}</p>
-      </li>)}</ol>
-    </section>
-
     <section className={s.other} aria-labelledby="other-title">
       <h2 id="other-title" className={s.sectionTitle}>{d.otherWork[locale]}</h2>
       {groups.map((group) => <div key={group.label} className={s.group}>
@@ -87,6 +74,5 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       </div>)}
       <p className={s.allWork}><Link href={`/${locale}/work`}>{d.allWork[locale]}</Link></p>
     </section>
-    <footer className="site-footer"><LanguageSelector locale={locale} /></footer>
   </>;
 }

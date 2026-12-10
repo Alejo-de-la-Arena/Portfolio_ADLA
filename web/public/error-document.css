@@ -1,25 +1,24 @@
-/* Static 404 documents served by Proxy (lib/not-found-document.ts). Same language as the site's direction B:
-   pure black and white, 2px rules, the number as the headline, signal orange only on the link. Only the two
-   fonts in public/fonts are served here, so the display figure is Hanken at its heaviest. Its "4" has almost no
-   side bearing, so the figure sits on the column edge with no pull to the left (a negative margin made it
-   overhang the rule by ~18px). */
-@font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
-:root { color-scheme: light dark; --bg: #FFFFFF; --ink: #000000; --signal: #D9480F; }
-@media (prefers-color-scheme: dark) { :root { --bg: #000000; --ink: #FFFFFF; --signal: #FF6A2B; } }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Hanken Grotesk", sans-serif; font-size: 1.0625rem; line-height: 1.6; }
-main { padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem) 4rem; }
+/* Static 404 documents served by Proxy (lib/not-found-document.ts), in direction v2 (docs/design-direction.md):
+   white paper, black ink, Host Grotesk for the figure and the title, Commissioner for the text, and the red
+   correction accent only on the link and the focus ring. Fonts come from public/fonts, the same files as the site. */
+@font-face { font-family: "Host Grotesk"; src: url("/fonts/host-grotesk-latin.woff2") format("woff2"); font-weight: 300 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Commissioner"; src: url("/fonts/commissioner-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+:root { color-scheme: light dark; --bg: #FFFFFF; --ink: #000000; --muted: #5C5C5C; --accent: #D0281A; }
+@media (prefers-color-scheme: dark) { :root { --bg: #000000; --ink: #FFFFFF; --muted: #A3A3A3; --accent: #FF5C47; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Commissioner", sans-serif; font-size: 1.1875rem; line-height: 1.6; }
+main { padding: clamp(2rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem) 4rem; max-width: 72rem; }
 main::before {
-  content: "404" / ""; display: block; font-weight: 900; font-size: clamp(8rem, 36vw, 28rem);
-  line-height: 0.8; letter-spacing: -0.06em;
+  content: "404" / ""; display: block; font-family: "Host Grotesk", sans-serif; font-weight: 600;
+  font-size: clamp(7rem, 30vw, 22rem); line-height: 0.82; letter-spacing: -0.06em;
 }
-h1 { margin: 0 0 0.75rem; font-size: clamp(1.75rem, 4.5vw, 3rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.01em; }
-p { margin: 0 0 0.5rem; max-width: 44ch; font-size: 1.1875rem; }
+h1 { margin: 0 0 0.75rem; font-family: "Host Grotesk", sans-serif; font-size: clamp(1.75rem, 4.5vw, 3rem); line-height: 1.02; font-weight: 600; letter-spacing: -0.035em; }
+p { margin: 0 0 0.5rem; max-width: 44ch; color: var(--muted); }
 a {
-  display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; font-size: 1.1875rem; color: inherit;
-  text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 0.2em;
+  display: inline-flex; align-items: center; min-height: 2.75rem; font-family: "Host Grotesk", sans-serif; font-weight: 500; color: inherit;
+  text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 0.25em;
 }
-a:hover { text-decoration-thickness: 4px; }
-a:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
-/* One page, or the bilingual one (no valid locale): every block opens with a 2px rule. */
-main > h1, main > section { margin-top: clamp(1.5rem, 3vw, 2.5rem); padding-top: 1.5rem; border-top: 2px solid var(--ink); }
-main > section + section { margin-top: 2rem; }
+a:hover { text-decoration-thickness: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* One page, or the bilingual one (no valid locale): every block opens with a hairline. */
+main > h1, main > section { margin-top: clamp(2rem, 4vw, 3rem); padding-top: 1.5rem; border-top: 1px solid currentColor; }
+main > section + section { margin-top: 2.5rem; }

@@ -35,7 +35,8 @@ export const dictionary = {
   howIWork: { es: "Cómo trabajo", en: "How I work" },
   downloadCv: { es: "Descargar CV", en: "Download CV" },
   cvTitle: { es: "CV", en: "CV" },
-  ogImageAlt: { es: "Alejo de la Arena, desarrollador full-stack: nombre en letra grande sobre blanco y la presentación sobre un campo cian.", en: "Alejo de la Arena, full-stack developer: name in large type on white and the introduction on a cyan field." },
+  ogImageAlt: { es: "Alejo de la Arena, desarrollador full-stack: el nombre en letra grande sobre blanco, la presentación debajo y una línea de cota roja.", en: "Alejo de la Arena, full-stack developer: the name in large type on white, the introduction below and a red dimension line." },
+  backToTop: { es: "Volver arriba", en: "Back to top" },
 } satisfies Record<string, Text>;
 
 export const formatting = { leadSeparator: { es: " ", en: " " } } satisfies Record<string, Text>;
