@@ -10,7 +10,7 @@ import s from "./journey.module.css";
 export function Journey({ locale }: { locale: Locale }) {
   const stacks = journeyStack();
   return <section className={s.journey} aria-labelledby="journey-title">
-    <h2 id="journey-title" className={s.title}>{d.journey[locale]}</h2>
+    <h2 id="journey-title" className={s.title} data-parallax="title">{d.journey[locale]}</h2>
     <JourneyScene className={s.body} stacks={stacks} ui={{ stackSoFar: journeyUi.stackSoFar[locale], added: journeyUi.added[locale],
       technologies: journeyUi.technologies[locale], timeline: journeyUi.timeline[locale] }}>
       <div className={s.list} data-list="">

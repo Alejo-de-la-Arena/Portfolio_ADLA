@@ -14,7 +14,7 @@ const Bar = ({ w }: { w: number }) => <span className={s.bar} style={{ "--w": `$
 /** The sentence, and next to it the admin panels three clients run on their own, drawn as sketches.
     While the section is held on screen, the words come up from grey to ink in reading order and the panels, which
     start lying on the table in isometric like the layers of a drawing, rise, turn and settle face on as the
-    client's screen, with Solution's current order state marked in red. CSS 3D driven by the scroll timeline: only
+    client's screen, with Solution's current order state marked in red and the last line underlined in red. CSS 3D driven by the scroll timeline: only
     transforms move. The prerendered page is the end state (the sentence in ink, the panels flat in a cascade),
     which is also what reduced motion and no JavaScript show. */
 export function Declaration({ locale }: { locale: Locale }) {
@@ -30,6 +30,7 @@ export function Declaration({ locale }: { locale: Locale }) {
     const k = window.innerWidth < 640 ? 0.55 : 1;
     const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top 60%", end: "bottom bottom", scrub: 0.6 } });
     tl.fromTo(words, { opacity: 0.14, y: "0.12em" }, { opacity: 1, y: 0, ease: "power2.out", stagger: 0.1, duration: 0.4 }, 0);
+    const read = tl.duration();
     if (scene) {
       // On the table: tipped back and turned, like the isometric of a drawing.
       tl.from(scene, { rotationX: 56, rotationZ: -34, scale: 0.82 - (1 - k) * 0.3, yPercent: 8 * k, duration: 0.9, ease: "power2.inOut" }, 0)
@@ -38,6 +39,9 @@ export function Declaration({ locale }: { locale: Locale }) {
         // Fanned into the cascade of windows on a screen.
         .from(layers, { "--spread": 0, duration: 0.5, ease: "power2.out" }, 0.45);
     }
+    // The red rule under the last line is drawn when the sentence is done.
+    const last = el.querySelector<HTMLElement>("[data-statement] > span:last-child");
+    if (last) tl.fromTo(last, { "--draw": 0 }, { "--draw": 1, duration: 0.14, ease: "power2.out" }, read - 0.1);
     if (mark) tl.from(mark, { scale: 0, opacity: 0, duration: 0.08, ease: "back.out(2)" }, 0.95);
   }, [locale]);
 
@@ -45,7 +49,7 @@ export function Declaration({ locale }: { locale: Locale }) {
   const { orders, season, catalog } = panels;
   return <section ref={root} className={s.declaration}>
     <div className={s.stage}>
-      <p className={s.statement} aria-hidden="true">
+      <p className={s.statement} data-statement="" aria-hidden="true">
         {lines.map((line) => <span key={line.text} className={s.line} style={{ "--indent": line.indent } as CSSProperties}>
           {line.text.split(" ").map((word, i) => <span key={i} data-word="" className={s.word}>{word}</span>)}
         </span>)}

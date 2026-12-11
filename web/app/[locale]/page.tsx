@@ -17,6 +17,7 @@ import { ProjectsRail, type RailPanel, type RailWork } from "@/components/home/p
 import { Principles } from "@/components/home/principles";
 import { Stack } from "@/components/home/stack";
 import { Contact } from "@/components/home/contact";
+import { Surface } from "@/components/home/surface";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">) {
   const locale = requireLocale((await params).locale);
@@ -64,16 +65,19 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     }];
   });
 
+  // The rhythm of surfaces: paper, band, paper, sheet, paper, band, paper. Each knows the one above it.
   return <>
     <Hero locale={locale} />
-    <Declaration locale={locale} />
-    <Journey locale={locale} />
-    <ProjectsRail panels={panels} works={works} locale={locale} strings={{
-      title: d.work[locale], readCase: d.readCase[locale], otherWork: d.otherWork[locale],
-      allWork: d.allWork[locale], allWorkHref: `/${locale}/work`,
-    }} />
-    <Principles locale={locale} />
-    <Stack locale={locale} />
-    <Contact locale={locale} />
+    <Surface tone="band" from="paper"><Declaration locale={locale} /></Surface>
+    <Surface tone="paper" from="band"><Journey locale={locale} /></Surface>
+    <Surface tone="sheet" from="paper">
+      <ProjectsRail panels={panels} works={works} locale={locale} strings={{
+        title: d.work[locale], readCase: d.readCase[locale], otherWork: d.otherWork[locale],
+        allWork: d.allWork[locale], allWorkHref: `/${locale}/work`,
+      }} />
+    </Surface>
+    <Surface tone="paper" from="sheet"><Principles locale={locale} /></Surface>
+    <Surface tone="band" from="paper"><Stack locale={locale} /></Surface>
+    <Surface tone="paper" from="band"><Contact locale={locale} /></Surface>
   </>;
 }
