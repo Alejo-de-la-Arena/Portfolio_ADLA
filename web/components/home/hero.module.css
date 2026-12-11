@@ -9,6 +9,17 @@
 }
 
 .text { display: grid; gap: 0; align-content: end; }
+
+/* Phones and tablets: the portrait comes right after the name, so the face is in the first screen (it is also
+   the LCP image); role, lead, actions and profiles follow. The text block opens up (display: contents) so its
+   parts and the figure share one column without repeating markup. */
+@media (max-width: 63.99rem) {
+  .hero { gap: 0; padding-top: clamp(1rem, 4vw, 2.5rem); align-items: start; }
+  .text { display: contents; }
+  .name { order: 0; font-size: clamp(3.25rem, 15vw, 6.5rem); }
+  .figure { order: 1; margin-top: clamp(1.25rem, 5vw, 2rem); }
+  .role, .lead, .actions, .profiles { order: 2; }
+}
 /* The name is set on two lines, first name and surname, tight but never touching. */
 .name {
   margin: 0; font-size: clamp(3.25rem, 9.4vw, 8.75rem); font-weight: 600; line-height: 0.9; letter-spacing: -0.055em;
@@ -32,7 +43,7 @@
   --photo: 62%; position: relative; margin: 0; display: grid; grid-template-columns: var(--photo) 1fr;
   max-width: 40rem; width: 100%; justify-self: end;
 }
-@media (max-width: 63.99rem) { .figure { justify-self: stretch; max-width: 32rem; --photo: 60%; } }
+@media (max-width: 63.99rem) { .figure { justify-self: stretch; max-width: 34rem; --photo: 58%; } }
 .photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--rule); }
 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
 

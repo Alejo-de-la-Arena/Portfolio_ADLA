@@ -10,7 +10,14 @@
   display: grid; grid-template-rows: auto 1fr;
   padding-block: clamp(1rem, 3vh, 2rem) 1.5rem;
 }
-@media (max-width: 47.99rem) { .browser { --card-w: 82vw; min-height: calc(100svh - 9rem); } }
+/* Phones: the sheet takes almost the whole width and sits right under the filters, not centred in a tall,
+   mostly empty screen; the neighbours still show at the edges. */
+@media (max-width: 47.99rem) {
+  .browser { --card-w: 86vw; --mark: 0.9rem; min-height: 0; padding-block: 0.5rem 1rem; }
+  .toolbar { gap: 0.25rem; padding-bottom: 0.5rem; }
+  .controls { gap: 0 1.5rem; }
+  .stage { justify-content: flex-start; padding-block: 0.5rem 0; }
+}
 @media (min-width: 48rem) and (max-width: 63.99rem) { .browser { --card-w: 52vw; } }
 
 /* ---------- Toolbar ---------- */
@@ -38,7 +45,7 @@
 .option:has(input:checked) { color: var(--ink); }
 .option:has(input:checked)::after { transform: scaleX(1); }
 .option:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-.count { font: 400 0.8125rem/1 var(--font-jetbrains); color: var(--muted); }
+.count { font: 400 0.875rem/1 var(--font-jetbrains); color: var(--muted); }
 
 /* ---------- Filtering (works with or without JavaScript) ---------- */
 .browser:has([data-filter-input="freelance"]:checked) .card:not([data-group="freelance"]),
@@ -90,7 +97,8 @@
 .browser[data-enhanced] .caption { opacity: max(0, calc(1 - var(--off, 0) * 1.8)); transition: none; text-align: center; justify-items: center; padding-inline: 0.5rem; }
 .browser[data-enhanced] .line { max-width: 40ch; }
 .browser[data-enhanced] .ghost { mix-blend-mode: multiply; }
-@media (prefers-color-scheme: dark) { .browser[data-enhanced] .ghost { mix-blend-mode: screen; } }
+/* Only enhanced (JavaScript) cards have plates, so the attribute the head script writes is always there. */
+:global(:root[data-theme="dark"]) .browser[data-enhanced] .ghost { mix-blend-mode: screen; }
 /* Crop marks around the centre card: they stay still while the strip moves under them. */
 .browser[data-enhanced] .marks {
   display: block; position: absolute; z-index: 200; pointer-events: none;

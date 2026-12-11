@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatSeasons } from "@/content/seasons";
 import type { Locale } from "@/content/types";
-import { useScrollScene, useWide } from "@/components/motion/motion";
+import { headerOffset, useScrollScene, useWide } from "@/components/motion/motion";
 import { OrderJourney } from "@/components/visuals/order-journey";
 import { CabinetStory } from "@/components/visuals/cabinet-story";
 import { SeasonSelector } from "@/components/season-selector";
@@ -95,7 +95,7 @@ export function ProjectsRail({ panels, works, locale, strings }: { panels: RailP
       if (head) tl.to(head, { x: () => rest(), duration }, "<");
     }
     const trigger = ScrollTrigger.create({
-      trigger: el, animation: tl, pin: true, scrub: 0.7, start: "top top", invalidateOnRefresh: true, anticipatePin: 1,
+      trigger: el, animation: tl, pin: true, scrub: 0.7, start: () => `top ${headerOffset()}px`, invalidateOnRefresh: true, anticipatePin: 1,
       end: () => "+=" + tl.duration() * UNIT * window.innerHeight,
       onUpdate: (self) => progress?.style.setProperty("--progress", self.progress.toFixed(4)),
     });

@@ -23,6 +23,14 @@ export function loadMotion(): Promise<Motion> {
   return loading;
 }
 
+/** Height of the compact fixed header in px (--header-h): pinned scenes start below it. */
+export function headerOffset(): number {
+  const root = document.documentElement;
+  const value = getComputedStyle(root).getPropertyValue("--header-h").trim();
+  const rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+  return value.endsWith("rem") ? parseFloat(value) * rem : parseFloat(value) || 0;
+}
+
 const REDUCE = "(prefers-reduced-motion: reduce)";
 /** Desktop layout with a precise pointer: the only place where a section may be pinned horizontally. */
 export const WIDE = "(min-width: 64rem) and (pointer: fine)";

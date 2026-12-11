@@ -2,7 +2,7 @@
    then the other work as a swipeable row. [data-pinned] (desktop scene): one row of full-screen panels that
    the scroll moves sideways while the section is held. */
 .rail { position: relative; margin-top: var(--section-gap); outline: none; }
-.title { max-width: var(--max); margin: 0 auto clamp(2.5rem, 6vw, 4rem); padding: 0 var(--gutter); font-size: clamp(2.25rem, 5vw, 4.5rem); }
+.title { max-width: var(--max); margin: 0 auto clamp(2.5rem, 6vw, 4rem); padding: 0 var(--gutter); font-size: clamp(2.75rem, max(5vw, min(11.5vw, 3.75rem)), 4.5rem); }
 
 .track { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(5rem, 12vw, 8rem); }
 .track > * { min-width: 0; }
@@ -18,7 +18,8 @@
 .meta { color: var(--muted); font: 400 0.9375rem/1.4 var(--font-jetbrains); }
 .panelTitle { margin: 0.75rem 0 0; font-size: clamp(2.25rem, 4.4vw, 4.25rem); line-height: 0.98; }
 .subtitle { margin-top: 0.75rem !important; font: 500 clamp(1.25rem, 1.9vw, 1.625rem)/1.2 var(--font-host); letter-spacing: -0.02em; max-width: 26ch; }
-.panelTitle a { text-decoration: none; }
+/* The title is a link: padded to a 44 px target, with the padding taken back so the layout does not move. */
+.panelTitle a { display: inline-block; padding-block: 0.2em; margin-block: -0.2em; text-decoration: none; }
 .panelTitle a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 .summary { margin-top: 1.25rem !important; max-width: 46ch; color: var(--muted); font-size: 1.0625rem; line-height: 1.55;
   display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
@@ -57,12 +58,12 @@
 .progress { display: none; }
 
 /* ---------- Desktop scene: held and moved sideways ---------- */
-.rail[data-pinned] { height: 100svh; overflow: hidden; margin-top: var(--section-gap); }
+.rail[data-pinned] { height: calc(100svh - var(--header-h)); overflow: hidden; margin-top: var(--section-gap); }
 .rail[data-pinned] .title { position: absolute; top: clamp(1.5rem, 4vh, 2.5rem); left: 0; right: 0; z-index: 1; margin-bottom: 0; font-size: 1.125rem; letter-spacing: -0.01em; }
 .rail[data-pinned] .viewport { height: 100%; }
 .rail[data-pinned] .track { display: flex; gap: 0; height: 100%; width: max-content; will-change: transform; }
 .rail[data-pinned] .panel { width: 100vw; height: 100%; display: grid; align-items: center; padding-block: 5rem 4rem; }
-.rail[data-pinned] .visual { max-height: calc(100svh - 10rem); }
+.rail[data-pinned] .visual { max-height: calc(100svh - var(--header-h) - 10rem); }
 .rail[data-pinned] .others {
   width: auto; max-width: none; margin: 0; height: 100%; display: grid; grid-template-columns: minmax(13rem, 17rem) auto; align-items: center;
   padding: 5rem var(--gutter) 4rem clamp(3rem, 8vw, 8rem);

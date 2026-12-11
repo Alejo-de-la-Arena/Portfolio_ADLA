@@ -10,30 +10,38 @@
    red correction mark, used the way an engineer marks up a drawing: dimension lines, leader lines, crop marks
    and the current state. It never fills a block. Host Grotesk is the voice, Commissioner is for reading,
    JetBrains Mono only carries data. */
+/* Every colour is written once for both themes with light-dark(): the theme only sets color-scheme. Without
+   JavaScript, color-scheme: light dark follows the system; the head script (lib/theme.ts) writes data-theme
+   before the first paint, from the visitor's choice or the system. Dark mode is not an inversion: pure black,
+   its own greys and a lighter red that keeps the contrast. */
 :root {
-  --paper: #FFFFFF; --ink: #000000;
-  /* Secondary text (6.7:1). --faint is for large type before it is revealed and for 3:1 rules (3.4:1). */
-  --muted: #5C5C5C; --faint: #8C8C8C; --rule: #E4E4E4;
-  /* Red correction mark: 5.25:1 on white, so it may carry text. */
-  --accent: #D0281A; --on-accent: #FFFFFF;
+  color-scheme: light dark;
+  --paper: light-dark(#FFFFFF, #000000); --ink: light-dark(#000000, #FFFFFF);
+  /* Secondary text (6.7:1 / 8.3:1). --faint is for large type before it is revealed and for 3:1 rules. */
+  --muted: light-dark(#5C5C5C, #A3A3A3); --faint: light-dark(#8C8C8C, #737373); --rule: light-dark(#E4E4E4, #262626);
+  /* Red correction mark: 5.25:1 on white and 6.9:1 on black, so it may carry text in both themes. */
+  --accent: light-dark(#D0281A, #FF5C47); --on-accent: light-dark(#FFFFFF, #000000);
+  /* A second paper, for the project sheet: the accent still reaches AA on it (4.68:1 / 5.92:1). */
+  --sheet: light-dark(#F1F2F2, #161616);
   --gutter: clamp(1.25rem, 4vw, 3.5rem); --max: 96rem;
   --measure: 66ch;
+  /* Fixed header: full height at the top of the page, compact once scrolled. Sticky stages, pinned scenes and
+     anchors sit below the compact one. */
+  --header-full: 4.5rem; --header-h: 3.5rem;
   --body-size: 1.1875rem; --body-leading: 1.62;
   --section-gap: clamp(6rem, 14vw, 12rem);
   /* Motion: answers a scroll or an action, settles without overshoot. */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --quick: 180ms; --settle: 480ms;
   /* Names from direction B still read by a few modules (CV, older visuals). */
   --bg: var(--paper); --signal: var(--accent); --field: var(--accent);
-  color-scheme: light dark;
-  scroll-padding-top: 1.5rem;
+  scroll-padding-top: calc(var(--header-h) + 1.25rem);
 }
-@media (prefers-color-scheme: dark) {
-  :root { --paper: #000000; --ink: #FFFFFF; --muted: #A3A3A3; --faint: #737373; --rule: #262626; --accent: #FF5C47; --on-accent: #000000; }
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; background: var(--paper); color: var(--ink);
+  margin: 0; padding-top: var(--header-full); background: var(--paper); color: var(--ink);
   font-family: var(--font-commissioner); font-size: var(--body-size); line-height: var(--body-leading);
   font-optical-sizing: auto; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
@@ -62,24 +70,83 @@ a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 2px; 
   display: inline-flex; align-items: center; min-height: 3rem; font: 500 1rem/1 var(--font-host); letter-spacing: -0.01em;
 }
 
-/* Site header: the name on the left is the way home; the sections and the language on the right. */
+/* Site header: fixed, on the theme's own paper, never glass. The name on the left is the way home; the sections,
+   the languages and the theme switch on the right. Scrolled, it gets compact and a hairline marks its edge;
+   changing its height never moves the page, because the page keeps the full height as padding. */
 .site-header {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap;
-  max-width: var(--max); margin: 0 auto; padding: 1.25rem var(--gutter);
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem;
+  height: var(--header-full); padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+  background: var(--paper); border-bottom: 1px solid transparent;
   font: 500 1rem/1 var(--font-host); letter-spacing: -0.01em;
+  transition: height var(--settle) var(--ease-out), border-color var(--settle) var(--ease-out);
 }
+.site-header[data-compact] { height: var(--header-h); border-bottom-color: var(--rule); }
 .site-header a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
-.site-brand { font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.025em; }
-.site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.75rem; }
+.site-brand { font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.025em; white-space: nowrap; }
+.site-tools { display: flex; align-items: center; gap: 0.25rem 1.75rem; }
+.site-links { display: flex; align-items: center; gap: 0 1.75rem; }
+/* The menu is a popover: hidden on phones until opened (the browser's rule), a plain row from tablets up. */
 /* Current section: a short red rule under the word, the same mark the site uses for "this one". */
-.site-header nav a { position: relative; }
-.site-header nav a::after {
+.site-links a { position: relative; }
+.site-links a::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0.45rem; height: 2px; background: var(--accent);
   transform: scaleX(0); transform-origin: left; transition: transform var(--settle) var(--ease-out);
 }
-.site-header nav a[aria-current]::after, .site-header nav a:hover::after { transform: scaleX(1); }
-.site-header .languages { display: flex; gap: 0.75rem; color: var(--muted); }
-.site-header .languages a[aria-current] { color: var(--ink); }
+.site-links a[aria-current]::after, .site-links a:hover::after { transform: scaleX(1); }
+.site-header .languages { display: flex; gap: 0.25rem; color: var(--muted); }
+.site-header .languages a { min-width: 2.75rem; justify-content: center; }
+.site-header .languages a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.menu-button, .menu-close, .menu-foot { display: none; }
+
+/* Theme switch: a half-inked disc. Which half is inked follows data-theme in CSS, so it is right before
+   hydration. */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; min-width: 2.75rem; min-height: 2.75rem;
+  padding: 0; border: 0; border-radius: 999px; background: none; color: var(--ink); font: inherit; cursor: pointer;
+}
+.theme-icon { flex: none; transition: rotate var(--settle) var(--ease-out); }
+.theme-ink { transform-origin: 12px 12px; }
+:root[data-theme="dark"] .theme-icon { rotate: 180deg; }
+.theme-toggle:hover .theme-icon { color: var(--accent); }
+
+/* Phones: the bar keeps the name, the theme switch and «Menú»; the menu is a sheet on the bottom edge. */
+@media (max-width: 47.99rem) {
+  :root { --header-full: 3.75rem; --header-h: 3.25rem; }
+  .site-tools { gap: 0.5rem; }
+  .menu-button {
+    display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid var(--ink); border-radius: 999px;
+    background: none; color: var(--ink); font: 500 1rem/1 var(--font-host); cursor: pointer;
+  }
+  .site-menu:popover-open { display: flex; }
+  .site-menu {
+    position: fixed; inset: auto 0 0; width: auto; max-width: none; height: auto; max-height: 88svh; margin: 0; overflow: auto;
+    flex-direction: column; align-items: stretch; gap: 1.5rem;
+    padding: 1.75rem var(--gutter) max(1.25rem, env(safe-area-inset-bottom));
+    background: var(--paper); color: var(--ink); border: 0; border-top: 1px solid var(--ink);
+  }
+  .site-menu::backdrop { background: color-mix(in srgb, #000 45%, transparent); }
+  .site-links { flex-direction: column; align-items: stretch; gap: 0; }
+  .site-links a { min-height: 3.5rem; border-bottom: 1px solid var(--rule); font: 600 1.875rem/1 var(--font-host); letter-spacing: -0.035em; }
+  .site-links a::after { right: auto; width: 2.5rem; bottom: 0.6rem; }
+  .site-menu .languages { gap: 0.5rem; margin-left: -0.75rem; font-size: 1.125rem; }
+  .site-menu .languages a { min-height: 3rem; min-width: 3rem; }
+  .menu-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 0.5rem; }
+  .menu-theme { min-height: 3rem; padding-right: 0.25rem; font: 500 1.0625rem/1.2 var(--font-host); text-align: left; }
+  .menu-close {
+    display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.4rem; border: 0; border-radius: 999px;
+    background: var(--ink); color: var(--paper); font: 500 1rem/1 var(--font-host); cursor: pointer;
+  }
+  .site-menu:popover-open { animation: sheet-up var(--settle) var(--ease-out); }
+}
+@keyframes sheet-up { from { translate: 0 100%; } }
+/* From tablets up the menu is simply the row in the bar: always shown, whatever its popover state. */
+@media (min-width: 48rem) {
+  .site-menu, .site-menu:not(:popover-open) {
+    display: flex; align-items: center; gap: 0 1.75rem; position: static; inset: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible;
+    width: auto; height: auto;
+  }
+}
 @media print { .site-header, .site-footer { display: none; } }
 
 .site-footer {
@@ -109,6 +176,11 @@ html.lenis, html.lenis body { height: auto; }
 /* Page transitions (React <ViewTransition>, docs/decisiones-next.md). The old page leaves fast, the new one
    rises a little; the project's title and frame travel from the home panel to the case study header. */
 .site-header { view-transition-name: site-header; }
+/* Changing the theme: the new page comes down over the old one like a sheet from the press, header included. */
+html:active-view-transition-type(theme) .site-header { view-transition-name: none; }
+html:active-view-transition-type(theme)::view-transition-old(root) { animation: none; }
+html:active-view-transition-type(theme)::view-transition-new(root) { animation: theme-wipe 560ms var(--ease-out) both; }
+@keyframes theme-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 ::view-transition-old(.page) { animation: page-out 160ms ease-in both; }
 ::view-transition-new(.page) { animation: page-in var(--settle) var(--ease-out) 60ms both; }
 @keyframes page-out { to { opacity: 0; } }

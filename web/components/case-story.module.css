@@ -3,4 +3,4 @@
 .visual { width: 100%; max-width: 64rem; margin-inline: auto; }
 /* Held: one third of a screen of scroll per stage. */
 .story[data-story] { height: calc(100svh + var(--stages) * 34svh); }
-.story[data-story] .sticky { position: sticky; top: 0; min-height: 100svh; display: grid; align-content: center; padding-block: 2rem; }
+.story[data-story] .sticky { position: sticky; top: var(--header-h); min-height: calc(100svh - var(--header-h)); display: grid; align-content: center; padding-block: 2rem; }
