@@ -135,3 +135,14 @@ export const visualUi = {
   storyDescription: { es: "De medidas a mueble, en cuatro pasos: las medidas de un bajo mesada ({w} de ancho, {h} de alto y {d} de profundidad); su plano frontal con las cotas; el mismo mueble en vista isométrica, calculada con la proyección del sitio del cliente; y una cocina terminada del taller.", en: "From measurements to cabinet, in four steps: the measurements of a base cabinet ({w} wide, {h} high and {d} deep); its front plan with the dimensions; the same cabinet in isometric view, computed with the projection from the client's site; and a finished kitchen from the workshop." },
   paper: { es: "papel", en: "paper" },
 } satisfies Record<string, Text>;
+
+/** Header: theme switch and the phone menu. The switch is named by the theme it changes to. */
+export const themeUi = {
+  toggle: { es: "Cambiar tema", en: "Switch theme" },
+  toDark: { es: "Cambiar a tema oscuro", en: "Switch to dark theme" },
+  toLight: { es: "Cambiar a tema claro", en: "Switch to light theme" },
+  darkOn: { es: "Tema oscuro activado", en: "Dark theme on" },
+  lightOn: { es: "Tema claro activado", en: "Light theme on" },
+  menu: { es: "Menú", en: "Menu" },
+  closeMenu: { es: "Cerrar", en: "Close" },
+} satisfies Record<string, Text>;

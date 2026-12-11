@@ -2,15 +2,14 @@
    a cool grey sheet. Phones and tablets: the main image, the sheet, then the gallery in one column.
    The project's colour only paints its name (AA on the sheet in both modes, see content/work.ts). */
 .project {
-  --sheet: #F1F2F2;
-  --name: var(--project);
+  /* Project colour on the sheet, the light or dark version: each passes AA on its own sheet (work.test.ts). */
+  --name: light-dark(var(--project), var(--project-dark));
   /* Callouts on Solution's annotated screenshots (components/annotated-image). */
   --an-ink: var(--ink); --an-muted: var(--muted); --an-rule: var(--ink); --an-surface: var(--paper);
   --an-accent: var(--accent); --an-on-accent: var(--on-accent); --an-leader: var(--ink); --an-halo: var(--paper);
   --an-outline: 2px; --an-legend-size: 1rem;
   display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "panel" "flow";
 }
-@media (prefers-color-scheme: dark) { .project { --sheet: #161616; --name: var(--project-dark); } }
 @media (min-width: 64rem) {
   .project { grid-template-columns: minmax(0, 65fr) minmax(0, 35fr); grid-template-areas: "hero panel" "flow panel"; grid-template-rows: auto 1fr; }
 }
@@ -20,7 +19,7 @@
 .panelInner { display: grid; align-content: start; gap: 1.25rem; padding: clamp(1.5rem, 5vw, 2.5rem) var(--gutter) 2.5rem; }
 @media (min-width: 64rem) {
   .panelInner {
-    position: sticky; top: 0; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+    position: sticky; top: var(--header-h); max-height: calc(100dvh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
     padding: 2rem clamp(1.75rem, 3vw, 3rem) 2.5rem;
   }
 }
@@ -103,8 +102,7 @@
 .next { margin-top: clamp(5rem, 10vw, 9rem); padding-top: 1.25rem; border-top: 1px solid var(--ink); }
 .nextLabel { margin: 0 0 1rem; color: var(--muted); font: 500 1rem/1.4 var(--font-host); letter-spacing: -0.01em; }
 .nextLink { display: grid; gap: 0.5rem; text-decoration: none; }
-.nextName { color: var(--next); font: 600 clamp(2.5rem, 6vw, 5.5rem)/0.92 var(--font-host); letter-spacing: -0.05em; }
-@media (prefers-color-scheme: dark) { .nextName { color: var(--next-dark); } }
+.nextName { color: light-dark(var(--next), var(--next-dark)); font: 600 clamp(2.5rem, 6vw, 5.5rem)/0.92 var(--font-host); letter-spacing: -0.05em; }
 .nextLine { color: var(--muted); font-size: 1rem; }
 .nextMedia { display: block; margin-top: 1.25rem; overflow: clip; border: 1px solid var(--rule); }
 .nextImage { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }

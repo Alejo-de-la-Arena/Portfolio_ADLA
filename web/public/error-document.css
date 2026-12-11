@@ -3,8 +3,11 @@
    correction accent only on the link and the focus ring. Fonts come from public/fonts, the same files as the site. */
 @font-face { font-family: "Host Grotesk"; src: url("/fonts/host-grotesk-latin.woff2") format("woff2"); font-weight: 300 800; font-style: normal; font-display: swap; }
 @font-face { font-family: "Commissioner"; src: url("/fonts/commissioner-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
-:root { color-scheme: light dark; --bg: #FFFFFF; --ink: #000000; --muted: #5C5C5C; --accent: #D0281A; }
-@media (prefers-color-scheme: dark) { :root { --bg: #000000; --ink: #FFFFFF; --muted: #A3A3A3; --accent: #FF5C47; } }
+/* Same tokens and theme switch as the site (globals.css, lib/theme.ts): light-dark() follows color-scheme, which
+   the head script sets from the visitor's stored choice. */
+:root { color-scheme: light dark; --bg: light-dark(#FFFFFF, #000000); --ink: light-dark(#000000, #FFFFFF); --muted: light-dark(#5C5C5C, #A3A3A3); --accent: light-dark(#D0281A, #FF5C47); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Commissioner", sans-serif; font-size: 1.1875rem; line-height: 1.6; }
 main { padding: clamp(2rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem) 4rem; max-width: 72rem; }
 main::before {

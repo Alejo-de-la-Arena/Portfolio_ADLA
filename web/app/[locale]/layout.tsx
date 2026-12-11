@@ -9,6 +9,7 @@ import { LocaleProvider } from "@/components/locale-context";
 import { SiteNav } from "@/components/site-nav";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { VercelAnalytics } from "@/components/analytics";
+import { themeScript } from "@/lib/theme";
 import "../globals.css";
 
 export const ensureStatic = "navigation";
@@ -16,9 +17,13 @@ export const metadata = { metadataBase };
 export function generateStaticParams() { return locales.map((locale) => ({ locale })); }
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const locale = requireLocale((await params).locale);
-  return <html lang={locale} className={`${displayFont.variable} ${textFont.variable} ${codeFont.variable}`}><body>
+  // The head script sets data-theme before the first paint (lib/theme.ts), so <html> differs from the server
+  // render by that attribute alone: suppressHydrationWarning covers only this element, not its children.
+  return <html lang={locale} className={`${displayFont.variable} ${textFont.variable} ${codeFont.variable}`} suppressHydrationWarning>
+    <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
+    <body id="top">
     <LocaleProvider locale={locale}>
-      <header id="top" className="site-header"><SiteNav locale={locale} /></header>
+      <header className="site-header"><SiteNav locale={locale} /></header>
       {/* Route changes crossfade the page (globals.css, .page); the header stays put. */}
       <ViewTransition default="page"><main>{children}</main></ViewTransition>
       <footer className="site-footer">

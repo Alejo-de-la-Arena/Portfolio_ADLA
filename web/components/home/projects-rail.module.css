@@ -57,12 +57,12 @@
 .progress { display: none; }
 
 /* ---------- Desktop scene: held and moved sideways ---------- */
-.rail[data-pinned] { height: 100svh; overflow: hidden; margin-top: var(--section-gap); }
+.rail[data-pinned] { height: calc(100svh - var(--header-h)); overflow: hidden; margin-top: var(--section-gap); }
 .rail[data-pinned] .title { position: absolute; top: clamp(1.5rem, 4vh, 2.5rem); left: 0; right: 0; z-index: 1; margin-bottom: 0; font-size: 1.125rem; letter-spacing: -0.01em; }
 .rail[data-pinned] .viewport { height: 100%; }
 .rail[data-pinned] .track { display: flex; gap: 0; height: 100%; width: max-content; will-change: transform; }
 .rail[data-pinned] .panel { width: 100vw; height: 100%; display: grid; align-items: center; padding-block: 5rem 4rem; }
-.rail[data-pinned] .visual { max-height: calc(100svh - 10rem); }
+.rail[data-pinned] .visual { max-height: calc(100svh - var(--header-h) - 10rem); }
 .rail[data-pinned] .others {
   width: auto; max-width: none; margin: 0; height: 100%; display: grid; grid-template-columns: minmax(13rem, 17rem) auto; align-items: center;
   padding: 5rem var(--gutter) 4rem clamp(3rem, 8vw, 8rem);

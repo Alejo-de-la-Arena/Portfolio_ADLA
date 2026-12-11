@@ -37,7 +37,7 @@ for (const scheme of ["light", "dark"]) {
   let current = "";
   for (const [name, path, spot] of shots) {
     if (path !== current) {
-      await page.goto(base + path, { waitUntil: "load" });
+      await page.goto(base + path, { waitUntil: "load", timeout: 120000 });
       await page.waitForTimeout(1200);
       current = path;
     }

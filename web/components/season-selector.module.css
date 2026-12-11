@@ -81,7 +81,7 @@
 @container (min-width: 60rem) {
   .layout { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 4rem; align-items: start; }
   .canvas { margin-inline: 0; }
-  .panel { position: sticky; top: 1.5rem; }
+  .panel { position: sticky; top: calc(var(--header-h) + 1.5rem); }
 }
 
 /* Poster (home panel): a bigger card, the list beside it from medium widths. */
