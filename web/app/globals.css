@@ -23,6 +23,15 @@
   --accent: light-dark(#D0281A, #FF5C47); --on-accent: light-dark(#FFFFFF, #000000);
   /* A second paper, for the project sheet: the accent still reaches AA on it (4.68:1 / 5.92:1). */
   --sheet: light-dark(#F1F2F2, #161616);
+  /* The band: a third surface for the rhythm of the home. Black in the light theme, a lighter grey than the
+     black paper in the dark one. Text on it is white (18.9:1 / 15.7:1); the secondary grey (7.5:1 on both) and
+     the red (6.2:1 on #111, 5.1:1 on #232323) are the dark theme's colours. Checked in lib/surfaces.test.ts. */
+  --band: light-dark(#111111, #232323); --on-band: #FFFFFF;
+  --band-muted: light-dark(#A3A3A3, #B3B3B3); --band-faint: light-dark(#8C8C8C, #9A9A9A); --band-rule: light-dark(#333333, #3D3D3D);
+  --band-accent: #FF5C47;
+  /* The three surfaces under fixed names: a surface redefines --paper for what is inside it, and the scroll
+     ramp between two surfaces needs the colour of the one above. */
+  --s-paper: var(--paper); --s-sheet: var(--sheet); --s-band: var(--band);
   --gutter: clamp(1.25rem, 4vw, 3.5rem); --max: 96rem;
   --measure: 66ch;
   /* Fixed header: full height at the top of the page, compact once scrolled. Sticky stages, pinned scenes and
@@ -215,3 +224,40 @@ html:active-view-transition-type(theme)::view-transition-new(root) { animation: 
 }
 @keyframes vt-fade-out { to { opacity: 0; } }
 @keyframes vt-fade-in { from { opacity: 0; } }
+
+/* ---------- Surfaces of the home (components/home/surface.tsx) ---------- */
+/* A surface is a full-width band of the page. flow-root keeps the first section's top margin inside it. Its
+   tone rewrites the tokens its content reads, and sets color explicitly: text must not inherit the body's ink. */
+.surface { display: flow-root; background-color: var(--surface, var(--paper)); color: var(--ink); }
+.surface[data-tone="sheet"] { --surface: var(--s-sheet); --paper: var(--s-sheet); }
+.surface[data-tone="band"] {
+  --surface: var(--s-band); --paper: var(--s-band); --ink: var(--on-band); --muted: var(--band-muted); --faint: var(--band-faint);
+  --rule: var(--band-rule); --accent: var(--band-accent); --on-accent: #000000;
+}
+/* Room after a surface that is not paper, or before one: a coloured band never ends at its last line of text. */
+.surface[data-tone="sheet"], .surface[data-tone="band"], .surface:has(+ .surface:not([data-tone="paper"])) { padding-bottom: var(--section-gap); }
+.surface[data-from="paper"] { --from: var(--s-paper); }
+.surface[data-from="sheet"] { --from: var(--s-sheet); }
+.surface[data-from="band"] { --from: var(--s-band); }
+/* The change of surface is tied to the scroll: while the first stretch of a surface (its top margin, where there is no text yet) rises into view, its background goes from the colour above to its own. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .surface[data-from] { animation: surface-ramp linear both; animation-timeline: view(); animation-range: entry 0px entry var(--section-gap); }
+  }
+}
+@keyframes surface-ramp { from { background-color: var(--from); } }
+
+/* ---------- Depth: layers at different speeds ---------- */
+/* data-parallax="title | mark": two speeds, tied to the element crossing the screen. Titles run a little
+   faster than the page and annotated blocks (a principle with its red rule) a little less, so the layers
+   separate while they cross. The hero's portrait has its own (hero.module.css) and the projects are pinned, so
+   they stay out of this. Transform only; half as far on phones; still with reduced motion or no support. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-parallax] { animation: parallax linear both; animation-timeline: view(); animation-range: cover; --k: 0.5; }
+    @media (min-width: 48rem) { [data-parallax] { --k: 1; } }
+    [data-parallax="title"] { --y: 1.75rem; }
+    [data-parallax="mark"] { --y: 1rem; }
+  }
+}
+@keyframes parallax { from { translate: 0 calc(var(--y) * var(--k)); } to { translate: 0 calc(var(--y) * var(--k) * -1); } }

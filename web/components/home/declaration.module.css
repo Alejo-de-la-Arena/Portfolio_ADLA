@@ -20,6 +20,13 @@
 @media (min-width: 64rem) { .statement { font-size: clamp(3.75rem, 5.6vw, 6.5rem); } }
 /* Each line steps right by its indent: the sentence is drawn on a grid of four columns. */
 .line { display: block; padding-left: calc(var(--indent) * clamp(0.9rem, 6vw, 6.5rem)); }
+/* The correction mark: a red rule under the last line, drawn once the sentence is read (--draw goes 0 to 1 at the
+   end of the scroll; drawn in full when still). A line, never a fill. */
+.line:last-child { position: relative; width: fit-content; }
+.line:last-child::after {
+  content: ""; position: absolute; left: calc(var(--indent) * clamp(0.9rem, 6vw, 6.5rem)); right: 0; bottom: -0.04em; height: 0.07em; min-height: 3px;
+  background: var(--accent); transform: scaleX(var(--draw, 1)); transform-origin: left;
+}
 .word { display: inline-block; margin-right: 0.24em; will-change: opacity, transform; }
 .word:last-child { margin-right: 0; }
 
