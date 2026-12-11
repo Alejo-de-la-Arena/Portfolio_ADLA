@@ -1,5 +1,5 @@
 .contact { max-width: var(--max); margin: var(--section-gap) auto 0; padding: 0 var(--gutter); outline: none; container-type: inline-size; }
-.title { margin: 0; font-size: clamp(2.25rem, 5vw, 4.5rem); }
+.title { margin: 0; font-size: clamp(2.75rem, max(5vw, min(11.5vw, 3.75rem)), 4.5rem); }
 .lead { margin: 1rem 0 0; color: var(--muted); max-width: 44ch; }
 .emailRow { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: clamp(2rem, 5vw, 3.5rem); }
 /* The address is the headline: sized in container units so it fits the column on one line. */

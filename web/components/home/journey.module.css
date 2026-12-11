@@ -1,6 +1,6 @@
 /* Path. Wide screens: a large rolling year on the left, the chapters on the right along a rule. */
 .journey { max-width: var(--max); margin: var(--section-gap) auto 0; padding: 0 var(--gutter); }
-.title { margin: 0 0 clamp(2.5rem, 6vw, 5rem); font-size: clamp(2.25rem, 5vw, 4.5rem); }
+.title { margin: 0 0 clamp(2.5rem, 6vw, 5rem); font-size: clamp(2.75rem, max(5vw, min(11.5vw, 3.75rem)), 4.5rem); }
 
 .body { display: grid; gap: 2rem; }
 .years { display: none; }
@@ -32,6 +32,8 @@
 .items { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
 .item p { margin: 0; }
 .itemTitle { font: 500 1.25rem/1.25 var(--font-host); letter-spacing: -0.02em; }
+/* A case study named in the path is a link: padded to a 44 px target without moving the lines around it. */
+.itemTitle a { display: inline-block; padding-block: 0.6rem; margin-block: -0.6rem; }
 .tag { color: var(--muted); font-weight: 400; }
 .meta { margin-top: 0.25rem !important; color: var(--muted); font: 400 0.9375rem/1.4 var(--font-jetbrains); }
 .line { margin-top: 0.5rem !important; max-width: 52ch; }

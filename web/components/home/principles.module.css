@@ -1,5 +1,5 @@
 .principles { max-width: var(--max); margin: var(--section-gap) auto 0; padding: 0 var(--gutter); }
-.title { margin: 0 0 clamp(2.5rem, 6vw, 4rem); font-size: clamp(2.25rem, 5vw, 4.5rem); }
+.title { margin: 0 0 clamp(2.5rem, 6vw, 4rem); font-size: clamp(2.75rem, max(5vw, min(11.5vw, 3.75rem)), 4.5rem); }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2.5rem, 5vw, 3rem); }
 @media (min-width: 56rem) { .list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem); } }
 .item { padding-top: 1.25rem; border-top: 1px solid var(--ink); }

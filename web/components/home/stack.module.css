@@ -1,5 +1,5 @@
 .stack { max-width: var(--max); margin: var(--section-gap) auto 0; padding: 0 var(--gutter); }
-.title { margin: 0 0 clamp(2.5rem, 6vw, 4rem); font-size: clamp(2.25rem, 5vw, 4.5rem); }
+.title { margin: 0 0 clamp(2.5rem, 6vw, 4rem); font-size: clamp(2.75rem, max(5vw, min(11.5vw, 3.75rem)), 4.5rem); }
 .groups { margin: 0; display: grid; }
 .group { display: grid; gap: 0.5rem 2rem; padding: clamp(1.25rem, 2.5vw, 1.75rem) 0; border-top: 1px solid var(--rule); }
 .group:last-child { border-bottom: 1px solid var(--rule); }
