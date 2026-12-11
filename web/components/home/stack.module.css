@@ -1,13 +1,52 @@
 .stack { max-width: var(--max); margin: var(--section-gap) auto 0; padding: 0 var(--gutter); }
 .title { margin: 0 0 clamp(2.5rem, 6vw, 4rem); font-size: clamp(2.75rem, max(5vw, min(11.5vw, 3.75rem)), 4.5rem); }
-.groups { margin: 0; display: grid; }
-.group { display: grid; gap: 0.5rem 2rem; padding: clamp(1.25rem, 2.5vw, 1.75rem) 0; border-top: 1px solid var(--rule); }
-.group:last-child { border-bottom: 1px solid var(--rule); }
-@media (min-width: 48rem) { .group { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: baseline; } }
-.label { color: var(--muted); font: 500 1.125rem/1.3 var(--font-host); letter-spacing: -0.01em; }
-.items { margin: 0; }
-/* The names flow as one line of text, separated by a thin slash. */
-.items ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.15em 0;
-  font: 500 clamp(1.375rem, 2.6vw, 2.125rem)/1.2 var(--font-host); letter-spacing: -0.025em; }
-.items li:not(:last-child)::after { content: "/"; margin: 0 0.4em; color: var(--faint); font-weight: 300; }
-.note { color: var(--muted); font-size: 0.6em; font-weight: 400; letter-spacing: 0; }
+.layout { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+@media (min-width: 64rem) { .layout { grid-template-columns: minmax(0, 8fr) minmax(14rem, 3.4fr); align-items: start; } }
+
+/* Three bands of weight: every day, also, learning. Each is a ruled block with its name in the margin. */
+.main { display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); min-width: 0; }
+.block { display: grid; gap: 0.5rem 2rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); min-width: 0; }
+.blockTitle { margin: 0; color: var(--muted); font: 500 1.125rem/1.3 var(--font-host); letter-spacing: -0.01em; }
+.group { display: grid; gap: 0.25rem; }
+.groupLabel { margin: 1.25rem 0 0; color: var(--muted); font: 400 0.9375rem/1.3 var(--font-host); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; }
+
+/* A row: the technology (button) and its evidence. */
+.row { display: grid; gap: 0.15rem 2rem; align-items: center; padding: 0.55rem 0; border-top: 1px solid var(--rule); transition: opacity 160ms var(--ease-out); }
+.row:first-child { border-top: 0; }
+@media (min-width: 48rem) { .row { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
+.name { display: inline-flex; align-items: center; gap: 0.6em; justify-self: start; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink);
+  font: 500 1.25rem/1.2 var(--font-host); letter-spacing: -0.02em; text-align: left; cursor: pointer; }
+.row[data-level="daily"] .name { font-size: clamp(1.625rem, 2.5vw, 2.125rem); font-weight: 600; letter-spacing: -0.035em; }
+.row[data-level="learning"] .name { color: var(--muted); font-size: clamp(1.5rem, 2.6vw, 2.125rem); }
+/* One colour, the text's: a mark helps to recognise the name, it is never a row on its own. */
+.mark { flex: none; width: 0.8em; height: 0.8em; fill: currentColor; }
+.row[data-level="also"] .mark { width: 1em; height: 1em; }
+.name:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.name[aria-pressed="true"] span { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+
+.evidence { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 1rem; min-width: 0; }
+.since { font: 400 0.9375rem/1.4 var(--font-jetbrains); color: var(--ink); font-variant-numeric: tabular-nums; }
+.uses { color: var(--muted); font: 400 0.9375rem/1.4 var(--font-host); }
+.more { color: var(--faint); }
+
+/* The index of projects: beside the list on a wide screen, held in view while the list scrolls. */
+.index { display: none; }
+@media (min-width: 64rem) {
+  .index { display: block; position: sticky; top: calc(var(--header-h) + 1.5rem); padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+}
+.indexTitle { margin: 0; color: var(--muted); font: 500 1.125rem/1.3 var(--font-host); }
+.hint { margin: 0.35rem 0 1rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; max-width: 30ch; }
+.indexList { list-style: none; margin: 0; padding: 0; }
+.project { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; min-height: 2.25rem; padding: 0.2rem 0; color: var(--ink); text-decoration: none; font: 500 1rem/1.3 var(--font-host); }
+.project span:first-child { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 0.2em; transition: text-decoration-color 160ms var(--ease-out); }
+.year { color: var(--muted); font: 400 0.875rem/1 var(--font-jetbrains); font-variant-numeric: tabular-nums; }
+.project:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The cross. While something is marked, what is not part of it steps back to the faint tone (AA on the band);
+   what is marked gets the red underline. */
+.layout[data-hl] .row:not([data-hit]) .name, .layout[data-hl] .row:not([data-hit]) .since, .layout[data-hl] .row:not([data-hit]) .uses,
+.layout[data-hl] .project:not([data-hit]) { color: var(--faint); }
+.layout[data-hl] .row:not([data-hit]) .more { color: var(--faint); }
+.project[data-hit] span:first-child { text-decoration-color: var(--accent); }
+.row[data-hit] .name span { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
