@@ -147,6 +147,19 @@ export const journey: readonly JourneyChapter[] = [
   },
 ];
 
+/** Interface strings of the projects section: the call to see each system running and its dialog. */
+export const projectUi = {
+  watch: t("Ver el sistema en funcionamiento", "See the system running"),
+  running: t("el sistema en funcionamiento", "the system running"),
+  close: t("Cerrar", "Close"),
+  play: t("Reproducir", "Play"),
+  pause: t("Pausar", "Pause"),
+  replay: t("Volver a empezar", "Start over"),
+  stage: t("Etapa", "Stage"),
+  of: t("de", "of"),
+  progress: t("Avance del recorrido", "Walkthrough progress"),
+} as const;
+
 /** Interface strings of the path's scroll scene. */
 export const journeyUi = {
   stackSoFar: t("Stack hasta acá", "Stack so far"),
