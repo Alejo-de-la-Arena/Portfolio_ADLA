@@ -84,6 +84,14 @@ a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 2px; 
 .site-header[data-compact] { height: var(--header-h); border-bottom-color: var(--rule); }
 .site-header a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
 .site-brand { font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.025em; white-space: nowrap; }
+/* Name and monogram share one cell, so the link keeps the name's width and nothing moves when they swap. On the
+   home (data-home on the link) the monogram shows while the hero's title is on screen; elsewhere the name always shows. */
+.site-header .site-brand { display: inline-grid; align-items: center; }
+.site-brand > * { grid-area: 1 / 1; transition: opacity var(--settle) var(--ease-out), translate var(--settle) var(--ease-out); }
+.site-brand .brand-mono { opacity: 0; translate: 0 0.4em; }
+.site-brand[data-home]:not([data-name]) .brand-full { opacity: 0; translate: 0 -0.4em; }
+.site-brand[data-home]:not([data-name]) .brand-mono { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .site-brand > * { transition: none; } }
 .site-tools { display: flex; align-items: center; gap: 0.25rem 1.75rem; }
 .site-links { display: flex; align-items: center; gap: 0 1.75rem; }
 /* The menu is a popover: hidden on phones until opened (the browser's rule), a plain row from tablets up. */

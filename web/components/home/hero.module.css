@@ -1,6 +1,8 @@
 /* Hero (direction v2). Two columns on wide screens: the text on a reading measure, the annotated portrait. */
+/* Full-width wrapper: holds the grid canvas behind the content. */
+.wrap { position: relative; overflow-x: clip; color: var(--ink); }
 .hero {
-  max-width: var(--max); margin: 0 auto; padding: clamp(2rem, 6vw, 5rem) var(--gutter) 0;
+  position: relative; max-width: var(--max); margin: 0 auto; padding: clamp(2rem, 6vw, 5rem) var(--gutter) 0;
   display: grid; gap: clamp(3rem, 7vw, 4rem); align-items: end;
 }
 @media (min-width: 64rem) {
@@ -75,3 +77,16 @@
 @keyframes dot { from { scale: 0; } }
 @keyframes lead { from { transform: scaleX(0); } }
 @keyframes note { from { opacity: 0; translate: -0.5rem 0; } }
+
+/* Depth on scroll: while the hero leaves, the layers fall behind the page at different rates (name, then portrait,
+   then its notes a little less than the portrait, so the leader lines stretch and relax). Transform only, tied
+   to the page scroll, in the first screen of scrolling; still when motion is reduced or unsupported. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .name, .figure, .facts { animation: depth linear both; animation-timeline: scroll(root block); animation-range: 0 100svh; }
+    .name { --drift: 3svh; }
+    .figure { --drift: 7svh; }
+    .facts { --drift: -2.5svh; }
+  }
+}
+@keyframes depth { to { translate: 0 var(--drift); } }

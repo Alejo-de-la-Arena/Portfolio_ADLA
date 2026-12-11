@@ -28,7 +28,7 @@ export function Declaration({ locale }: { locale: Locale }) {
     const mark = el.querySelector<HTMLElement>("[data-current]");
     // Phones get a flatter, smaller start, so the tipped stack never reaches the sentence above it.
     const k = window.innerWidth < 640 ? 0.55 : 1;
-    const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top 70%", end: "bottom bottom", scrub: 0.6 } });
+    const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top 60%", end: "bottom bottom", scrub: 0.6 } });
     tl.fromTo(words, { opacity: 0.14, y: "0.12em" }, { opacity: 1, y: 0, ease: "power2.out", stagger: 0.1, duration: 0.4 }, 0);
     if (scene) {
       // On the table: tipped back and turned, like the isometric of a drawing.

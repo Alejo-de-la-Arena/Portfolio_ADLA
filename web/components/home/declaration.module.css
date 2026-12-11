@@ -10,7 +10,8 @@
   .stage { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: center; gap: clamp(2rem, 4vw, 5rem); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .declaration { height: 260svh; }
+  /* 150svh, down from 260svh: the sentence now completes in about half the scroll it used to take. */
+  .declaration { height: 150svh; }
   .stage { position: sticky; top: var(--header-h); }
 }
 

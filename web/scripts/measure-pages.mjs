@@ -6,7 +6,7 @@ import { chromium } from "playwright-core";
 const [base = "http://localhost:3000", ...paths] = process.argv.slice(2);
 const profiles = {
   desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
-  mobile: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, cpu: 4,
+  mobile: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, cpu: Number(process.env.MEASURE_CPU ?? 4),
     network: { downloadThroughput: (1.6 * 1024 * 1024) / 8, uploadThroughput: (750 * 1024) / 8, latency: 150 } },
 };
 

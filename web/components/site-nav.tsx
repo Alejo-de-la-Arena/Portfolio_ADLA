@@ -35,6 +35,21 @@ export function SiteNav({ locale }: { locale: Locale }) {
     return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(frame); };
   }, []);
 
+  // On the home the hero already says the name, so the header carries the monogram until the hero's title has
+  // left the screen; then the full name takes its place. Elsewhere the full name is always shown (the brand's
+  // data-home / data-name drive the CSS). Without JavaScript the home keeps the monogram, and the link's aria-label has the name.
+  const isHome = current === "home" && pathname === home;
+  useEffect(() => {
+    const brand = document.querySelector<HTMLElement>(".site-brand");
+    const title = document.getElementById("hero-title");
+    if (!brand || !isHome || !title) return;
+    const header = brand.closest<HTMLElement>(".site-header");
+    const observer = new IntersectionObserver(([entry]) => brand.toggleAttribute("data-name", !entry.isIntersecting),
+      { rootMargin: `-${header?.getBoundingClientRect().height ?? 0}px 0px 0px 0px` });
+    observer.observe(title);
+    return () => { observer.disconnect(); brand.removeAttribute("data-name"); };
+  }, [isHome]);
+
   // A link in the phone menu navigates without reloading, so the menu closes itself.
   const close = () => {
     const menu = document.getElementById(MENU);
@@ -42,7 +57,10 @@ export function SiteNav({ locale }: { locale: Locale }) {
   };
 
   return <>
-    <Link href={home} className="site-brand">{profile.name}</Link>
+    <Link href={home} className="site-brand" aria-label={profile.name} data-home={isHome ? "" : undefined}>
+      <span className="brand-full" aria-hidden="true">{profile.name}</span>
+      <span className="brand-mono" aria-hidden="true">{profile.monogram}</span>
+    </Link>
     <div className="site-tools">
       <nav id={MENU} className="site-menu" popover="auto" aria-label={d.navigation[locale]}>
         <span className="site-links">

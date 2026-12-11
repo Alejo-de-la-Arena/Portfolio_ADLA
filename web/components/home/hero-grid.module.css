@@ -1,0 +1,2 @@
+/* The grid fills the hero's full-width wrapper, behind the content, and never takes a click. */
+.grid { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
