@@ -78,14 +78,12 @@ export function ProjectsRail({ panels, works, locale, strings }: { panels: RailP
       if (next) tl.to(track, { x: () => -next.offsetLeft, duration: MOVE, ease: "power2.inOut" });
     });
     tl.addLabel("others");
-    if (others) {
-      const rest = () => Math.max(0, track.scrollWidth - viewport.clientWidth - others.offsetLeft);
-      const duration = () => Math.max(0.5, (rest() / viewport.clientWidth) * MOVE * 1.4);
-      tl.to(track, { x: () => -(others.offsetLeft + rest()), duration });
-      // The title moves back exactly as far as the row moves on, so it stays put at the left while the cards slide under it.
-      const head = others.querySelector<HTMLElement>("[data-others-head]");
-      if (head) tl.to(head, { x: () => rest(), duration }, "<");
-    }
+    // On the other work's slide the title stays where it lands and only the cards slide, inside a clip that starts
+    // at the title's edge: a card can never pass under, or over, the title.
+    const cards = others?.querySelector<HTMLElement>("[data-cards]");
+    const clip = others?.querySelector<HTMLElement>("[data-clip]");
+    const rest = () => (cards && clip ? Math.max(0, cards.scrollWidth - clip.clientWidth) : 0);
+    if (cards) tl.to(cards, { x: () => -rest(), duration: () => Math.max(0.5, (rest() / viewport.clientWidth) * MOVE * 1.4) });
     // The tall container: the stage is one screen (under the header) and the rest of the height is the scroll
     // the timeline needs. The stage is sticky inside it, so nothing is pinned or reparented while scrolling.
     const length = () => tl.duration() * UNIT * window.innerHeight;
@@ -96,8 +94,6 @@ export function ProjectsRail({ panels, works, locale, strings }: { panels: RailP
       onRefreshInit: size,
       onUpdate: (self) => {
         progress?.style.setProperty("--progress", self.progress.toFixed(4));
-        // The paper behind the other work's title only exists once the row has arrived; earlier it would cover the project passing by.
-        el.toggleAttribute("data-arrived", self.progress * tl.duration() >= tl.labels.others - 0.001);
       },
     });
     // Keyboard: focusing a link in a panel that is off to the side scrolls to where that panel is on screen.
@@ -107,12 +103,11 @@ export function ProjectsRail({ panels, works, locale, strings }: { panels: RailP
       const label = index >= 0 ? `panel-${index}` : others?.contains(target) ? "others" : null;
       if (!label) return;
       let time = tl.labels[label];
-      if (label === "others" && others) {
-        // Inside the other work, the row keeps sliding: go to where the focused card is fully on screen.
+      if (label === "others" && cards && clip && cards.contains(target)) {
+        // Inside the other work, the cards keep sliding: go to where the focused card is fully in the clip.
         const card = target.closest("li") ?? target;
-        const rest = Math.max(1, track.scrollWidth - viewport.clientWidth - others.offsetLeft);
-        const left = card.getBoundingClientRect().left - track.getBoundingClientRect().left - others.offsetLeft;
-        const p = Math.min(1, Math.max(0, (left + card.offsetWidth - viewport.clientWidth * 0.8) / rest));
+        const left = card.getBoundingClientRect().left - cards.getBoundingClientRect().left;
+        const p = Math.min(1, Math.max(0, (left + card.offsetWidth - clip.clientWidth) / Math.max(1, rest())));
         time += p * (tl.duration() - time);
       }
       const at = time / tl.duration();
@@ -129,7 +124,6 @@ export function ProjectsRail({ panels, works, locale, strings }: { panels: RailP
     return () => {
       el.removeEventListener("focusin", onFocus);
       delete el.dataset.pinned;
-      el.removeAttribute("data-arrived");
       el.style.removeProperty("--scroll-len");
     };
   }, [wide]);
@@ -172,7 +166,7 @@ export function ProjectsRail({ panels, works, locale, strings }: { panels: RailP
               <h3 id="others-title" className={s.othersTitle}>{strings.otherWork}</h3>
               <p><Link href={strings.allWorkHref}>{strings.allWork}</Link></p>
             </div>
-            <ul className={s.cards}>{works.map((work) => <li key={work.slug} className={s.card}>
+            <div className={s.cardsClip} data-clip=""><ul className={s.cards} data-cards="">{works.map((work) => <li key={work.slug} className={s.card}>
               {/* The whole card opens the project's page; its image travels there (share="work-morph"). */}
               <Link href={work.href} className={s.cardLink} onClick={() => rememberProject(work.slug)}>
                 <span className={s.cardShot}>
@@ -184,7 +178,7 @@ export function ProjectsRail({ panels, works, locale, strings }: { panels: RailP
                 <span className={s.cardName}>{work.name}</span>
                 <span className={s.cardMeta}>{work.meta}</span>
               </Link>
-            </li>)}</ul>
+            </li>)}</ul></div>
           </section>
         </div>
       </div>

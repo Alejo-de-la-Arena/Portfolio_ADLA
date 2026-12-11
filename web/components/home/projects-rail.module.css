@@ -90,20 +90,15 @@
 .rail[data-pinned] .visual { align-self: center; }
 .rail[data-pinned] .shot { max-height: calc(100svh - var(--header-h) - 11rem); width: 100%; }
 .rail[data-pinned] .others {
-  width: auto; max-width: none; margin: 0; height: 100%; display: grid; grid-template-columns: minmax(13rem, 17rem) auto; align-content: center; align-items: start;
-  padding: 0 var(--gutter) 0 clamp(3rem, 8vw, 8rem); --card-w: min(22rem, 26vw, 36svh);
+  width: 100cqw; max-width: none; margin: 0; height: 100%; display: grid; grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr); align-content: center; align-items: start;
+  column-gap: 2.5rem; padding: 0 0 0 var(--gutter); --card-w: min(22rem, 26vw, 36svh); flex: none;
 }
-/* Pinned: the title is a column at the left, on paper, that stays put while the cards pass under it (the scene
-   moves it back as far as the row moves on). Its paper only exists once the row has arrived ([data-arrived]): before
-   that, it would sit over the project that is still passing by (it is what cut FORMAT off). */
-.rail[data-pinned] .othersHead {
-  position: relative; z-index: 2; align-self: start; margin: 0; padding-right: 2.5rem; background: var(--paper);
-  display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 1rem;
-}
-.rail[data-pinned] .othersHead::before { content: ""; display: none; position: absolute; top: 0; bottom: 0; right: 100%; width: 100vw; background: var(--paper); }
-.rail[data-pinned][data-arrived] .othersHead::before { display: block; }
+/* The title column never moves inside its slide; the cards slide in a clip that starts where the column ends, so they
+   cannot pass over it (before, the title was moved back as the row moved on and ended up on top of the cards). */
+.rail[data-pinned] .othersHead { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.rail[data-pinned] .cardsClip { overflow: hidden; min-width: 0; padding-block: 0.5rem; margin-block: -0.5rem; }
 .rail[data-pinned] .othersTitle { line-height: 1; }
-.rail[data-pinned] .cards { grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: var(--card-w); gap: clamp(1rem, 2.4svh, 1.5rem) 2rem; }
+.rail[data-pinned] .cards { width: max-content; padding-right: var(--gutter); will-change: transform; grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: var(--card-w); gap: clamp(1rem, 2.4svh, 1.5rem) 2rem; }
 .rail[data-pinned] .cardShot { aspect-ratio: 16 / 9; }
 .rail[data-pinned] .progress { display: block; position: relative; height: 2px; margin: clamp(0.5rem, 1.4svh, 0.9rem) var(--gutter) clamp(0.9rem, 2.6svh, 1.75rem); background: var(--rule); }
 .rail[data-pinned] .progress span { position: absolute; inset: 0; background: var(--accent); transform: scaleX(var(--progress, 0)); transform-origin: left; }
