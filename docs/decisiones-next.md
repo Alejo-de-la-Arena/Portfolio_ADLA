@@ -1,5 +1,29 @@
 # Decisiones de Next.js — revisión 2026-11-10
 
+## Declaración, header, tema y mobile (2026-12-10)
+
+**Paneles 3D de la declaración: CSS 3D con GSAP, no Three.js.** Tres capas DOM con `perspective` y `preserve-3d`, animadas por la línea de tiempo con scrub de ScrollTrigger dentro de `useScrollScene` (carga diferida, revertible). Solo cambian `transform` y una variable `--spread` por panel, así el navegador compone en GPU y un celular de gama media no relayoutea por cuadro. Three.js habría sumado ~150 KiB gzip, texturas cargadas a mano y una duplicación accesible para tres rectángulos. El render del servidor es la composición final quieta (paneles de frente, frase en tinta), que es la de reduced motion y sin JS; la escena solo agrega con `from()` el estado inicial. Sin dependencias nuevas.
+
+**Tema sin parpadeo.** Según la guía instalada `01-app/02-guides/preventing-flash-before-hydration.md`: un `<script>` inline en el `<head>` del layout raíz (`lib/theme.ts`) escribe `data-theme` en `<html>` antes del primer pintado, desde `localStorage` o, si no hay elección, desde `prefers-color-scheme`. `<html>` lleva `suppressHydrationWarning` (cubre solo ese atributo, no sus hijos) y `ThemeToggle` lo reaplica en un `useLayoutEffect` por el remontaje de Strict Mode en desarrollo. Se descartó la cookie: leerla con `cookies()` en el layout saca las páginas del prerender estático (y con Cache Components bloquea cada segmento). Los colores se escriben una sola vez con `light-dark()`; el atributo solo fija `color-scheme`, así que sin JS sigue mandando el sistema. `ensureStatic` y verify-build siguen en verde: el script es HTML estático. El documento 404 del Proxy lleva el mismo script y los mismos tokens.
+
+**Botón de tema.** `<button>` nativo cuyo nombre dice el tema al que cambia («Cambiar a tema oscuro» / «Switch to dark theme»), más una línea `role="status"` que confirma el cambio. No lleva `aria-pressed`: combinado con un nombre que cambia se anunciaría como «Cambiar a tema claro, presionado», que se contradice; el nombre ya expresa el estado. Antes de hidratar React no conoce el tema, así que dice «Cambiar tema» y el ícono lo dibuja CSS desde `data-theme`. La transición usa `document.startViewTransition({ update, types: ["theme"] })` y CSS `:active-view-transition-type(theme)`; sin soporte de tipos o con reduced motion, el cambio es directo.
+
+**Header fijo, no sticky.** Compactarlo cambia su alto; con `sticky` el header está en el flujo y ese cambio desplazaría toda la página (CLS y saltos de ancla). Con `position: fixed` y el alto completo como `padding-top` del body, nada se mueve. Funciona con Lenis porque Lenis usa el scroll nativo y no transforma el body. Las secciones `sticky`, el pin de ScrollTrigger (`start: top <alto del header>`, `headerOffset()` en `motion.ts`) y `scroll-padding-top` usan `--header-h`. El estado compacto lo pone un listener pasivo de scroll con `requestAnimationFrame`.
+
+**Menú del celular con `popover`.** `popovertarget` abre y cierra sin JavaScript, el navegador expone el estado expandido y maneja Escape y el cierre al tocar afuera. Desde 48 rem el mismo `<nav>` se muestra como fila (las reglas de autor ganan a la del navegador que oculta un popover cerrado), así no hay enlaces duplicados. Al navegar con un `<Link>` del menú se llama a `hidePopover()`.
+
+**Medición** (`scripts/measure-pages.mjs`, mismo método que antes: build de producción local, Chrome; mobile 390 × 844, CPU ×4, 1,6 Mbps / 150 ms; LCP antes de scrollear):
+
+| | main (antes) | design/statement-theme-mobile |
+|---|---|---|
+| `/es` LCP mobile | 4.020 / 4.080 ms (foto) | 4.680 / 4.308 / 4.728 / 2.884 ms (foto) |
+| `/es` LCP desktop | 2.104 / 876 ms | 2.592 / 1.156 / 1.220 / 1.332 ms |
+| `/es/work` LCP mobile | 3.724 / 3.344 ms | 1.656 / 2.392 / 1.700 / 1.080 ms |
+| `/es/work` LCP desktop | 196 / 180 ms | 264 / 224 / 268 / 340 ms |
+| JS `/es` mobile | 236 KiB, 15 archivos | 228–238 KiB, 14–15 archivos |
+
+Diagnóstico del LCP mobile de la home (también presente en main): la foto termina de descargarse a los ~0,8 s, pero el primer pintado llega a los ~4,4–4,7 s. Un trace muestra ~2 s de layout forzado antes del primer pintado (más ~0,8 s después) para ~700 objetos con CPU ×4; ninguna propiedad aislada lo explica (`text-wrap`, `container-type`, `svh`, `minmax` probadas por separado). `content-visibility: auto` en las secciones bajo el pliegue lo bajó ~25 % en una prueba, pero cambia las medidas que usa ScrollTrigger (pin del recorrido, escenas), así que no se aplicó en este PR: queda como próximo paso, junto con Lighthouse en producción. La declaración suma ~80 elementos al DOM; el empeoramiento de la home está dentro de la dispersión observada pero se reporta tal cual. `/es/work` mejora porque la tarjeta inicial sube y crece. CLS 0 en la home mobile; `/es/work` mobile 0,003. El CLS desktop alto de la home ya existía en main (el script scrollea programáticamente sobre el recorrido fijado).
+
 ## Carrusel infinito y previews al hover (2026-12-10)
 
 Se conserva Next.js, React View Transitions y CSS 3D; no se añade un framework, WebGL ni una dependencia de runtime. La nueva referencia visual es la captura local de Piven Ilya aportada por Alejo: varias tarjetas visibles y fila centrada en la pantalla, manteniendo el papel, tinta y marcas rojas propios.

@@ -1,6 +1,6 @@
 # Checklist del rediseño v2
 
-Estado contra el pedido original de la dirección v2. Auditoría inicial: 2026-12-10 (la rama `design/v2` existía solo en local, sin commits propios). Última actualización: 2026-12-10.
+Estado contra el pedido original de la dirección v2. Auditoría inicial: 2026-12-10 (la rama `design/v2` existía solo en local, sin commits propios). Última actualización: 2026-12-10 (declaración, header, tema y mobile).
 
 Estado final: aprobado por Alejo el 2026-12-10 y mergeado a main para producción (https://adla-portfolio.vercel.app).
 
@@ -83,6 +83,21 @@ Los [videos desktop/mobile y capturas de revisión](capturas/projects/README.md)
 | Commits por partes y push | HECHO | Sistema visual, hero, declaración y trayectoria, visuales, proyectos y resto, case studies. |
 | Video del scroll y capturas por sección en `docs/capturas/v2/` | HECHO | `home-scroll-desktop.webm` (30 s, 1280×800) y `home-scroll-mobile.webm` (23 s, 390×844), más capturas de cada sección a 1440 y 390, sin movimiento y en oscuro. |
 
+## Fase posterior: declaración, header, tema y mobile (2026-12-10)
+
+`design/statement-theme-mobile`. Capturas antes/después a 390 en claro y oscuro en [capturas/statement-theme-mobile](capturas/statement-theme-mobile/README.md).
+
+| Requisito | Estado | Por qué |
+|---|---|---|
+| Declaración con texto nuevo ES/EN | HECHO | «Construyo sistemas que mis clientes manejan solos, sin depender de mí.» / «I build systems my clients run on their own, without needing me.» |
+| Capa 3D guiada por el scroll | HECHO | Paneles dibujados de Solution, FORMAT y Don Teófilo (Alejo eligió esquemas en vez de capturas con datos); CSS 3D + GSAP, sin Three.js. |
+| Reduced motion: frase completa y paneles quietos | HECHO | El prerender es la composición final. |
+| Header siempre visible, compacto al scrollear | HECHO | Fijo, papel del tema, línea fina; sin vidrio ni sombra; anclas y secciones fijas compensadas. |
+| Toggle de tema accesible y sin parpadeo | HECHO | Script en `<head>`, nombre ES/EN que dice el tema destino, `role="status"`, foco visible, transición con View Transitions y sin movimiento con reduced motion. |
+| Todas las páginas en los dos temas, acento y colores de proyecto AA | HECHO | Acento 5,25 / 6,87:1 en papel y 4,68 / 5,92:1 en la hoja; proyectos en `work.test.ts`. CV en pantalla siempre claro a propósito. |
+| Mobile a 360, 390 y 430 | HECHO | Sin scroll horizontal; cuerpo ≥ 16 px, datos ≥ 13 px, áreas táctiles ≥ 44 px; hero con foto en el primer pantallazo; menú y tema al alcance del pulgar. |
+| LCP mobile antes/después | PARCIAL | Medido y documentado en `decisiones-next.md`: `/es/work` mejora; la home sigue alrededor de 4,5 s por un layout previo al primer pintado que ya existía. Próximo paso: `content-visibility` compatible con ScrollTrigger y Lighthouse en producción. |
+
 ## Mejoras pendientes para iterar
 
 No bloquean el lanzamiento; salen de la revisión con capturas.
@@ -90,9 +105,9 @@ No bloquean el lanzamiento; salen de la revisión con capturas.
 1. **Tipografía:** decidir si se compra la licencia web de Akzidenz-Grotesk Pro (hoy, Host Grotesk como alternativa libre).
 2. **Solution en el case study:** el viaje del pedido ocupa la mitad izquierda del ancho; aprovechar el resto (por ejemplo, la captura de cada etapa al lado).
 3. **FORMAT en la home:** el póster podría crecer más en pantallas altas; hoy lo limita la columna del panel.
-4. **Hero en mobile:** la foto queda por debajo del primer pantallazo a 390; probar foto arriba o más grande.
+4. ~~**Hero en mobile:** la foto queda por debajo del primer pantallazo a 390; probar foto arriba o más grande.~~ Resuelto en design/statement-theme-mobile: la foto anotada va debajo del nombre y entra en el primer pantallazo también a 360 × 740.
 5. ~~**«Otros trabajos» al final del recorrido horizontal:** el título sale de pantalla al avanzar por las tarjetas; dejarlo fijo a la izquierda.~~ Resuelto en design/projects: el título queda fijo a la izquierda sobre papel y las tarjetas pasan por debajo.
 6. ~~**Tarjetas de otros trabajos:** hoy enlazan al sitio del cliente; sumar un detalle propio o un enlace a su entrada en /work.~~ Resuelto en design/projects: cada tarjeta abre `/work/<slug>`, con la captura viajando hasta el detalle.
 7. **Open Graph:** revisar la imagen con la estética v2 en el Post Inspector de LinkedIn.
-8. **Medición en producción:** Lighthouse mobile en la home y un case study desde el dominio real (las cifras actuales son de un build local).
+8. **Medición en producción:** Lighthouse mobile en la home y un case study desde el dominio real (las cifras actuales son de un build local). El LCP mobile local de la home está frenado por ~2 s de layout antes del primer pintado (ver `decisiones-next.md`, 2026-12-10).
 9. **Foto de LinkedIn:** `web/public/me/linkedin-profile-photo.jpeg` sigue sin trackear y sin uso; decidir si se borra o se usa en el OG.
