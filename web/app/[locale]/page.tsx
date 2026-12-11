@@ -1,4 +1,5 @@
 import { dictionary as d } from "@/content/dictionary";
+import { projectUi } from "@/content/home";
 import { caseStudies } from "@/content/case-studies";
 import { caseVisuals } from "@/content/case-visuals";
 import { formatCvPeriod } from "@/content/cv";
@@ -28,6 +29,14 @@ const KIND: Record<string, RailPanel["kind"]> = { system: "order", elevation: "c
 /** Which highlight of the case study states its key result, when it has no figure. */
 const RESULT_HIGHLIGHT: Record<string, number> = { "don-teofilo-amoblamientos": 1, format: 0 };
 
+/** The hero of the project's own site, as the slide's main visual (the same capture as its card on /work). */
+function coverOf(slug: string, locale: Locale): RailPanel["cover"] {
+  const page = findWorkPage(slug);
+  if (!page) throw new Error("Featured case study without a work page: " + slug);
+  const { cover } = resolveWork(page, locale);
+  return { src: cover.src, width: cover.width, height: cover.height, alt: cover.alt[locale], blur: cover.blur };
+}
+
 function keyResult(study: CaseStudy, locale: Locale): RailPanel["result"] {
   const change = caseVisuals.find((v) => v.slug === study.slug)?.metrics.find((m) => m.kind === "change");
   if (change?.kind === "change") {
@@ -47,7 +56,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     // «Client: what was built» becomes a title and a subtitle.
     const [title, ...rest] = study.title[locale].split(": ");
     return [{
-      slug: study.slug, kind: KIND[visual.kind], title, subtitle: rest.join(": ") || undefined, summary: study.summary[locale],
+      slug: study.slug, kind: KIND[visual.kind], title, cover: coverOf(study.slug, locale), subtitle: rest.join(": ") || undefined, summary: study.summary[locale],
       result: keyResult(study, locale), href: `/${locale}/work/${study.slug}`,
       meta: formatCvPeriod({ start: study.period.start, end: study.period.end }, locale),
     }];
@@ -72,8 +81,10 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     <Surface tone="paper" from="band"><Journey locale={locale} /></Surface>
     <Surface tone="sheet" from="paper">
       <ProjectsRail panels={panels} works={works} locale={locale} strings={{
-        title: d.work[locale], readCase: d.readCase[locale], otherWork: d.otherWork[locale],
+        title: d.work[locale], readCase: d.readCase[locale], watch: projectUi.watch[locale], otherWork: d.otherWork[locale],
         allWork: d.allWork[locale], allWorkHref: `/${locale}/work`,
+        dialog: { running: projectUi.running[locale], close: projectUi.close[locale], play: projectUi.play[locale], pause: projectUi.pause[locale],
+          replay: projectUi.replay[locale], stage: projectUi.stage[locale], of: projectUi.of[locale], progress: projectUi.progress[locale] },
       }} />
     </Surface>
     <Surface tone="paper" from="sheet"><Principles locale={locale} /></Surface>

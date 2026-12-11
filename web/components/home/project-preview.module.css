@@ -1,0 +1,23 @@
+/* In-slide preview: a small card over the corner of the screenshot. Paper, one hairline, no shadow, no fill in red. */
+.preview { background: var(--paper); border: 1px solid var(--ink); pointer-events: none; }
+
+/* Solution */
+.order { position: relative; display: grid; gap: 0.55rem; padding: 0.8rem 0.9rem 0.75rem; min-width: 12.5rem; }
+.tag { justify-self: start; font: 400 0.8125rem/1 var(--font-jetbrains); color: var(--accent);
+  margin-left: calc(var(--at) * (100% - 5.5rem)); }
+.rule { position: relative; display: block; height: 1px; background: var(--rule); }
+.ruleFill { position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(var(--at)); }
+.stops { display: flex; justify-content: space-between; margin-top: -1.1rem; }
+.stops i { width: 9px; height: 9px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 1px var(--faint); }
+.stops i[data-state="past"] { background: var(--ink); box-shadow: none; }
+.stops i[data-state="now"] { background: var(--accent); box-shadow: none; }
+.stageName { font: 500 0.875rem/1.2 var(--font-host); letter-spacing: -0.01em; }
+
+/* Don Teófilo */
+.preview[data-kind="cabinet"] { width: clamp(10rem, 26cqw, 15rem); padding: 0.35rem; }
+.cabinet { width: 100%; }
+
+/* FORMAT: each Season is a flat colour with its own readable text, never blended with the previous one. */
+.season { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; min-width: 11rem; padding: 0.9rem 1rem; }
+.seasonName { font: 600 1.125rem/1 var(--font-host); letter-spacing: 0.02em; }
+.seasonNumber { font: 400 0.8125rem/1 var(--font-jetbrains); }

@@ -78,3 +78,16 @@ export function CabinetStory({ locale, position, className }: Props) {
     </ol>}
   </figure>;
 }
+
+/** Only the isometric drawing of the base cabinet, turning with `turn` (0 to 1 across the yaw range): the
+    in-slide preview of the project. No text, no stages; the full story is CabinetStory. */
+export function CabinetIso({ locale, turn, className }: { locale: Locale; turn: number; className?: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const { width, height } = useElementSize(box, NOMINAL);
+  const mm = (value: number) => `${formatCount(value, locale)} mm`;
+  const yaw = YAW_RANGE[0] + (YAW_RANGE[1] - YAW_RANGE[0]) * Math.max(0, Math.min(1, turn));
+  const iso = layoutIso(baseCabinet, width, height, yaw, mm);
+  return <div ref={box} className={`${s.box} ${className ?? ""}`} aria-hidden="true">
+    <svg className={s.svg} viewBox={`0 0 ${width} ${height}`}>{iso && <Strokes {...iso} />}</svg>
+  </div>;
+}

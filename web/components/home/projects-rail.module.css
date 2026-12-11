@@ -1,7 +1,8 @@
-/* Projects. Default (phones, tablets, reduced motion, before the scene loads): a vertical sequence of panels,
-   then the other work as a swipeable row. [data-pinned] (desktop scene): one row of full-screen panels that
-   the scroll moves sideways while the section is held. */
-.rail { position: relative; margin-top: var(--section-gap); outline: none; }
+/* Projects. Default (phones, tablets, reduced motion, before the scene loads): a vertical sequence of projects,
+   then the other work as a swipeable row. [data-pinned] (desktop scene): the stage is held with CSS sticky inside
+   a tall container and the vertical scroll moves a row of full-width slides sideways. Everything in a slide is
+   sized from the window (--u: the smaller of 1vw and 1.55svh) so a slide fits whole on a 1280x800 or 1366x768 notebook. */
+.rail { position: relative; margin-top: var(--section-gap); outline: none; --u: min(1vw, 1.55svh); }
 .title { max-width: var(--max); margin: 0 auto clamp(2.5rem, 6vw, 4rem); padding: 0 var(--gutter); font-size: clamp(2.75rem, max(5vw, min(11.5vw, 3.75rem)), 4.5rem); }
 
 .track { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(5rem, 12vw, 8rem); }
@@ -16,8 +17,8 @@
 .text { display: grid; align-content: center; }
 .text p { margin: 0; }
 .meta { color: var(--muted); font: 400 0.9375rem/1.4 var(--font-jetbrains); }
-.panelTitle { margin: 0.75rem 0 0; font-size: clamp(2.25rem, 4.4vw, 4.25rem); line-height: 0.98; }
-.subtitle { margin-top: 0.75rem !important; font: 500 clamp(1.25rem, 1.9vw, 1.625rem)/1.2 var(--font-host); letter-spacing: -0.02em; max-width: 26ch; }
+.panelTitle { margin: 0.75rem 0 0; font-size: clamp(2.25rem, calc(var(--u) * 4.4), 4.25rem); line-height: 0.98; }
+.subtitle { margin-top: 0.75rem !important; font: 500 clamp(1.25rem, calc(var(--u) * 1.9), 1.625rem)/1.2 var(--font-host); letter-spacing: -0.02em; max-width: 26ch; }
 /* The title is a link: padded to a 44 px target, with the padding taken back so the layout does not move. */
 .panelTitle a { display: inline-block; padding-block: 0.2em; margin-block: -0.2em; text-decoration: none; }
 .panelTitle a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
@@ -25,27 +26,30 @@
   display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 /* The key result: a figure when the case has one, otherwise the highlight that best says what was built. */
 .result { margin-top: clamp(1.5rem, 3vw, 2.25rem) !important; display: grid; gap: 0.35rem; padding-left: 1rem; border-left: 2px solid var(--accent); }
-.resultValue { font: 600 clamp(2.25rem, 4vw, 3.5rem)/1 var(--font-host); letter-spacing: -0.04em; }
+.resultValue { font: 600 clamp(2.25rem, calc(var(--u) * 4), 3.5rem)/1 var(--font-host); letter-spacing: -0.04em; }
 .resultText { font: 500 1.125rem/1.35 var(--font-host); letter-spacing: -0.015em; max-width: 34ch; }
-.more { margin-top: clamp(1.5rem, 3vw, 2.25rem) !important; }
+.actions { margin-top: clamp(1.5rem, 3vw, 2.25rem) !important; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
 
-.visual { min-width: 0; width: 100%; }
-.visual[data-kind="cabinet"] { max-width: 40rem; justify-self: center; }
+/* The slide's main visual: the hero of the project's own site, with a short preview on its corner. */
+.visual { min-width: 0; width: 100%; margin: 0; }
+.shot { position: relative; container-type: inline-size; aspect-ratio: 16 / 10; overflow: hidden; background: var(--rule); box-shadow: 0 0 0 1px var(--rule); }
+.shot > img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.previewSlot { position: absolute; right: clamp(0.5rem, 1.6vw, 1.25rem); bottom: clamp(0.5rem, 1.6vw, 1.25rem); max-width: 62%; }
 
 /* Other work. */
 .others { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .othersHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.5rem; }
 .othersHead p { margin: 0; font: 500 1rem/1 var(--font-host); }
 .othersHead a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-.othersTitle { margin: 0; font-size: clamp(1.875rem, 3.4vw, 3.25rem); }
+.othersTitle { margin: 0; font-size: clamp(1.875rem, 3.4vw, 3.25rem); line-height: 1; }
 .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
 .cardLink { display: grid; color: inherit; text-decoration: none; }
 .cardLink:focus-visible { outline: none; }
-.cardLink:focus-visible .shot { outline: 2px solid var(--accent); outline-offset: 4px; }
+.cardLink:focus-visible .cardShot { outline: 2px solid var(--accent); outline-offset: 4px; }
 .cardLink:hover .cardName { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
-.shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 4px; background: var(--rule); box-shadow: 0 0 0 1px var(--rule); }
-.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: scale 600ms var(--ease-out); }
-.card:hover .shot img { scale: 1.03; }
+.cardShot { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 4px; background: var(--rule); box-shadow: 0 0 0 1px var(--rule); }
+.cardShot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: scale 600ms var(--ease-out); }
+.card:hover .cardShot img { scale: 1.03; }
 .cardName { margin-top: 0.75rem; font: 500 1.125rem/1.25 var(--font-host); letter-spacing: -0.015em; }
 .cardMeta { margin-top: 0.2rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
 /* Phones: the other work is a row you swipe, each card most of the screen wide. */
@@ -54,30 +58,52 @@
     margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 0.5rem; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; }
   .card { scroll-snap-align: start; }
 }
+/* On a phone the preview sits under the screenshot's corner at a size that fits it. */
+@media (max-width: 47.99rem) { .previewSlot { max-width: 78%; } }
 
 .progress { display: none; }
 
-/* ---------- Desktop scene: held and moved sideways ---------- */
-.rail[data-pinned] { height: calc(100svh - var(--header-h)); overflow: hidden; margin-top: var(--section-gap); }
-.rail[data-pinned] .title { position: absolute; top: clamp(1.5rem, 4vh, 2.5rem); left: 0; right: 0; z-index: 1; margin-bottom: 0; font-size: 1.125rem; letter-spacing: -0.01em; }
-.rail[data-pinned] .viewport { height: 100%; }
+/* ---------- Desktop scene: held with sticky and moved sideways ---------- */
+/* The rail is as tall as one screen plus the scroll the timeline needs (--scroll-len, set by the scene). */
+.rail[data-pinned] { height: calc(100svh - var(--header-h) + var(--scroll-len, 300svh)); }
+/* The stage: title row, the slides, and the progress row. Each has its own row, so none can cover another. */
+.rail[data-pinned] .stage {
+  position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); overflow: hidden; container-type: inline-size;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.rail[data-pinned] .title { width: 100%; margin: 0 auto; padding: clamp(0.75rem, 2.4svh, 1.5rem) var(--gutter) clamp(0.25rem, 1svh, 0.75rem); font-size: 1.125rem; letter-spacing: -0.01em; }
+.rail[data-pinned] .viewport { min-height: 0; overflow: hidden; }
 .rail[data-pinned] .track { display: flex; gap: 0; height: 100%; width: max-content; will-change: transform; }
-.rail[data-pinned] .panel { width: 100vw; height: 100%; display: grid; align-items: center; padding-block: 5rem 4rem; }
-.rail[data-pinned] .visual { max-height: calc(100svh - var(--header-h) - 10rem); }
+.rail[data-pinned] .panel { width: 100cqw; height: 100%; display: grid; align-items: center; }
+.rail[data-pinned] .panelInner { width: 100%; align-items: center; gap: clamp(2rem, 5vw, 6rem); }
+.rail[data-pinned] .panelTitle { margin-top: clamp(0.35rem, 1.2svh, 0.75rem); }
+.rail[data-pinned] .subtitle { margin-top: clamp(0.35rem, 1.2svh, 0.75rem) !important; }
+.rail[data-pinned] .summary { margin-top: clamp(0.6rem, 2svh, 1.25rem) !important; -webkit-line-clamp: 4; }
+.rail[data-pinned] .result { margin-top: clamp(0.9rem, 2.6svh, 2.25rem) !important; }
+.rail[data-pinned] .actions { margin-top: clamp(0.9rem, 2.6svh, 2.25rem) !important; }
+/* Notebooks: shorter windows give the text a little less room. */
+@media (max-height: 56rem) {
+  .rail[data-pinned] .summary { -webkit-line-clamp: 3; font-size: 1rem; }
+  .rail[data-pinned] .resultText { font-size: 1.0625rem; }
+}
+/* The screenshot is as large as the row allows and never taller than the window. */
+.rail[data-pinned] .visual { align-self: center; }
+.rail[data-pinned] .shot { max-height: calc(100svh - var(--header-h) - 11rem); width: 100%; }
 .rail[data-pinned] .others {
-  width: auto; max-width: none; margin: 0; height: 100%; display: grid; grid-template-columns: minmax(13rem, 17rem) auto; align-items: center;
-  padding: 5rem var(--gutter) 4rem clamp(3rem, 8vw, 8rem);
+  width: auto; max-width: none; margin: 0; height: 100%; display: grid; grid-template-columns: minmax(13rem, 17rem) auto; align-content: center; align-items: start;
+  padding: 0 var(--gutter) 0 clamp(3rem, 8vw, 8rem); --card-w: min(22rem, 26vw, 36svh);
 }
 /* Pinned: the title is a column at the left, on paper, that stays put while the cards pass under it (the scene
-   moves it back as far as the row moves on). Its paper reaches the left edge of the window. */
+   moves it back as far as the row moves on). Its paper only exists once the row has arrived ([data-arrived]): before
+   that, it would sit over the project that is still passing by (it is what cut FORMAT off). */
 .rail[data-pinned] .othersHead {
-  position: relative; z-index: 2; align-self: stretch; margin: 0; padding-right: 2.5rem; background: var(--paper);
-  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1rem;
+  position: relative; z-index: 2; align-self: start; margin: 0; padding-right: 2.5rem; background: var(--paper);
+  display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 1rem;
 }
-.rail[data-pinned] .othersHead::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 100vw; background: var(--paper); }
-.rail[data-pinned] .cards { grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: min(22rem, 26vw); gap: 1.5rem 2rem; }
-.rail[data-pinned] .shot { display: block; aspect-ratio: 16 / 9; }
-.rail[data-pinned] .progress {
-  display: block; position: absolute; left: var(--gutter); right: var(--gutter); bottom: 1.75rem; height: 2px; background: var(--rule);
-}
+.rail[data-pinned] .othersHead::before { content: ""; display: none; position: absolute; top: 0; bottom: 0; right: 100%; width: 100vw; background: var(--paper); }
+.rail[data-pinned][data-arrived] .othersHead::before { display: block; }
+.rail[data-pinned] .othersTitle { line-height: 1; }
+.rail[data-pinned] .cards { grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: var(--card-w); gap: clamp(1rem, 2.4svh, 1.5rem) 2rem; }
+.rail[data-pinned] .cardShot { aspect-ratio: 16 / 9; }
+.rail[data-pinned] .progress { display: block; position: relative; height: 2px; margin: clamp(0.5rem, 1.4svh, 0.9rem) var(--gutter) clamp(0.9rem, 2.6svh, 1.75rem); background: var(--rule); }
 .rail[data-pinned] .progress span { position: absolute; inset: 0; background: var(--accent); transform: scaleX(var(--progress, 0)); transform-origin: left; }
