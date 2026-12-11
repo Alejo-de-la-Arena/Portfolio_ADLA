@@ -18,6 +18,8 @@
   --accent: #D0281A; --on-accent: #FFFFFF;
   --gutter: clamp(1.25rem, 4vw, 3.5rem); --max: 96rem;
   --measure: 66ch;
+  /* Height of the fixed header at its compact size: sticky stages and anchors sit below it. */
+  --header-h: 0px;
   --body-size: 1.1875rem; --body-leading: 1.62;
   --section-gap: clamp(6rem, 14vw, 12rem);
   /* Motion: answers a scroll or an action, settles without overshoot. */

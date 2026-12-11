@@ -2,6 +2,7 @@ import { caseStudies } from "./case-studies";
 import { caseVisuals } from "./case-visuals";
 import { cv, formatCvPeriod, freelanceSince } from "./cv";
 import { employments, projectEntries } from "./projects";
+import { formatSeasons } from "./seasons";
 import type { ISODate, Locale, Period, Text } from "./types";
 import { formatDate } from "@/lib/dates";
 import { formatCount } from "@/lib/format-count";
@@ -34,26 +35,62 @@ export function heroFacts(locale: Locale): { value: string; label: string }[] {
 
 /* ---------- Declaration ---------- */
 
-/** One sentence from «Cómo trabajo», set as stacked lines; indent is the line's step to the right (0–3).
-    The last three lines are the three principles below. */
+/** One sentence, set as stacked lines; indent is the line's step to the right (0–3). It sums up the second
+    principle of «Cómo trabajo» (panels the client runs alone), the one the sketched panels next to it show.
+    Given by Alejo on 2026-12-10. */
 export const declaration: { es: readonly { text: string; indent: number }[]; en: readonly { text: string; indent: number }[] } = {
   es: [
     { text: "Construyo sistemas", indent: 0 },
-    { text: "que siguen andando", indent: 1 },
-    { text: "cuando me voy:", indent: 0 },
-    { text: "en producción,", indent: 2 },
-    { text: "operados por el cliente", indent: 1 },
-    { text: "y documentados.", indent: 3 },
+    { text: "que mis clientes", indent: 1 },
+    { text: "manejan solos,", indent: 0 },
+    { text: "sin depender", indent: 2 },
+    { text: "de mí.", indent: 3 },
   ],
   en: [
     { text: "I build systems", indent: 0 },
-    { text: "that keep running", indent: 1 },
-    { text: "after I leave:", indent: 0 },
-    { text: "in production,", indent: 2 },
-    { text: "run by the client", indent: 1 },
-    { text: "and written down.", indent: 3 },
+    { text: "my clients run", indent: 1 },
+    { text: "on their own,", indent: 0 },
+    { text: "without", indent: 2 },
+    { text: "needing me.", indent: 3 },
   ],
 };
+
+const latestSeason = formatSeasons.items[formatSeasons.items.length - 1];
+
+/** The admin panels next to the declaration, drawn as sketches (not screenshots: the real ones hold customer
+    data). Only labels and states are written; every value is a grey bar, so no figure is invented. Each label
+    names something the case study says the client does from the panel: Solution's owners follow orders and their
+    shipping, FORMAT's organizers publish a Season without a redeploy, Don Teófilo publishes a piece from a phone,
+    with the photo turned into WebP in the browser. Brand names stay as they are. */
+export const statementPanels = {
+  caption: t(
+    "Esquemas de los paneles de administración que entregué a Solution, FORMAT y Don Teófilo.",
+    "Sketches of the admin panels I handed over to Solution, FORMAT and Don Teófilo.",
+  ),
+  orders: {
+    client: "Solution",
+    title: t("Pedidos", "Orders"),
+    columns: [t("Pedido", "Order"), t("Estado", "Status")],
+    states: [t("Pago verificado", "Payment verified"), t("Retiro en sucursal", "Branch pickup"), t("Despachado a Correo", "Shipped with Correo")],
+    /** Index of the state marked as the current one, in red. */
+    current: 2,
+  },
+  season: {
+    client: "FORMAT",
+    title: t("Season", "Season"),
+    name: latestSeason.nombre, number: latestSeason.numero, colour: latestSeason.colores[0],
+    fields: [t("Fechas", "Dates"), t("Lineup", "Lineup"), t("Flyer", "Flyer")],
+    action: t("Publicar", "Publish"),
+    note: t("sin redeploy", "no redeploy"),
+  },
+  catalog: {
+    client: "Don Teófilo",
+    title: t("Nuevo mueble", "New piece"),
+    fields: [t("Categoría", "Category"), t("Material", "Material"), t("Precio", "Price")],
+    photo: "WebP",
+    action: t("Publicar", "Publish"),
+  },
+} as const;
 
 /* ---------- Journey ---------- */
 
