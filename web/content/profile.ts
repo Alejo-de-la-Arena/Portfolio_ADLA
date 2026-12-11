@@ -3,6 +3,8 @@ import type { Text } from "./types";
 // Home copy supplied by Alejo on 2026-11-12. The name is not translated, so it is stored once.
 export const profile = {
   name: "Alejo de la Arena",
+  // Short form of the name for the header while the hero already shows it in full.
+  monogram: "AdlA",
   headline: {
     es: "Desarrollador full-stack. Construyo aplicaciones web que operan negocios reales — React, TypeScript, Supabase. Hoy profundizando en Go y sistemas con IA.",
     en: "Full-stack developer building production web apps — React, TypeScript, Supabase. Currently going deeper into Go and AI systems.",
@@ -19,6 +21,6 @@ export const profile = {
     ],
   },
 } as const satisfies {
-  name: string; headline: Text; availability: Text;
+  name: string; monogram: string; headline: Text; availability: Text;
   contact: { email: string; links: readonly { label: string; href: string }[] };
 };

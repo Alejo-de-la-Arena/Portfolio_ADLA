@@ -103,7 +103,9 @@ export type JourneyItem =
   | { kind: "case"; slug: string; line: Text }
   | { kind: "employment"; employer: string; line: Text };
 
-export type JourneyChapter = { year: number; title: Text; items: readonly JourneyItem[] };
+/** `learned`: technologies a chapter adds that no project of it carries (the 2023 courses are JavaScript and
+    React by their own titles). Projects and case studies bring their stack from their own entries. */
+export type JourneyChapter = { year: number; title: Text; items: readonly JourneyItem[]; learned?: readonly string[] };
 
 export const journey: readonly JourneyChapter[] = [
   {
@@ -111,7 +113,7 @@ export const journey: readonly JourneyChapter[] = [
     items: [{ kind: "text", title: t("Empiezo a aprender desarrollo web por mi cuenta", "I start teaching myself web development") }],
   },
   {
-    year: 2023, title: t("Cursos", "Courses"),
+    year: 2023, title: t("Cursos", "Courses"), learned: ["JavaScript", "React"],
     items: [{ kind: "courses", title: t("Tres cursos de JavaScript y React", "Three JavaScript and React courses"), courses: [
       { name: "React: de cero a experto", provider: "Udemy" },
       { name: "JavaScript Moderno", provider: "Udemy" },
@@ -144,6 +146,30 @@ export const journey: readonly JourneyChapter[] = [
     ],
   },
 ];
+
+/** Interface strings of the path's scroll scene. */
+export const journeyUi = {
+  stackSoFar: t("Stack hasta acá", "Stack so far"),
+  added: t("Se suma", "Added"),
+  technologies: t("tecnologías", "technologies"),
+  timeline: t("Línea de tiempo", "Timeline"),
+} as const;
+
+/** The stack each chapter adds, read from the stack of its projects and case studies (nothing typed twice):
+    technologies already seen in an earlier chapter are not repeated. `total` is the running count. */
+export function journeyStack(): readonly { year: number; added: readonly string[]; total: number }[] {
+  const seen = new Set<string>();
+  return journey.map((chapter) => {
+    const found: string[] = [...(chapter.learned ?? [])];
+    for (const item of chapter.items) {
+      if (item.kind === "project") found.push(...(projectEntries.find((e) => e.slug === item.slug)?.stack ?? []));
+      else if (item.kind === "case") found.push(...(caseStudies.find((c) => c.slug === item.slug)?.stack ?? []));
+      else if (item.kind === "employment") for (const e of projectEntries) if (e.employer === item.employer) found.push(...e.stack);
+    }
+    const added = found.filter((name) => !seen.has(name) && seen.add(name));
+    return { year: chapter.year, added, total: seen.size };
+  });
+}
 
 export type ResolvedJourneyItem = { key: string; title: string; titleLang?: "es"; meta: string | null; start: ISODate | null; line: string | null; tag?: string; list?: { name: string; provider: string }[]; href?: string };
 
