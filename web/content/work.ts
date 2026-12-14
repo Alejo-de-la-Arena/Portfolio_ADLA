@@ -71,6 +71,7 @@ export const workPages: readonly WorkPage[] = [
     cover: img("solution", "hero", "Portada de la versión archivada de Solution: fondo negro, el título «Cinco fragancias. Tu momento.» y una cinta con cuotas sin interés, garantía y envío a todo el país. Vista de escritorio.", "Homepage of Solution's archived version: black background, the headline «Cinco fragancias. Tu momento.» and a ticker with interest-free instalments, warranty and nationwide shipping. Desktop view."),
     gallery: [
       { kind: "visual" },
+      { kind: "video", src: "/work/solution/sistema", alt: t("El sistema de Solution en funcionamiento: un pedido recorre Checkout, Mercado Pago, Webhook verificado, Pedido confirmado, Despacho a Correo y Seguimiento de la compra.", "Solution's system running: an order goes through Checkout, Mercado Pago, Verified webhook, Order confirmed, Dispatch to Correo and Purchase tracking.") },
       { kind: "shot", src: "/work/solution/product-desktop.webp" },
       { kind: "shot", src: "/work/solution/product-mobile.webp" },
       { kind: "shot", src: "/work/solution/checkout-desktop.webp" },
@@ -172,7 +173,7 @@ export const workPages: readonly WorkPage[] = [
     cover: otherWorkShots.mdvproyectos,
     gallery: [],
     sections: [
-      { heading: H.context, blocks: [p("El sitio actual fue rediseñado por otro desarrollador. La captura muestra la versión anterior sobre la que trabajé; mi participación fue en las mejoras y las landings de campaña.", "Another developer redesigned the current site. The screenshot shows the previous version I worked on; my contribution was the improvements and campaign landing pages.")] },
+      { heading: H.context, blocks: [p("El sitio actual fue rediseñado por otro desarrollador. La captura muestra la versión anterior sobre la que trabajé; mi participación fue en las mejoras y las landings de campaña. No participé en el rediseño actual.", "Another developer redesigned the current site. The screenshot shows the previous version I worked on; my contribution was the improvements and campaign landing pages. I did not take part in the current redesign.")] },
       { heading: H.built, blocks: [p("Trabajé sobre el sitio WordPress existente y desarrollé landings para campañas. Implementé analítica de Meta y optimicé las imágenes servidas en WebP.", "I worked on the existing WordPress site and developed campaign landing pages. I implemented Meta analytics and optimized images served as WebP.")] },
       { heading: H.decisions, blocks: [p("Organicé las mejoras en entregas cortas para revisar cada cambio dentro del sitio en uso.", "I organized improvements into small deliveries to review each change within the running site.")] },
     ],
@@ -265,13 +266,13 @@ export const workPages: readonly WorkPage[] = [
     slug: "madero-walk", group: "zetenta", status: "offline",
     accent: { light: "#B62CB6", dark: "#CC4ACC" },
     type: t("Landings en Elementor", "Elementor landing pages"),
-    line: t("Landings de eventos corporativos con componentes a medida.", "Corporate events landing pages with custom components."),
+    line: t("Tres landings por segmento (casamientos, 15 y corporativos) con componentes a medida.", "Three segment landing pages (weddings, quinceañeras and corporate events) with custom components."),
     tagline: { muted: t("Landings por segmento en Elementor,", "Segment landing pages in Elementor,"), strong: t("con componentes propios en HTML, CSS y JavaScript.", "with custom HTML, CSS and JavaScript components.") },
     cover: { src: "/work/other/madero-walk.webp", alt: t("Landing de eventos corporativos de Madero Walk: el salón sobre el agua de noche y el título «Tu evento en Madero Walk es inolvidable.».", "Madero Walk corporate events landing: the venue over the water at night and the headline «Tu evento en Madero Walk es inolvidable.».") },
     gallery: [],
     sections: [
       { heading: H.context, blocks: [p("Hice tres landings por segmento: casamientos, fiestas de 15 y eventos corporativos. Hoy ninguna está en su dirección original y el sitio actual de Madero Walk es otro, por eso la página no tiene enlace y solo conserva la captura de la versión anterior.", "I made three segment landing pages: weddings, quinceañeras and corporate events. None of them is at its original address today and Madero Walk's current site is a different one, so this page has no link and keeps only the capture of the earlier version.")] },
-      { heading: H.built, blocks: [p("Implementé landings por segmento en Elementor y componentes específicos con HTML, CSS y JavaScript.", "I implemented segment-specific Elementor landing pages and custom HTML, CSS, and JavaScript components.")] },
+      { heading: H.built, blocks: [p("Implementé tres landings en Elementor, una por segmento (casamientos, fiestas de 15 y eventos corporativos), y componentes específicos con HTML, CSS y JavaScript.", "I implemented three Elementor landing pages, one per segment (weddings, quinceañeras and corporate events), and custom HTML, CSS and JavaScript components.")] },
     ],
   },
   {

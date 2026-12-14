@@ -75,8 +75,8 @@ export const projectEntries: readonly ProjectEntry[] = [
       "JavaScript"
     ],
     "summary": {
-      "es": "Implementé landings por segmento en Elementor y componentes específicos con HTML, CSS y JavaScript.",
-      "en": "I implemented segment-specific Elementor landing pages and custom HTML, CSS, and JavaScript components."
+      "es": "Implementé tres landings en Elementor, una por segmento (casamientos, fiestas de 15 y eventos corporativos), y componentes específicos con HTML, CSS y JavaScript.",
+      "en": "I implemented three Elementor landing pages, one per segment (weddings, quinceañeras and corporate events), and custom HTML, CSS and JavaScript components."
     },
     "url": "https://maderowalk.com/corporativos-madero-walk/",
     "employer": "Zetenta"
