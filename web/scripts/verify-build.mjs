@@ -123,15 +123,17 @@ for (const locale of locales) {
   console.log("200 + png + 1200x630: " + path);
 }
 for (const [index, locale] of locales.entries()) {
-  // CV page: static, noindex, only reachable to print the PDF (never in the sitemap, checked above).
+  // CV page: static and indexable (no robots meta), with a description and its own canonical; never in the sitemap (checked above).
   const path = cvPaths[index];
   assert.equal(manifest.routes[path]?.compute, "static", "Dynamic compute: " + path); assert.equal(manifest.routes[path].response, "complete", "Incomplete prerender: " + path);
   const response = await get(path);
   assert.equal(response.status, 200, path);
   const html = await response.text();
   assert.equal(tags(html, "html")[0]?.lang, locale, path);
-  assert.ok(tags(html, "meta").some((tag) => tag.name === "robots" && tag.content.includes("noindex") && tag.content.includes("nofollow")), "noindex: " + path);
-  console.log("STATIC + 200 + lang + noindex: " + path);
+  assert.ok(!tags(html, "meta").some((tag) => tag.name === "robots" && /noindex|nofollow/.test(tag.content)), "CV page must be indexable: " + path);
+  assert.ok(tags(html, "meta").some((tag) => tag.name === "description" && tag.content.length > 20), "description: " + path);
+  assert.ok(tags(html, "link").some((tag) => tag.rel === "canonical" && tag.href.endsWith(path)), "canonical: " + path);
+  console.log("STATIC + 200 + lang + indexable + description + canonical: " + path);
   const pdfPath = cvPdfPath(locale);
   const pdf = await get(pdfPath);
   assert.equal(pdf.status, 200, pdfPath);

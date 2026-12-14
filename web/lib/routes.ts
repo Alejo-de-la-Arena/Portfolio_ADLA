@@ -16,7 +16,7 @@ export const workVideoPaths = [...new Set(workPages.flatMap((page) => [
 export const ogImageId = "card";
 export const ogImagePath = (locale: string) => "/" + locale + "/opengraph-image/" + ogImageId;
 export const ogImagePaths = locales.map(ogImagePath);
-// CV page (app/[locale]/cv): noindex, outside the sitemap and contentPaths; scripts/generate-cv.mjs prints it to PDF.
+// CV page (app/[locale]/cv): indexable, outside the sitemap and contentPaths; scripts/generate-cv.mjs prints it to PDF.
 export const cvSuffix = "/cv";
 export const cvPaths = locales.map((locale) => "/" + locale + cvSuffix);
 // Static PDFs in public/cv/, each with its exact exception in the Proxy matcher.

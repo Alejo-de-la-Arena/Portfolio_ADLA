@@ -4,20 +4,23 @@ import {
   cv, cvEntryUrl, cvOtherClients, cvStackLine, displayUrl, formatCvMonth, formatCvPeriod, cvPeriod,
   freelanceSince, projectClient, type CvEntry,
 } from "@/content/cv";
+import { profile } from "@/content/profile";
 import type { Locale } from "@/content/types";
 import { requireLocale } from "@/lib/routing";
 import { metadataBase } from "@/lib/metadata";
 import s from "./cv.module.css";
 
-// Printed to public/cv/*.pdf by scripts/generate-cv.mjs. Not linked, not in the sitemap, noindex:
-// the PDF is what gets shared. cv.test.ts and cv-pdf.test.ts check the text against content/cv.ts.
+// Printed to public/cv/*.pdf by scripts/generate-cv.mjs. Not linked and not in the sitemap, but indexable (Alejo,
+// 2026-12-14): it holds only what the home already publishes (name, email, profiles, work history), so there is nothing
+// private to hide. The PDF is still what gets shared. cv.test.ts and cv-pdf.test.ts check the text against content/cv.ts.
 export async function generateMetadata({ params }: PageProps<"/[locale]/cv">): Promise<Metadata> {
   const locale = requireLocale((await params).locale);
   return {
     metadataBase,
     // Chromium writes the <title> as the PDF's Title.
     title: cv.name + d.titleSeparator[locale] + d.cvTitle[locale],
-    robots: { index: false, follow: false },
+    description: profile.headline[locale],
+    alternates: { canonical: `/${locale}/cv` },
   };
 }
 
