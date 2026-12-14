@@ -57,9 +57,8 @@ export function SiteNav({ locale }: { locale: Locale }) {
   };
 
   return <>
-    <Link href={home} className="site-brand" aria-label={profile.name} data-home={isHome ? "" : undefined}>
+    <Link href={home} className="site-brand" aria-label={profile.name} data-mono={profile.monogram} data-home={isHome ? "" : undefined}>
       <span className="brand-full" aria-hidden="true">{profile.name}</span>
-      <span className="brand-mono" aria-hidden="true">{profile.monogram}</span>
     </Link>
     <div className="site-tools">
       <nav id={MENU} className="site-menu" popover="auto" aria-label={d.navigation[locale]}>
@@ -71,7 +70,7 @@ export function SiteNav({ locale }: { locale: Locale }) {
         <span className="languages" role="group" aria-label={d.languages[locale]}>
           {locales.map((language) => <Link key={language} href={`/${language}${suffix}`} hrefLang={language} lang={language}
             aria-current={language === locale ? "page" : undefined}
-            aria-label={language === "es" ? d.spanish[locale] : d.english[locale]}>{language.toUpperCase()}</Link>)}
+            aria-label={`${language.toUpperCase()}, ${language === "es" ? d.spanish[locale] : d.english[locale]}`}>{language.toUpperCase()}</Link>)}
         </span>
         <span className="menu-foot">
           <ThemeToggle locale={locale} withText className="menu-theme" />
