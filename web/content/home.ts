@@ -250,6 +250,29 @@ for (const name of cmsNames) {
   if (!projectEntries.some((entry) => entry.stack.includes(name))) throw new Error("CMS without a project: " + name);
 }
 
+/** Interface strings of the contact section. */
+export const contactUi = {
+  lead: t("Para roles full-stack, proyectos o una conversación.", "For full-stack roles, projects or a conversation."),
+  availability: t("Disponibilidad", "Availability"),
+  timeZone: t("Zona horaria", "Time zone"),
+  localTime: t("hora local", "local time"),
+  role: t("Tipo de rol", "Type of role"),
+  sheet: t("Datos", "Details"),
+} as const;
+
+/** Interface strings of the technologies section. */
+export const stackUi = {
+  daily: t("Todos los días", "Every day"),
+  also: t("También uso", "Also use"),
+  learning: t("Aprendiendo", "Learning"),
+  learningNote: t("En estudio, sin proyectos todavía", "Studying it now, no projects yet"),
+  since: t("desde", "since"),
+  projects: t("Proyectos", "Projects"),
+  projectsHint: t("Pasá el cursor o enfocá una tecnología para ver dónde la usé.", "Hover or focus a technology to see where I used it."),
+  more: t("más", "more"),
+  pressHint: t("Resalta sus proyectos", "Highlights its projects"),
+} as const;
+
 export type SkillGroup = { label: string; items: { name: string; note?: string }[] };
 
 /** The CV's skill groups split into names, plus a CMS group; «(aprendiendo)» becomes a note on its item. */
