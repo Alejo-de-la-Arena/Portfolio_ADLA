@@ -331,6 +331,11 @@ export const workMedia: Readonly<Record<string, MediaFile>> = {
     "height": 900,
     "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAQCdASoQAAoAA4BaJYwBTAA9EBCZeOAA/vkWv0y/a4rhVZCDc3VqzgqcAA=="
   },
+  "/work/solution/sistema-poster.webp": {
+    "width": 960,
+    "height": 600,
+    "blur": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADwAQCdASoQAAoAA4BaJaQAAxbKXqe/zsAA/u4qLdg4cDkSm/8+1tUtxJNHG3UAAAA="
+  },
   "/work/yacoub/hero-mobile.webp": {
     "width": 780,
     "height": 1688,

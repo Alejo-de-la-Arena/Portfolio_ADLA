@@ -10,7 +10,7 @@ const out = process.argv[2];
 if (!out) throw new Error("Usage: capture-media.mjs <outDir> [slug ...]");
 const only = new Set(process.argv.slice(3));
 
-/* The viewport shows 800 px below maxScroll: each limit keeps the names of real people (partners, president, testimonials) out of the frame. */
+/* The viewport shows 800 px below maxScroll: each limit keeps the names of real people (partners, president) out of the frame. Solution has no target here: its live store comes up empty (the Supabase request fails), see record-dialog-clip.mjs. */
 /** shots: { name, url?, scroll (px), mobile? }; clip: { url, maxScroll (px, eased, about 190 px/s) }. */
 const TARGETS = {
   "espacio-boa": {
@@ -71,6 +71,11 @@ for (const [slug, target] of Object.entries(TARGETS)) {
     await goto(page, target.clip.url);
     await settle(page);
     await page.waitForTimeout(500);
+    if (target.clip.wheel) {
+      // Pages that scroll a pinned scene (Solution) only move with real wheel events.
+      await page.mouse.move(640, 400);
+      for (let done = 0; done < target.clip.maxScroll; done += 20) { await page.mouse.wheel(0, 20); await page.waitForTimeout(40); }
+    } else
     // Scroll by script, not by wheel: some sites smooth-scroll and overshoot, and the clip must stop where it is meant to.
     await page.evaluate(({ distance, speed }) => new Promise((resolve) => {
       const start = performance.now(), duration = (distance / speed) * 1000;
