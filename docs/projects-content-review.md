@@ -9,7 +9,7 @@ Las secciones que faltan en una página no se muestran (no hay títulos vacíos)
 1. **Qué haría distinto:** una o dos frases por proyecto, si querés que aparezca la sección.
 2. **Decisiones que importaron:** una decisión técnica real por proyecto (qué elegiste, por qué, qué descartaste). Hoy solo la tienen MDVproyectos, Fefe Bakes y Laura Kyriazis, con lo que dice `projects.ts`.
 3. **Color de acento:** lo tomé de cada sitio y lo ajusté hasta llegar a AA (4,5:1) sobre el panel (`#F1F2F2` claro, `#161616` oscuro). Confirmá que se reconoce como la marca, sobre todo en Fefe Bakes (`#756B5F`, un gris cálido; el sitio no tiene un color dominante claro) y Zetenta (`#0A3D54`).
-4. **Estado:** BOA figura «Dominio vencido» y Madero Walk «Fuera de línea». Fefe Bakes sigue activa, confirmado por Alejo. MDV figura «Sitio rediseñado», con el alcance aclarado junto al enlace al sitio actual. Queda confirmar el estado de los demás.
+4. **Estado:** BOA volvió a estar en línea (2026-12-14) y figura «En producción»; Madero Walk sigue «Fuera de línea». Fefe Bakes sigue activa, confirmado por Alejo. MDV figura «Sitio rediseñado», con el alcance aclarado junto al enlace al sitio actual. Queda confirmar el estado de los demás.
 5. **Año de los proyectos de Zetenta:** muestran «2025», el año del empleo (abril–octubre de 2025), porque no hay fechas por proyecto. Si sabés el mes de cada uno, se puede afinar.
 
 ## Freelance

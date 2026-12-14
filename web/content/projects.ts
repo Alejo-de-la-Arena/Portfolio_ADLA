@@ -75,8 +75,8 @@ export const projectEntries: readonly ProjectEntry[] = [
       "JavaScript"
     ],
     "summary": {
-      "es": "Implementé landings por segmento en Elementor y componentes específicos con HTML, CSS y JavaScript.",
-      "en": "I implemented segment-specific Elementor landing pages and custom HTML, CSS, and JavaScript components."
+      "es": "Implementé tres landings en Elementor, una por segmento (casamientos, fiestas de 15 y eventos corporativos), y componentes específicos con HTML, CSS y JavaScript.",
+      "en": "I implemented three Elementor landing pages, one per segment (weddings, quinceañeras and corporate events), and custom HTML, CSS and JavaScript components."
     },
     "url": "https://maderowalk.com/corporativos-madero-walk/",
     "employer": "Zetenta"
@@ -201,8 +201,8 @@ export const projectEntries: readonly ProjectEntry[] = [
       "Resend"
     ],
     "summary": {
-      "es": "En BOA, las actividades del centro holístico se descubrían leyendo un calendario colgado en el café. Desarrollé una plataforma que reúne ambos espacios, publica la agenda y permite inscribirse con anticipación, con un panel para que uno de los dueños gestione las actividades. Actualmente el dominio está vencido.",
-      "en": "At BOA, discovering the holistic center’s activities meant reading a calendar on the café wall. I built a platform that brings both spaces together, publishes the schedule, and supports advance registration, with a dashboard for one of the owners to manage activities. The domain is currently expired."
+      "es": "En BOA, las actividades del centro holístico se descubrían leyendo un calendario colgado en el café. Desarrollé una plataforma que reúne ambos espacios, publica la agenda y permite inscribirse con anticipación, con un panel para que uno de los dueños gestione las actividades.",
+      "en": "At BOA, discovering the holistic center’s activities meant reading a calendar on the café wall. I built a platform that brings both spaces together, publishes the schedule, and supports advance registration, with a dashboard for one of the owners to manage activities."
     },
     "url": "https://espacioboa.com/"
   },

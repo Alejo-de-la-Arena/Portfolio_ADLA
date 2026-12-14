@@ -66,6 +66,41 @@ export const workMedia: Readonly<Record<string, MediaFile>> = {
     "height": 900,
     "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAoAA4BaJZQCdAEOwVrdAADeUNxAbhCybmHy/QOLyOUjK9io6MdA9rOE/MhEAAA="
   },
+  "/work/espacio-boa/espacios.webp": {
+    "width": 1440,
+    "height": 900,
+    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAQCdASoQAAoAA4BaJZQC7AEPEIEA8vAA/vPkkKlBxjympx8uSkHNyQheKIZsUF2V5WECTwAAAA=="
+  },
+  "/work/espacio-boa/gastronomia-mobile.webp": {
+    "width": 780,
+    "height": 1688,
+    "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBACdASoQACMAPu1kq04ppaQiKqwBMB2JZQC4qBZoQhDI3hMLx2aOfigAAP7xyd5mZdffJRwS9sBrPuvFFMK1pLpIDGqrM22UhXGpZU2PB7m4MhKAAQtvdskl5FoJ7wAAAA=="
+  },
+  "/work/espacio-boa/gastronomia.webp": {
+    "width": 1440,
+    "height": 900,
+    "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABwAQCdASoQAAoAA4BaJY1/2AGIAAD+8PflCCOb+i65dsNkRLTRz8px0AA="
+  },
+  "/work/espacio-boa/giftcards.webp": {
+    "width": 1440,
+    "height": 900,
+    "blur": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAQCdASoQAAoAA4BaJZwAAudTBK9R2AD+9gycOhQ0AxuBlwDXKUANg8jRAgAA"
+  },
+  "/work/espacio-boa/hero-mobile.webp": {
+    "width": 780,
+    "height": 1688,
+    "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBQCdASoQACMAPt1cpE2opSOiNUgBEBuJQBOmUFHbKsAQb1Ui5vDteRJf8hWEKjcAAP7hq1UFvxS4uFPBnolGrkVGv33ccheJ+oEBP+mT/skcu7UVxE3wHmIJFv8Phn45eMBRevRb1fzLGdSzr069lccnob6FpgAAAA=="
+  },
+  "/work/espacio-boa/posibilidades.webp": {
+    "width": 1440,
+    "height": 900,
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAoAA4BaJZQAAubStDG7AAD94z5qwKnm6uzwo7zen72qU8y+vJHSCgHQ8BSRUGnJzl55PgAAAA=="
+  },
+  "/work/espacio-boa/scroll-poster.webp": {
+    "width": 960,
+    "height": 600,
+    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAQCdASoQAAoAA4BaJYwCdAEO6H+bGgAAzJy1k5qHx85WnLIMIN0r1KnqjlWWB1OjbvrqoAA="
+  },
   "/work/exagon-impact/equipo-mobile.webp": {
     "width": 780,
     "height": 1688,
@@ -101,10 +136,30 @@ export const workMedia: Readonly<Record<string, MediaFile>> = {
     "height": 1688,
     "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACwBACdASoQACMAPulgp02pJaOiNVgIASAdCUAYz4iq2BeGhmBuzM+vXik3eNgwAP73EBZnOMJYTKDmuNs3uy5uq4GoxypyppPnimYYhnUIfdRRsYM1SbEZSUnFUzPdyeqCL7j17gz/EXT3srbgAA=="
   },
+  "/work/exagon-impact/scroll-poster.webp": {
+    "width": 960,
+    "height": 600,
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAoAA4BaJQBOgCHcP+BgUYAA+OTS0Kvi8rGez0wkbnLhnfR2dW8/4/7f29b0X7zRrnh+uoAAAA=="
+  },
+  "/work/fefe-bakes/catalogo-mobile.webp": {
+    "width": 780,
+    "height": 1688,
+    "blur": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADwBACdASoQACMAPu1eqE2ppKOiNVgIATAdiWMAv1gYBiqu7hwZc8WkrYUwnmlxnuAA/vI6Jcm1mNGyW7SaECjLBLqOE+zxYPvnmPfo8ynr14+jdukbcjzSCCQvJzRC0j9mXN4hWhUSpqTpRUiyExuwphOFsyvst1Y55/OtZbo1EZINOzxz8mQfDOYD4VOzeFZ1RYxmAAA="
+  },
+  "/work/fefe-bakes/catalogo.webp": {
+    "width": 1440,
+    "height": 900,
+    "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAoAA4BaJZQCdAEPAFnIQAD+9QTVk45d2NtLDxNGp1RP+J8mdXaUcw5QAAAA"
+  },
   "/work/fefe-bakes/hover-poster.webp": {
     "width": 960,
     "height": 600,
     "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoQAAoAA4BaJZQCw7ENW5P7xAAA/vZCeEyWfIZUpNs3YZvpgwpGwBHuWZXLGdngZSCeiHHjtkk+b0QAAAA="
+  },
+  "/work/fefe-bakes/scroll-poster.webp": {
+    "width": 960,
+    "height": 600,
+    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAQCdASoQAAoAA4BaJZQCdAEO93yZwrgA/vYaZlC/0z+ogu6mUTDmaBZRo1+tZiPNWri0AAA="
   },
   "/work/format/ediciones-mobile.webp": {
     "width": 780,
@@ -196,6 +251,11 @@ export const workMedia: Readonly<Record<string, MediaFile>> = {
     "height": 900,
     "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoQAAoAA4BaJZwC7AEPBWMcI6gA/pUPelwRgWEMjKeS/S0Rae09GFvcZS698FG5b+v0sVBIAAA="
   },
+  "/work/manantial/descripciones.webp": {
+    "width": 1440,
+    "height": 900,
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAoAA4BaJbACdAEOvHDMQAAA/VP6sTIidkoFDwUfNdwdN7+hkFYE7iV7hntKPgdBWvxPXZY98AYvuTIgigAA"
+  },
   "/work/manantial/hero-mobile.webp": {
     "width": 780,
     "height": 1688,
@@ -210,6 +270,11 @@ export const workMedia: Readonly<Record<string, MediaFile>> = {
     "width": 960,
     "height": 600,
     "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAoAA4BaJZACdH8AF5rLGaCIAP7karbQpQsZAHZmXtxW9Al/Q8Xz/Vxqq2E3i2VP27YME1vUFJv7llG21zqiLS7TkiBQlXok3EIAAAA="
+  },
+  "/work/manantial/scroll-poster.webp": {
+    "width": 960,
+    "height": 600,
+    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoQAAoAA4BaJYgCdH8AF8ZPAR4AAP6jfWEDpGMSKJlUuU7sXf+MThXVmr+WVD1av9PoWCRpMZr+/EPV6pBSERaFGq9FOBbGEAA="
   },
   "/work/manantial/unidades-mobile.webp": {
     "width": 780,
@@ -265,6 +330,11 @@ export const workMedia: Readonly<Record<string, MediaFile>> = {
     "width": 1440,
     "height": 900,
     "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAQCdASoQAAoAA4BaJYwBTAA9EBCZeOAA/vkWv0y/a4rhVZCDc3VqzgqcAA=="
+  },
+  "/work/solution/sistema-poster.webp": {
+    "width": 960,
+    "height": 600,
+    "blur": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADwAQCdASoQAAoAA4BaJaQAAxbKXqe/zsAA/u4qLdg4cDkSm/8+1tUtxJNHG3UAAAA="
   },
   "/work/yacoub/hero-mobile.webp": {
     "width": 780,
