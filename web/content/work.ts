@@ -117,18 +117,27 @@ export const workPages: readonly WorkPage[] = [
     ],
   },
   {
-    slug: "espacio-boa", group: "freelance", status: "offline",
-    statusLabel: t("Dominio vencido", "Domain expired"),
+    slug: "espacio-boa", group: "freelance", status: "live",
     accent: { light: "#1F7A66", dark: "#418F7E" },
     type: t("Plataforma web con panel", "Web platform with an admin panel"),
     line: t("Agenda e inscripciones online para un café y centro holístico.", "Online schedule and registration for a café and holistic centre."),
     tagline: { muted: t("De un calendario en la pared del café", "From a calendar on the café wall"), strong: t("a una plataforma de agenda e inscripciones.", "to an online schedule and registration platform.") },
     cover: { src: "/work/other/espacio-boa.webp", alt: t("Portada de Espacio BOA: el café con plantas colgantes, el título «Café de especialidad, espacio holístico y cultural» y accesos a actividades y gastronomía.", "Espacio BOA homepage: the café with hanging plants, the headline «Café de especialidad, espacio holístico y cultural» and links to activities and food.") },
-    gallery: [],
+    gallery: [
+      { kind: "wide", image: img("espacio-boa", "posibilidades", "«Nuestras Posibilidades»: tres tarjetas, Movimiento & Bienestar, Café & Cocina Consciente y Lugares que abrazan, cada una con su botón.", "«Nuestras Posibilidades»: three cards, Movimiento & Bienestar, Café & Cocina Consciente and Lugares que abrazan, each with its button.") },
+      { kind: "video", src: "/work/espacio-boa/scroll", alt: t("Recorrido por la portada de Espacio BOA, del salón del café a las tarjetas de actividades, gastronomía y espacios.", "Scrolling through Espacio BOA's homepage, from the café room to the activities, food and spaces cards.") },
+      { kind: "wide", image: img("espacio-boa", "gastronomia", "«Gastronomía BOA»: tres tarjetas ilustradas, Café, Panadería y Para Tomar, sobre un fondo de papel acuarelado.", "«Gastronomía BOA»: three illustrated cards, Café, Panadería and Para Tomar, on a watercolour paper background.") },
+      { kind: "wide", image: img("espacio-boa", "espacios", "«Conocé nuestros espacios»: pestañas por ambiente y la ficha de la cafetería con su galería, capacidad, características y para qué sirve.", "«Conocé nuestros espacios»: a tab per room and the café's sheet with its gallery, capacity, features and what it suits.") },
+      { kind: "wide", image: img("espacio-boa", "giftcards", "«Gift Cards»: tres tarjetas de 10.000, 15.000 y 20.000 pesos con el botón «Comprar una giftcard».", "«Gift Cards»: three cards of 10,000, 15,000 and 20,000 pesos with the «Comprar una giftcard» button.") },
+      { kind: "phones", images: [
+        img("espacio-boa", "hero-mobile", "Portada de Espacio BOA en el celular: el café con plantas colgantes y el título.", "Espacio BOA's homepage on a phone: the café with hanging plants and the headline."),
+        img("espacio-boa", "gastronomia-mobile", "«Gastronomía BOA» en el celular, con las tarjetas una debajo de otra.", "«Gastronomía BOA» on a phone, with the cards stacked."),
+      ] },
+    ],
     sections: [
       { heading: H.context, blocks: [p("En BOA, las actividades del centro holístico se descubrían leyendo un calendario colgado en el café.", "At BOA, discovering the holistic center’s activities meant reading a calendar on the café wall.")] },
       { heading: H.built, blocks: [p("Desarrollé una plataforma que reúne ambos espacios, publica la agenda y permite inscribirse con anticipación.", "I built a platform that brings both spaces together, publishes the schedule, and supports advance registration.")] },
-      { heading: H.result, blocks: [p("La plataforma cuenta con un panel para que uno de los dueños gestione las actividades. Actualmente el dominio está vencido y el sitio no está disponible en su dirección habitual.", "The platform includes a dashboard for one of the owners to manage activities. The domain is currently expired, so the site is unavailable at its usual address.")] },
+      { heading: H.result, blocks: [p("La plataforma cuenta con un panel para que uno de los dueños gestione las actividades.", "The platform includes a dashboard for one of the owners to manage activities.")] },
     ],
   },
   {
@@ -176,7 +185,13 @@ export const workPages: readonly WorkPage[] = [
     line: t("Tienda online con frontend en React y backend en Node.js.", "An online store with a React frontend and a Node.js backend."),
     tagline: { muted: t("Una tienda con frontend en React", "A store with a React frontend"), strong: t("y su propio backend sobre PostgreSQL.", "and its own backend on PostgreSQL.") },
     cover: { src: "/work/other/fefe-bakes.webp", alt: t("Portada de Fefe Bakes: foto de la pastelera en su cocina, su nombre y el inicio de «Productos destacados».", "Fefe Bakes homepage: the baker in her kitchen, her name and the start of the featured products.") },
-    gallery: [],
+    gallery: [
+      { kind: "wide", image: img("fefe-bakes", "catalogo", "El catálogo: cuatro productos, cursos y recetarios digitales, cada uno con su precio en pesos y en dólares y los botones «Ver Producto» y «Agregar al carrito».", "The catalogue: four products, courses and digital recipe books, each with its price in pesos and dollars and the «Ver Producto» and «Agregar al carrito» buttons.") },
+      { kind: "video", src: "/work/fefe-bakes/scroll", alt: t("Recorrido por el catálogo de Fefe Bakes, de los cursos a los recetarios.", "Scrolling through Fefe Bakes' catalogue, from the courses to the recipe books.") },
+      { kind: "phones", images: [
+        img("fefe-bakes", "catalogo-mobile", "El catálogo en el celular, con una tarjeta por fila.", "The catalogue on a phone, one card per row."),
+      ] },
+    ],
     sections: [
       { heading: H.built, blocks: [p("Desarrollé el frontend de la tienda con React y un backend Node.js/Express conectado a PostgreSQL.", "I developed the store frontend with React and a Node.js/Express backend connected to PostgreSQL.")] },
       { heading: H.decisions, blocks: [p("Separé interfaz y persistencia para mantener las responsabilidades de cada parte del sistema.", "I separated the interface from persistence to keep each part’s responsibilities distinct.")] },
@@ -214,6 +229,8 @@ export const workPages: readonly WorkPage[] = [
     cover: img("manantial", "hero", "Portada de Manantial: una mujer mayor en primer plano, la frase «Desde hace 40 años brindamos un servicio gerontológico integral…» y cinco círculos de colores por unidad. Vista de escritorio.", "Manantial homepage: an older woman in close-up, the line «Desde hace 40 años brindamos un servicio gerontológico integral…» and five coloured circles, one per unit. Desktop view."),
     gallery: [
       { kind: "wide", image: img("manantial", "unidades", "Las cinco unidades (Edificio, Residencia, Consultorios Integrales, Investigación y Academia) como círculos de color, y el inicio de «Nosotros» sobre azul.", "The five units (Building, Residence, Clinics, Research and Academy) as coloured circles, and the start of «Nosotros» on blue.") },
+      { kind: "video", src: "/work/manantial/scroll", alt: t("Recorrido por la portada de Manantial, de la foto inicial a las cinco unidades.", "Scrolling through Manantial's homepage, from the opening photo to its five units.") },
+      { kind: "wide", image: img("manantial", "descripciones", "Las cinco unidades con su descripción: Edificio, Residencia, Consultorios Integrales, Investigación y Academia.", "The five units with their descriptions: Edificio, Residencia, Consultorios Integrales, Investigación and Academia.") },
       { kind: "phones", images: [
         img("manantial", "hero-mobile", "Portada de Manantial en el celular, con la frase sobre la foto y los primeros círculos.", "Manantial's homepage on a phone, with the line over the photo and the first circles."),
         img("manantial", "unidades-mobile", "Las unidades en el celular, en dos columnas, y el inicio de «Nosotros».", "The units on a phone, in two columns, and the start of «Nosotros»."),
@@ -253,6 +270,7 @@ export const workPages: readonly WorkPage[] = [
     cover: { src: "/work/other/madero-walk.webp", alt: t("Landing de eventos corporativos de Madero Walk: el salón sobre el agua de noche y el título «Tu evento en Madero Walk es inolvidable.».", "Madero Walk corporate events landing: the venue over the water at night and the headline «Tu evento en Madero Walk es inolvidable.».") },
     gallery: [],
     sections: [
+      { heading: H.context, blocks: [p("Hice tres landings por segmento: casamientos, fiestas de 15 y eventos corporativos. Hoy ninguna está en su dirección original y el sitio actual de Madero Walk es otro, por eso la página no tiene enlace y solo conserva la captura de la versión anterior.", "I made three segment landing pages: weddings, quinceañeras and corporate events. None of them is at its original address today and Madero Walk's current site is a different one, so this page has no link and keeps only the capture of the earlier version.")] },
       { heading: H.built, blocks: [p("Implementé landings por segmento en Elementor y componentes específicos con HTML, CSS y JavaScript.", "I implemented segment-specific Elementor landing pages and custom HTML, CSS, and JavaScript components.")] },
     ],
   },
@@ -266,6 +284,7 @@ export const workPages: readonly WorkPage[] = [
     cover: img("exagon-impact", "hero", "Sección Portfolio de Exagon Impact Capital: la descripción de su estrategia de inversión y los logos de Sala y SunRoof en dos tarjetas grises. Vista de escritorio.", "Exagon Impact Capital's portfolio section: the description of its investment strategy and the Sala and SunRoof logos on two grey cards. Desktop view."),
     gallery: [
       { kind: "wide", image: img("exagon-impact", "home", "Home de Exagon Impact Capital: aerogeneradores entre la niebla al amanecer y el título «Impact Through Renewable Energy & Select Sustainable Infrastructure Investments».", "Exagon Impact Capital's homepage: wind turbines in the mist at dawn and the headline «Impact Through Renewable Energy & Select Sustainable Infrastructure Investments».") },
+      { kind: "video", src: "/work/exagon-impact/scroll", alt: t("Recorrido por la home de Exagon Impact Capital, del título a «Our Value Drivers».", "Scrolling through Exagon Impact Capital's homepage, from the headline to «Our Value Drivers».") },
       { kind: "wide", image: img("exagon-impact", "equipo", "El bloque del equipo: retratos en blanco y negro con nombre, cargo y un botón para ampliar, sobre fondo verde azulado y violeta.", "The team block: black-and-white portraits with name, role and a button to expand, on teal and violet backgrounds.") },
       { kind: "phones", images: [
         img("exagon-impact", "equipo-mobile", "«Meet the Team» en el celular: cada persona en una fila, con foto, nombre y cargo.", "«Meet the Team» on a phone: one person per row, with photo, name and role."),

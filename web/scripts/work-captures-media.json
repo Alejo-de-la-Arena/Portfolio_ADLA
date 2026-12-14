@@ -1,0 +1,73 @@
+{
+  "espacio-boa": [
+    {
+      "from": "posibilidades.png",
+      "name": "posibilidades"
+    },
+    {
+      "from": "menu.png",
+      "name": "gastronomia"
+    },
+    {
+      "from": "espacios.png",
+      "name": "espacios"
+    },
+    {
+      "from": "giftcards.png",
+      "name": "giftcards"
+    },
+    {
+      "from": "hero-mobile.png",
+      "name": "hero-mobile",
+      "kind": "mobile"
+    },
+    {
+      "from": "menu-mobile.png",
+      "name": "gastronomia-mobile",
+      "kind": "mobile"
+    },
+    {
+      "video": true,
+      "name": "scroll",
+      "from": 6.1,
+      "seconds": 6.1
+    }
+  ],
+  "fefe-bakes": [
+    {
+      "from": "catalogo.png",
+      "name": "catalogo"
+    },
+    {
+      "from": "catalogo-mobile.png",
+      "name": "catalogo-mobile",
+      "kind": "mobile"
+    },
+    {
+      "video": true,
+      "name": "scroll",
+      "from": 4.5,
+      "seconds": 4.5
+    }
+  ],
+  "manantial": [
+    {
+      "from": "descripciones.png",
+      "name": "descripciones"
+    },
+    {
+      "video": true,
+      "name": "scroll",
+      "from": 3.8,
+      "seconds": 3.8
+    }
+  ],
+  "exagon-impact": [
+    {
+      "video": true,
+      "name": "scroll",
+      "from": 4.2,
+      "seconds": 4.2
+    }
+  ]
+}

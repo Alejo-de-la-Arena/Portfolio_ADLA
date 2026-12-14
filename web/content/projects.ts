@@ -201,8 +201,8 @@ export const projectEntries: readonly ProjectEntry[] = [
       "Resend"
     ],
     "summary": {
-      "es": "En BOA, las actividades del centro holístico se descubrían leyendo un calendario colgado en el café. Desarrollé una plataforma que reúne ambos espacios, publica la agenda y permite inscribirse con anticipación, con un panel para que uno de los dueños gestione las actividades. Actualmente el dominio está vencido.",
-      "en": "At BOA, discovering the holistic center’s activities meant reading a calendar on the café wall. I built a platform that brings both spaces together, publishes the schedule, and supports advance registration, with a dashboard for one of the owners to manage activities. The domain is currently expired."
+      "es": "En BOA, las actividades del centro holístico se descubrían leyendo un calendario colgado en el café. Desarrollé una plataforma que reúne ambos espacios, publica la agenda y permite inscribirse con anticipación, con un panel para que uno de los dueños gestione las actividades.",
+      "en": "At BOA, discovering the holistic center’s activities meant reading a calendar on the café wall. I built a platform that brings both spaces together, publishes the schedule, and supports advance registration, with a dashboard for one of the owners to manage activities."
     },
     "url": "https://espacioboa.com/"
   },
