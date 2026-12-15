@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/cv">): P
     // Chromium writes the <title> as the PDF's Title.
     title: cv.name + d.titleSeparator[locale] + d.cvTitle[locale],
     description: profile.headline[locale],
-    alternates: { canonical: `/${locale}/cv` },
+    alternates: { canonical: `/${locale}/cv`, languages: { es: "/es/cv", en: "/en/cv", "x-default": "/es/cv" } },
   };
 }
 
