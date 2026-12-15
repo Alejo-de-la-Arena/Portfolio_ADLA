@@ -63,7 +63,6 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/work/
           <span className={s.taglineMuted}>{work.page.tagline.muted[locale]}</span>{" "}
           <span className={s.taglineStrong}>{work.page.tagline.strong[locale]}</span>
         </p>
-        <p className={s.description}>{work.description}</p>
         <Facts work={work} locale={locale} />
       </div>
     </header>
