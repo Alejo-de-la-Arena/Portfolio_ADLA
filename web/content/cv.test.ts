@@ -63,6 +63,7 @@ describe("CV", () => {
   });
 
   it("formatea rangos de otro año y en curso", () => {
+    expect(formatCvPeriod({ start: "2026-03", end: "2026-03" }, "es")).toBe("mar. 2026");
     expect(formatCvPeriod({ start: "2024-11", end: "2025-04" }, "es")).toBe("nov. 2024 – abr. 2025");
     expect(formatCvPeriod({ start: "2024-11", end: "2025-04" }, "en")).toBe("Nov 2024 – Apr 2025");
     expect(formatCvPeriod({ start: "2026-08", end: null }, "en")).toBe("Aug 2026 – present");

@@ -170,6 +170,9 @@ export const journeyUi = {
 
 /** The stack each chapter adds, read from the stack of its projects and case studies (nothing typed twice):
     technologies already seen in an earlier chapter are not repeated. `total` is the running count. */
+const techAliases: Readonly<Record<string, string>> = { Tailwind: "Tailwind CSS", "Next.js 15": "Next.js", "React 19": "React" };
+const canonicalTech = (name: string) => techAliases[name] ?? name;
+
 export function journeyStack(): readonly { year: number; added: readonly string[]; total: number }[] {
   const seen = new Set<string>();
   return journey.map((chapter) => {
@@ -179,7 +182,8 @@ export function journeyStack(): readonly { year: number; added: readonly string[
       else if (item.kind === "case") found.push(...(caseStudies.find((c) => c.slug === item.slug)?.stack ?? []));
       else if (item.kind === "employment") for (const e of projectEntries) if (e.employer === item.employer) found.push(...e.stack);
     }
-    const added = found.filter((name) => !seen.has(name) && seen.add(name));
+    // «Tailwind» and «Tailwind CSS», or «React» and «React 19», are one technology: count it once, under its stack name.
+    const added = found.map(canonicalTech).filter((name) => !seen.has(name) && seen.add(name));
     return { year: chapter.year, added, total: seen.size };
   });
 }
