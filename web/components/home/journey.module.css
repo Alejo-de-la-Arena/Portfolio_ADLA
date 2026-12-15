@@ -3,7 +3,7 @@
 .title { margin: 0 0 clamp(2.5rem, 6vw, 5rem); font-size: clamp(2.75rem, max(5vw, min(11.5vw, 3.75rem)), 4.5rem); }
 
 .body { display: grid; gap: 2rem; }
-/* The side panel (year, timeline, stack) is for wide screens, and only once the scroll scene runs. */
+/* The side panel (year, timeline) is for wide screens, and only once the scroll scene runs. */
 .aside { display: none; }
 @media (min-width: 64rem) {
   .body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 6rem); }
@@ -30,15 +30,7 @@
 .mark[data-reached]::before { background: var(--accent); box-shadow: none; }
 .mark[data-current] { color: var(--ink); }
 
-/* The stack builds up: what earlier chapters added stays in ink, this chapter's technologies are in red. */
-.stackHead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin: 0; font: 500 1rem/1.3 var(--font-host); letter-spacing: -0.01em; }
-.count { color: var(--muted); font: 400 0.875rem/1.3 var(--font-jetbrains); }
-.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font: 400 0.875rem/1.3 var(--font-jetbrains); }
-.stackTag { opacity: 0; translate: 0 0.5em; transition: opacity 500ms var(--ease-out), translate 500ms var(--ease-out), color 500ms var(--ease-out); }
-.stackTag[data-on] { opacity: 1; translate: 0 0; }
-/* This chapter's technologies carry the correction mark: a red rule under each, not red text in bulk. */
-.stackTag[data-new] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
-@media (prefers-reduced-motion: reduce) { .digits, .timelineFill, .mark::before, .stackTag { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .digits, .timelineFill, .mark::before { transition: none; } }
 
 .list { position: relative; padding-left: clamp(1.5rem, 3vw, 2.5rem); }
 .rail { position: absolute; left: 0; top: 0.5rem; bottom: 0.5rem; width: 1px; background: var(--rule); }
@@ -69,9 +61,3 @@
 .courses { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
 .courses li { font: 500 1.125rem/1.3 var(--font-host); letter-spacing: -0.015em; }
 .provider { color: var(--muted); font-weight: 400; }
-
-/* The stack a chapter adds, written in the chapter itself: on phones and in the still version. Wide screens with
-   the scene read it in the side panel instead. */
-.chapterStack { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; color: var(--muted); font-size: 0.9375rem; }
-.stackNames { color: var(--ink); font: 400 0.875rem/1.5 var(--font-jetbrains); }
-@media (min-width: 64rem) { .body[data-motion] .chapterStack { display: none; } }

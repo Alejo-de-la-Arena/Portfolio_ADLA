@@ -1,5 +1,4 @@
 import { caseStudies } from "./case-studies";
-import { caseVisuals } from "./case-visuals";
 import { cv, formatCvPeriod, freelanceSince } from "./cv";
 import { employments, projectEntries } from "./projects";
 import { formatSeasons } from "./seasons";
@@ -16,19 +15,18 @@ const t = (es: string, en: string): Text => ({ es, en });
 
 /** The role, as the CV title states it, and the rest of the headline in profile.ts as the lead. */
 export const heroLead = t(
-  "Construyo aplicaciones web que operan negocios reales — React, TypeScript, Supabase. Hoy profundizando en Go y sistemas con IA.",
-  "I build production web apps that run real businesses — React, TypeScript, Supabase. Currently going deeper into Go and AI systems.",
+  "Aplicaciones web que operan negocios reales, con React, TypeScript y Supabase. Hoy profundizando en Go y sistemas con IA.",
+  "Web apps that run real businesses, built with React, TypeScript and Supabase. Currently going deeper into Go and AI systems.",
 );
 
-const solutionMetric = caseVisuals.find((v) => v.slug === "solution")?.metrics.find((m) => m.kind === "count" && m.asOf);
-if (!solutionMetric || solutionMetric.kind !== "count") throw new Error("Solution's order count missing from case-visuals.ts");
-const solutionOrders = solutionMetric.value;
+/** Every project that has its own page: the case studies and the rest of the work. Counted, never typed. */
+const projectCount = caseStudies.length + projectEntries.length;
 
 /** Three facts noted around the portrait, each one taken from the content. */
 export function heroFacts(locale: Locale): { value: string; label: string }[] {
   return [
     { value: formatDate(freelanceSince(), locale), label: t("en producción desde", "in production since")[locale] },
-    { value: formatCount(solutionOrders, locale), label: t("pedidos procesados en Solution", "orders processed at Solution")[locale] },
+    { value: formatCount(projectCount, locale), label: t("proyectos entregados", "projects delivered")[locale] },
     { value: "ES / EN", label: cv.languages.value[locale] },
   ];
 }
@@ -139,7 +137,7 @@ export const journey: readonly JourneyChapter[] = [
   {
     year: 2026, title: t("Freelance", "Freelance"),
     items: [
-      { kind: "case", slug: "solution", line: t("E-commerce a medida: de ~80 a ~300 pedidos por mes.", "Custom e-commerce: from ~80 to ~300 orders a month.") },
+      { kind: "case", slug: "solution", line: t("E-commerce a medida, con pagos, envíos y un panel de pedidos.", "Custom e-commerce with payments, shipping and an order dashboard.") },
       { kind: "project", slug: "renova-tu-cocina", line: t("Portfolio de obras y panel de gestión, en un mes.", "Project portfolio and management dashboard, in one month.") },
       { kind: "case", slug: "don-teofilo-amoblamientos", line: t("Marca, sitio y panel para una carpintería a medida.", "Brand, website and admin panel for a custom carpentry shop.") },
       { kind: "case", slug: "format", line: t("Cada Season mensual con su propia identidad visual, publicada desde el panel.", "Each monthly Season with its own visual identity, published from the panel.") },
@@ -159,34 +157,6 @@ export const projectUi = {
   of: t("de", "of"),
   progress: t("Avance del recorrido", "Walkthrough progress"),
 } as const;
-
-/** Interface strings of the path's scroll scene. */
-export const journeyUi = {
-  stackSoFar: t("Stack hasta acá", "Stack so far"),
-  added: t("Se suma", "Added"),
-  technologies: t("tecnologías", "technologies"),
-  timeline: t("Línea de tiempo", "Timeline"),
-} as const;
-
-/** The stack each chapter adds, read from the stack of its projects and case studies (nothing typed twice):
-    technologies already seen in an earlier chapter are not repeated. `total` is the running count. */
-const techAliases: Readonly<Record<string, string>> = { Tailwind: "Tailwind CSS", "Next.js 15": "Next.js", "React 19": "React" };
-const canonicalTech = (name: string) => techAliases[name] ?? name;
-
-export function journeyStack(): readonly { year: number; added: readonly string[]; total: number }[] {
-  const seen = new Set<string>();
-  return journey.map((chapter) => {
-    const found: string[] = [...(chapter.learned ?? [])];
-    for (const item of chapter.items) {
-      if (item.kind === "project") found.push(...(projectEntries.find((e) => e.slug === item.slug)?.stack ?? []));
-      else if (item.kind === "case") found.push(...(caseStudies.find((c) => c.slug === item.slug)?.stack ?? []));
-      else if (item.kind === "employment") for (const e of projectEntries) if (e.employer === item.employer) found.push(...e.stack);
-    }
-    // «Tailwind» and «Tailwind CSS», or «React» and «React 19», are one technology: count it once, under its stack name.
-    const added = found.map(canonicalTech).filter((name) => !seen.has(name) && seen.add(name));
-    return { year: chapter.year, added, total: seen.size };
-  });
-}
 
 export type ResolvedJourneyItem = { key: string; title: string; titleLang?: "es"; meta: string | null; start: ISODate | null; line: string | null; tag?: string; list?: { name: string; provider: string }[]; href?: string };
 
