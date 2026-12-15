@@ -1,5 +1,6 @@
 import type { Text } from "./types";
 export const dictionary = {
+  homeTitle: { es: "Desarrollador full-stack", en: "Full-stack developer" },
   siteTitle: { es: "Portfolio de Alejo", en: "Alejo’s portfolio" },
   description: { es: "Portfolio full-stack en construcción.", en: "Full-stack portfolio under construction." },
   home: { es: "Inicio", en: "Home" },

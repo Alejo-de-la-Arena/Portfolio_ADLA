@@ -211,6 +211,7 @@ export function formatCvMonth(value: ISODate, locale: Locale): string {
 /** "Feb–Sep 2026", "Aug 2026 – present", "Nov 2024 – Apr 2025". */
 export function formatCvPeriod(period: Period & { end: ISODate | null }, locale: Locale): string {
   if (period.end === null) return formatCvMonth(period.start, locale) + " – " + cv.present[locale];
+  if (period.start === period.end) return formatCvMonth(period.start, locale);
   if (year(period.start) === year(period.end)) return shortMonth(period.start, locale) + "–" + formatCvMonth(period.end, locale);
   return formatCvMonth(period.start, locale) + " – " + formatCvMonth(period.end, locale);
 }

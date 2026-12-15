@@ -22,7 +22,7 @@ import { Surface } from "@/components/home/surface";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">) {
   const locale = requireLocale((await params).locale);
-  return pageMetadata(locale, "", profile.name + d.titleSeparator[locale] + d.siteTitle[locale], profile.headline[locale]);
+  return pageMetadata(locale, "", profile.name + d.titleSeparator[locale] + d.homeTitle[locale], profile.headline[locale]);
 }
 
 const KIND: Record<string, RailPanel["kind"]> = { system: "order", elevation: "cabinet", seasons: "seasons" };
