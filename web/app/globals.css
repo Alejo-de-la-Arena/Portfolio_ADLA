@@ -173,6 +173,9 @@ a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 2px; 
   max-width: var(--max); margin: var(--section-gap) auto 0; padding: 1.5rem var(--gutter) 2.5rem;
   border-top: 1px solid var(--rule); color: var(--muted); font: 400 0.9375rem/1.4 var(--font-host);
 }
+/* The home's contact sheet already says where I am and what I am open to: the footer keeps only the way back up. */
+body:has(#contact) .site-footer > p { display: none; }
+body:has(#contact) .site-footer > a { margin-left: auto; }
 .site-footer nav { display: flex; gap: 1.25rem; }
 .site-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .site-footer a[aria-current="page"] { color: var(--ink); text-decoration-color: var(--accent); }

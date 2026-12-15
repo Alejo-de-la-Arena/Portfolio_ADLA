@@ -5,8 +5,8 @@ export const caseStudies: readonly CaseStudy[] = [
   {
     "slug": "solution",
     "title": {
-      "es": "Solution Perfumes: e-commerce a medida, de ~80 a ~300 pedidos por mes",
-      "en": "Solution Perfumes: custom e-commerce, from ~80 to ~300 orders a month"
+      "es": "Solution Perfumes: e-commerce a medida",
+      "en": "Solution Perfumes: custom e-commerce"
     },
     "roleLine": {
       "es": "Desarrollador full-stack · en producción abr–oct 2026",
@@ -20,8 +20,8 @@ export const caseStudies: readonly CaseStudy[] = [
     "featured": true,
     "order": 1,
     "summary": {
-      "es": "Desarrollé la plataforma de e-commerce propia de Solution, que entró en producción a principios de abril de 2026. La marca pasó de unos 80 pedidos mensuales en Tienda Nube a unos 300, y al 14 de septiembre de 2026 la plataforma había procesado 1.086 pedidos de 1.006 compradores únicos.",
-      "en": "I built Solution’s custom e-commerce platform, which went live in early April 2026. The brand went from around 80 monthly orders on Tienda Nube to around 300, and as of September 14, 2026, the platform had processed 1,086 orders from 1,006 unique buyers."
+      "es": "Desarrollé la plataforma de e-commerce propia de Solution, que entró en producción a principios de abril de 2026. Al 14 de septiembre de 2026 la plataforma había procesado 1.086 pedidos de 1.006 compradores únicos.",
+      "en": "I built Solution’s custom e-commerce platform, which went live in early April 2026. As of September 14, 2026, the platform had processed 1,086 orders from 1,006 unique buyers."
     },
     // Screenshots in purchase order (product, checkout, payment); each mobile follows its desktop pair.
     "cover": {

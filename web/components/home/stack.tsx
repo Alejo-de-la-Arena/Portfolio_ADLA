@@ -21,7 +21,7 @@ function Row({ row, locale, level }: { row: StackRow; locale: Locale; level: "da
     <span className={s.evidence}>
       {row.since !== null && <span className={s.since}>{ui.since[locale]} {row.since}</span>}
       {level === "learning" && <span className={s.uses}>{ui.learningNote[locale]}</span>}
-      {row.projects.length > 0 && <span className={s.uses}>
+      {row.projects.length > 0 && <span className={`${s.uses} ${s.projectNames}`}>
         {row.projects.slice(0, SHOWN).map((p) => p.title).join(" · ")}
         {rest > 0 && <span className={s.more}> +{rest} {ui.more[locale]}</span>}
       </span>}
@@ -39,6 +39,7 @@ export function Stack({ locale }: { locale: Locale }) {
     <h2 id="stack-title" className={s.title} data-parallax="title">{d.stackTitle[locale]}</h2>
     <StackLinks className={s.layout}>
       <div className={s.main}>
+        <p className={s.touchHint}>{ui.touchHint[locale]}</p>
         <section aria-labelledby="stack-daily" className={s.block}>
           <h3 id="stack-daily" className={s.blockTitle}>{ui.daily[locale]}</h3>
           <ul className={s.list}>{daily.map((row) => <Row key={row.id} row={row} locale={locale} level="daily" />)}</ul>

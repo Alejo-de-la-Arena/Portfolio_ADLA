@@ -82,7 +82,8 @@ describe("CV", () => {
   it.each(locales)("las cifras de Solution coinciden con el case study (%s)", (locale) => {
     const study = caseStudies.find((item) => item.slug === "solution")!;
     const intro = cv.freelance.entries[0].intro[locale];
-    const site = study.title[locale] + " " + study.summary[locale];
+    // The figures live in the case's result (highlights and sections), not in its title or summary.
+    const site = sourceText({ kind: "case-study", slug: study.slug });
     const figures = locale === "es" ? ["~80", "~300", "1.086", "1.006"] : ["~80", "~300", "1,086", "1,006"];
     for (const figure of figures) {
       expect(intro).toContain(figure);

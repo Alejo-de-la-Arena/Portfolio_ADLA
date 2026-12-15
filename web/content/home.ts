@@ -242,6 +242,7 @@ export const stackUi = {
   learningNote: t("En estudio, sin proyectos todavía", "Studying it now, no projects yet"),
   since: t("desde", "since"),
   projects: t("Proyectos", "Projects"),
+  touchHint: t("Tocá una tecnología para ver dónde la usé.", "Tap a technology to see where I used it."),
   projectsHint: t("Pasá el cursor o enfocá una tecnología para ver dónde la usé.", "Hover or focus a technology to see where I used it."),
   more: t("más", "more"),
   pressHint: t("Resalta sus proyectos", "Highlights its projects"),

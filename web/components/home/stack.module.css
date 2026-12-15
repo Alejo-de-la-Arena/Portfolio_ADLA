@@ -29,6 +29,12 @@
 .since { font: 400 0.9375rem/1.4 var(--font-jetbrains); color: var(--ink); font-variant-numeric: tabular-nums; }
 .uses { color: var(--muted); font: 400 0.9375rem/1.4 var(--font-host); }
 .more { color: var(--faint); }
+/* On a phone there is no index beside the list: the projects behind a technology fold away and a tap on its name opens them. */
+.touchHint { display: none; margin: 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
+@media (max-width: 63.99rem) {
+  .touchHint { display: block; }
+  .layout[data-interactive] .row:not([data-hit]) .projectNames { display: none; }
+}
 
 /* The index of projects: beside the list on a wide screen, held in view while the list scrolls. */
 .index { display: none; }
