@@ -2,7 +2,7 @@ import { dictionary as d } from "@/content/dictionary";
 import { projectUi } from "@/content/home";
 import { caseStudies } from "@/content/case-studies";
 import { caseVisuals } from "@/content/case-visuals";
-import { formatCvPeriod } from "@/content/cv";
+import { cv, formatCvPeriod } from "@/content/cv";
 import { projectEntries } from "@/content/projects";
 import { profile } from "@/content/profile";
 import { findWorkPage } from "@/content/work";
@@ -10,7 +10,7 @@ import { resolveWork } from "@/lib/work";
 import type { CaseStudy, Locale } from "@/content/types";
 import { formatCount } from "@/lib/format-count";
 import { requireLocale } from "@/lib/routing";
-import { pageMetadata } from "@/lib/metadata";
+import { metadataBase, pageMetadata } from "@/lib/metadata";
 import { Hero } from "@/components/home/hero";
 import { Declaration } from "@/components/home/declaration";
 import { Journey } from "@/components/home/journey";
@@ -74,8 +74,17 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     }];
   });
 
+  // Structured data for search engines: who the page is about, from the same profile the page shows.
+  const person = {
+    "@context": "https://schema.org", "@type": "Person", name: profile.name, jobTitle: cv.title.role[locale],
+    url: new URL(`/${locale}`, metadataBase).href, sameAs: profile.contact.links.map((link) => link.href),
+    address: { "@type": "PostalAddress", addressLocality: profile.sheet.place, addressCountry: "AR" },
+    knowsLanguage: ["es", "en"],
+  };
+
   // The rhythm of surfaces: paper, band, paper, sheet, paper, band, paper. Each knows the one above it.
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
     <Hero locale={locale} />
     <Surface tone="band" from="paper"><Declaration locale={locale} /></Surface>
     <Surface tone="paper" from="band"><Journey locale={locale} /></Surface>

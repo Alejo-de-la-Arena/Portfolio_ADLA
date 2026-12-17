@@ -226,22 +226,23 @@ for (const name of cmsNames) {
 
 /** Interface strings of the contact section. */
 export const contactUi = {
-  lead: t("Para roles full-stack, proyectos o una conversación.", "For full-stack roles, projects or a conversation."),
+  lead: t("Para sumarme a un equipo, trabajar en un proyecto o conversar.", "To join a team, work on a project or just talk."),
   availability: t("Disponibilidad", "Availability"),
   timeZone: t("Zona horaria", "Time zone"),
   localTime: t("hora local", "local time"),
-  role: t("Tipo de rol", "Type of role"),
+  role: t("Modalidad", "Work mode"),
   sheet: t("Datos", "Details"),
 } as const;
 
 /** Interface strings of the technologies section. */
 export const stackUi = {
-  daily: t("Todos los días", "Every day"),
+  daily: t("A diario", "Daily"),
   also: t("También uso", "Also use"),
   learning: t("Aprendiendo", "Learning"),
   learningNote: t("En estudio, sin proyectos todavía", "Studying it now, no projects yet"),
   since: t("desde", "since"),
   projects: t("Proyectos", "Projects"),
+  touchHint: t("Tocá una tecnología para ver dónde la usé.", "Tap a technology to see where I used it."),
   projectsHint: t("Pasá el cursor o enfocá una tecnología para ver dónde la usé.", "Hover or focus a technology to see where I used it."),
   more: t("más", "more"),
   pressHint: t("Resalta sus proyectos", "Highlights its projects"),

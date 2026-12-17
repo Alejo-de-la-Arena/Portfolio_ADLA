@@ -19,7 +19,7 @@ export const profile = {
     timeZone: "America/Argentina/Buenos_Aires",
     utc: "UTC−3",
     status: { es: "Abierto a roles full-stack", en: "Open to full-stack roles" },
-    role: { es: "Full-stack · remoto o híbrido", en: "Full-stack · remote or hybrid" },
+    role: { es: "Remoto o híbrido", en: "Remote or hybrid" },
   },
   contact: {
     email: "alejodelaarenaa@gmail.com",

@@ -14,6 +14,8 @@ export function StackLinks({ children, className }: { children: ReactNode; class
     const el = root.current;
     if (!el) return;
     let pinned: string | null = null;
+    // Marks that the press-to-see-projects behaviour is running: only then do narrow screens fold the project names.
+    el.dataset.interactive = "";
 
     const marked = (kind: "tech" | "project", id: string) => {
       const source = el.querySelector<HTMLElement>(`[data-${kind}="${CSS.escape(id)}"]`);
@@ -63,6 +65,7 @@ export function StackLinks({ children, className }: { children: ReactNode; class
     el.addEventListener("focusout", leave);
     el.addEventListener("click", press);
     return () => {
+      delete el.dataset.interactive;
       el.removeEventListener("pointerover", enter);
       el.removeEventListener("pointerout", leave);
       el.removeEventListener("focusin", enter);
