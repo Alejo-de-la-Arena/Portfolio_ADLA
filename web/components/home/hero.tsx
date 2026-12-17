@@ -35,7 +35,7 @@ export function Hero({ locale }: { locale: Locale }) {
       </ul>
     </div>
     <figure className={s.figure} data-depth="figure">
-      <div className={s.photo}>
+      <div className={s.photo} data-intro-photo="">
         <Image src={portrait.src} alt={portrait.alt[locale]} width={portrait.width} height={portrait.height}
           sizes="(min-width: 64rem) 28vw, (min-width: 40rem) 40vw, 58vw" preload />
       </div>

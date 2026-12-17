@@ -297,3 +297,19 @@ El carrusel suma ~4 KiB gzip. En el detalle de Solution el LCP pasó a ser la ca
 - CLS 0 en ambas páginas y ambos perfiles, después de recorrer las páginas completas.
 
 Estas corridas son posteriores a la prioridad de carga de la primera tarjeta y al arreglo de foco. No reemplazan la comparación histórica anterior: no se reconstruyó main con este entorno y cambió la versión de Chrome. El LCP mobile de Solution salió consistentemente más alto que en el registro previo; queda pendiente perfilarlo con Lighthouse sobre el despliegue real (punto 8 del checklist v2). Un diagnóstico adicional encontró que su hero optimizado pesa unos 8 KiB y termina de llegar antes de 1 s: el retraso observado es posterior a la descarga, por lo que no se atribuye sin evidencia al tamaño de la captura. No se presentan estas mediciones locales como una mejora demostrada en producción.
+
+## Intro de partículas (primera visita a la home)
+
+**Qué hace.** La primera vez que se abre la home en una sesión, una nube de partículas gira, se arma el nombre y el retrato del hero (halftone, con el tamaño del punto según la luminosidad) y se disuelve sobre el hero real, que aparece debajo. Dura unos 3,6 s. Cualquier clic, tecla, scroll o toque la salta. El puntero empuja partículas mientras dura.
+
+**Canvas 2D propio, sin librerías.** Unas 9.000 partículas (4.200 en pantallas chicas o con pocos núcleos) en arrays planos, un solo `fill` por color. WebGL no aporta nada visible a esta escala y sumaría JS; GSAP no hace falta porque la trayectoria es una función del tiempo. Cero dependencias nuevas.
+
+**Los objetivos salen del hero ya maquetado** (`components/home/intro.tsx`): el nombre se dibuja con su propia fuente en un canvas auxiliar y se lee de vuelta; el retrato se recorta igual que el hero (`cover`, 50% 18%). Lo que forman las partículas coincide con lo que se revela, también en inglés, en oscuro y en móvil.
+
+**Estado final prerenderizado.** El HTML sale con el hero completo. Un script de `<head>` (`lib/intro.ts`) marca `<html data-intro="wait">` solo en `/es` y `/en`, sin hash, una vez por sesión (`sessionStorage`) y sin `prefers-reduced-motion`. Bajo esa marca el CSS oculta el hero (`visibility`, conserva el layout para medirlo) y pausa sus animaciones de carga, solo dentro de `@media (scripting: enabled)`. Sin JavaScript, con reduced motion, en visitas repetidas o con ancla, el hero está ahí desde el primer pintado.
+
+**Salidas de emergencia.** El mismo script quita la marca a los 9 s; el efecto la quita si no puede arrancar (scroll > 0, sin contexto 2D, sin puntos que muestrear); la espera de fuentes y foto tiene un techo de 2,5 s.
+
+**Costo honesto.** En la primera visita el hero real se revela a los ~3,6 s, así que el LCP de esa visita se mueve al final de la intro. Las visitas siguientes, el CV, `/work` y todo lo demás no cambian. Si el LCP de la primera visita pesa más que el efecto, la intro se apaga borrando `<Intro />` de `app/[locale]/page.tsx` y `introScript` del layout.
+
+**No cubre.** Entrar primero por otra página y llegar después a la home por navegación interna no la dispara (el script solo mira la carga inicial). No se probó en teléfono físico.

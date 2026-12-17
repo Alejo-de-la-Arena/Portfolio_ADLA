@@ -1,0 +1,11 @@
+/* The intro covers the page below the header while the particles gather. It exists only under data-intro (set
+   in <head> by lib/intro.ts), so without JavaScript, with reduced motion or after the first visit it is never
+   shown. During «reveal» it fades out over the real hero, which fades in. */
+.overlay {
+  display: none; position: fixed; inset: 0; z-index: 40; background: var(--paper); color: var(--ink); pointer-events: none;
+}
+:global(html[data-intro="wait"]) .overlay, :global(html[data-intro="reveal"]) .overlay { display: block; }
+:global(html[data-intro="reveal"]) .overlay { animation: out 800ms var(--ease-out) forwards; }
+@keyframes out { to { opacity: 0; } }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.accent { position: absolute; width: 0; height: 0; color: var(--accent); }

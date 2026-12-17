@@ -12,6 +12,7 @@ import { formatCount } from "@/lib/format-count";
 import { requireLocale } from "@/lib/routing";
 import { metadataBase, pageMetadata } from "@/lib/metadata";
 import { Hero } from "@/components/home/hero";
+import { Intro } from "@/components/home/intro";
 import { Declaration } from "@/components/home/declaration";
 import { Journey } from "@/components/home/journey";
 import { ProjectsRail, type RailPanel, type RailWork } from "@/components/home/projects-rail";
@@ -85,6 +86,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   // The rhythm of surfaces: paper, band, paper, sheet, paper, band, paper. Each knows the one above it.
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
+    <Intro />
     <Hero locale={locale} />
     <Surface tone="band" from="paper"><Declaration locale={locale} /></Surface>
     <Surface tone="paper" from="band"><Journey locale={locale} /></Surface>
