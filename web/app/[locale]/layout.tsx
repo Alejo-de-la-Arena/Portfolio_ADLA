@@ -10,6 +10,7 @@ import { SiteNav } from "@/components/site-nav";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { VercelAnalytics } from "@/components/analytics";
 import { themeScript } from "@/lib/theme";
+import { introScript } from "@/lib/intro";
 import "../globals.css";
 
 export const ensureStatic = "navigation";
@@ -20,7 +21,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   // The head script sets data-theme before the first paint (lib/theme.ts), so <html> differs from the server
   // render by that attribute alone: suppressHydrationWarning covers only this element, not its children.
   return <html lang={locale} className={`${displayFont.variable} ${textFont.variable} ${codeFont.variable}`} suppressHydrationWarning>
-    <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
+    <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /><script dangerouslySetInnerHTML={{ __html: introScript }} /></head>
     <body id="top">
     <LocaleProvider locale={locale}>
       <header className="site-header"><SiteNav locale={locale} /></header>

@@ -90,3 +90,14 @@
   }
 }
 @keyframes depth { to { translate: 0 var(--drift); } }
+
+/* First visit (components/home/intro.tsx): while the particles gather, the real hero is laid out but not seen,
+   and its own load animations wait; on «reveal» it fades in under the dissolving particles. Only where scripting
+   is enabled, so without JavaScript the hero is simply there. */
+@media (scripting: enabled) {
+  :global(html[data-intro="wait"]) .hero { visibility: hidden; }
+  :global(html[data-intro="wait"]) .fact::before, :global(html[data-intro="wait"]) .fact::after,
+  :global(html[data-intro="wait"]) .fact > * { animation-play-state: paused; }
+  :global(html[data-intro="reveal"]) .hero { animation: heroIn 800ms var(--ease-out) both; }
+}
+@keyframes heroIn { from { opacity: 0; } }
